@@ -18,6 +18,21 @@ const canonical = new URL(Astro.url.pathname, site);
 const ogImage = new URL(image, site);
 const anio = new Date().getFullYear();
 const whatsapp = whatsappUrl('Hola Urban Buho Prints, quiero información del catálogo.');
+
+const nav = [
+  { href: '/#catalogo', label: 'Catálogo' },
+  { href: '/productos/', label: 'Archivo' },
+  { href: '/#taller', label: 'Taller' },
+  { href: '/#como-comprar', label: 'Cómo comprar' },
+];
+
+const ticker = [
+  'Impresión 3D de autor',
+  'Medellín, Colombia',
+  'Piezas bajo pedido',
+  'Envíos nacionales',
+  'PETG / PLA',
+];
 ---
 
 <!doctype html>
@@ -32,13 +47,13 @@ const whatsapp = whatsappUrl('Hola Urban Buho Prints, quiero información del ca
     <link rel="icon" href="/logo-32.png?v=2" sizes="32x32" type="image/png" />
     <link rel="icon" href="/logo-192.png?v=2" sizes="192x192" type="image/png" />
     <link rel="apple-touch-icon" href="/logo-512.png?v=2" />
-    <meta name="theme-color" content="#07060c" />
+    <meta name="theme-color" content="#0a0a0a" />
     <meta name="generator" content={Astro.generator} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
@@ -57,26 +72,43 @@ const whatsapp = whatsappUrl('Hola Urban Buho Prints, quiero información del ca
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
+    <div class="topbar" aria-hidden="true">
+      <div class="ticker">
+        <div class="ticker-track">
+          {[0, 1].map(() => (
+            <div class="ticker-group">
+              {ticker.map((item) => (
+                <span>{item}</span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="/" aria-label="Urban Buho Prints, inicio">
-          <span class="brand-mark">
-            <img
-              src="/logo-192.png"
-              alt="Logo de Urban Buho Prints"
-              width="44"
-              height="44"
-              onerror="this.onerror=null;this.src='/favicon.svg';"
-            />
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/logo-192.png" alt="" width="40" height="40" />
+          <span class="brand-text">
+            Urban Buho
+            <em>Prints</em>
           </span>
-          <span class="brand-text">Urban Buho <em>Prints</em></span>
         </a>
+
         <nav class="site-nav" aria-label="Navegación principal">
-          <a href="/#catalogo">Catálogo</a>
-          <a href="/productos/">Productos</a>
-          <a href="/#como-comprar">Cómo comprar</a>
+          {nav.map((item) => <a href={item.href}>{item.label}</a>)}
         </nav>
-        <a class="btn btn--sm" href={whatsapp} target="_blank" rel="noopener">WhatsApp</a>
+
+        <div class="header-actions">
+          <details class="menu-mobile">
+            <summary>Menú</summary>
+            <nav aria-label="Navegación móvil">
+              {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+            </nav>
+          </details>
+          <a class="btn btn--sm" href={whatsapp} target="_blank" rel="noopener">WhatsApp</a>
+        </div>
       </div>
     </header>
 
@@ -85,53 +117,70 @@ const whatsapp = whatsappUrl('Hola Urban Buho Prints, quiero información del ca
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
-        <div class="footer-brand-block">
-          <img class="footer-logo" src="/logo-192.png" alt="" width="52" height="52" loading="lazy" onerror="this.style.display='none';" />
-          <div>
-            <p class="footer-brand">Urban Buho <span>Prints</span></p>
-            <p class="muted">Impresión 3D de autor · Medellín, Colombia</p>
-          </div>
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <img src="/logo-192.png" alt="Urban Buho Prints" width="56" height="56" loading="lazy" />
+          <p class="footer-name">Urban Buho<br /><span>Prints</span></p>
+          <p class="muted small">Impresión 3D de autor.<br />Medellín, Colombia.</p>
         </div>
-        <div class="footer-links">
-          <a href={whatsapp} target="_blank" rel="noopener">WhatsApp</a>
-          <a href="/productos/">Catálogo</a>
+
+        <nav class="footer-col" aria-label="Catálogo">
+          <p class="eyebrow">Catálogo //</p>
+          <a href="/#catalogo">Piezas</a>
+          <a href="/productos/">Archivo completo</a>
+          <a href="/#taller">Taller</a>
+        </nav>
+
+        <nav class="footer-col" aria-label="Ayuda">
+          <p class="eyebrow">Ayuda //</p>
           <a href="/#como-comprar">Cómo comprar</a>
+          <a href="/#como-comprar">Envíos y entregas</a>
+          <a href={whatsapp} target="_blank" rel="noopener">Escríbenos</a>
+        </nav>
+
+        <div class="footer-col">
+          <p class="eyebrow">Contacto //</p>
+          <a href={whatsapp} target="_blank" rel="noopener">WhatsApp</a>
+          <span class="muted small">Lun a sáb · 9:00 a 18:00</span>
+          <span class="muted small">Pedidos por encargo</span>
         </div>
       </div>
-      <p class="container muted footer-copy">© {anio} Urban Buho Prints. Todas las piezas se fabrican bajo pedido.</p>
+
+      <div class="container footer-bottom">
+        <span class="muted small">© {anio} Urban Buho Prints</span>
+        <span class="muted small">06°14′N · 75°34′O</span>
+        <span class="muted small">Fabricado bajo pedido</span>
+      </div>
+
+      <p class="footer-word" aria-hidden="true">Urban Buho</p>
     </footer>
   </body>
 </html>
 
 <style is:global>
   :root {
-    /* base */
-    --bg: #07060c;
-    --bg-soft: #0d0a16;
-    --card: #141020;
-    --card-2: #1a1329;
-    --line: rgba(139, 92, 246, 0.22);
-    --line-strong: rgba(53, 231, 242, 0.45);
+    --bg: #0a0a0a;
+    --bg-2: #111110;
+    --paper: #efece4;
+    --ink: #0a0a0a;
+    --text: #f2f0ea;
+    --muted: #9b968d;
+    --line: rgba(242, 240, 234, 0.16);
+    --line-strong: rgba(242, 240, 234, 0.42);
 
-    /* texto */
-    --text: #f5f2ff;
-    --muted: #a9a3c2;
-
-    /* marca (tomada del logo) */
     --cyan: #35e7f2;
     --magenta: #ff2e9a;
     --violet: #8b5cf6;
     --lime: #c6ff3d;
     --ember: #ff8a2b;
 
-    --accent: var(--cyan);
-    --accent-ink: #05060a;
+    --accent: var(--magenta);
+    --accent-ink: #0a0a0a;
 
-    --radius: 18px;
-    --max: 1120px;
-    --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Barlow Condensed', 'Arial Narrow', ui-sans-serif, sans-serif;
+    --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --max: 1320px;
+    --gutter: clamp(1.1rem, 3.5vw, 2.2rem);
   }
 
   *,
@@ -147,23 +196,20 @@ const whatsapp = whatsappUrl('Hola Urban Buho Prints, quiero información del ca
   body {
     margin: 0;
     min-height: 100vh;
-    color: var(--text);
-    font-family: var(--font-body);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
     background-color: var(--bg);
     background-image:
-      radial-gradient(900px 520px at 10% -12%, rgba(53, 231, 242, 0.16), transparent 62%),
-      radial-gradient(820px 480px at 92% -4%, rgba(255, 46, 154, 0.14), transparent 60%),
-      radial-gradient(1000px 720px at 50% 112%, rgba(139, 92, 246, 0.18), transparent 66%),
-      linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
-    background-size: auto, auto, auto, 64px 64px, 64px 64px;
+      radial-gradient(1100px 700px at 88% -8%, rgba(255, 46, 154, 0.09), transparent 62%),
+      radial-gradient(900px 600px at -10% 8%, rgba(53, 231, 242, 0.06), transparent 60%);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
     background: var(--magenta);
-    color: #fff;
+    color: #0a0a0a;
   }
 
   img {
@@ -178,9 +224,12 @@ const whatsapp = whatsappUrl('Hola Urban Buho Prints, quiero información del ca
   h1,
   h2,
   h3 {
+    margin: 0;
     font-family: var(--font-display);
-    line-height: 1.12;
-    letter-spacing: -0.03em;
+    font-weight: 600;
+    text-transform: uppercase;
+    line-height: 0.95;
+    letter-spacing: -0.005em;
   }
 
   [hidden] {
@@ -188,7 +237,7 @@ const whatsapp = whatsappUrl('Hola Urban Buho Prints, quiero información del ca
   }
 
   .container {
-    width: min(100% - 2.5rem, var(--max));
+    width: min(100% - (var(--gutter) * 2), var(--max));
     margin-inline: auto;
   }
 
@@ -196,98 +245,149 @@ const whatsapp = whatsappUrl('Hola Urban Buho Prints, quiero información del ca
     color: var(--muted);
   }
 
-  .grad {
-    background: linear-gradient(92deg, var(--cyan) 0%, #b06bff 48%, var(--magenta) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .small {
+    font-size: 0.8rem;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .eyebrow b {
+    color: var(--magenta);
+    font-weight: 500;
   }
 
   .skip-link {
     position: absolute;
     left: -999px;
     top: 0;
-    background: var(--cyan);
-    color: var(--accent-ink);
-    padding: 0.6rem 1rem;
-    border-radius: 0 0 8px 0;
     z-index: 100;
-    font-weight: 700;
+    padding: 0.6rem 1rem;
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 600;
   }
 
   .skip-link:focus {
     left: 0;
   }
 
+  /* ---------- topbar / marquee ---------- */
+
+  .topbar {
+    border-bottom: 1px solid var(--line);
+    background: #070707;
+    overflow: hidden;
+  }
+
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 34s linear infinite;
+  }
+
+  .ticker-group {
+    display: flex;
+  }
+
+  .ticker-group span {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.4rem;
+    padding: 0.55rem 1.4rem;
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .ticker-group span::after {
+    content: '//';
+    color: var(--magenta);
+    letter-spacing: 0;
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* ---------- header ---------- */
+
   .site-header {
     position: sticky;
     top: 0;
-    z-index: 20;
-    backdrop-filter: blur(14px);
-    background: rgba(7, 6, 12, 0.78);
+    z-index: 30;
     border-bottom: 1px solid var(--line);
+    background: rgba(10, 10, 10, 0.88);
+    backdrop-filter: blur(14px);
   }
 
   .header-inner {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
-    min-height: 72px;
+    gap: 2rem;
+    min-height: 68px;
   }
 
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.7rem;
-    text-decoration: none;
+    gap: 0.65rem;
     flex: none;
+    text-decoration: none;
   }
 
   .brand-mark {
-    width: 44px;
-    height: 44px;
-    flex: none;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
-    overflow: hidden;
-    background: #000;
-    border: 1px solid rgba(53, 231, 242, 0.55);
-    box-shadow:
-      0 0 18px rgba(53, 231, 242, 0.3),
-      0 0 34px rgba(255, 46, 154, 0.18);
-  }
-
-  .brand-mark img {
-    width: 100%;
-    height: 100%;
     object-fit: cover;
+    border: 1px solid var(--line-strong);
   }
 
   .brand-text {
     font-family: var(--font-display);
+    font-size: 1.15rem;
     font-weight: 600;
-    font-size: 1.02rem;
-    letter-spacing: -0.02em;
+    line-height: 0.9;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
 
   .brand-text em {
-    color: var(--magenta);
+    display: block;
     font-style: normal;
-    text-shadow: 0 0 14px rgba(255, 46, 154, 0.55);
+    font-size: 0.82rem;
+    letter-spacing: 0.42em;
+    color: var(--magenta);
   }
 
   .site-nav {
     display: flex;
-    gap: 1.5rem;
+    gap: 1.9rem;
     margin-left: auto;
-    font-size: 0.9rem;
-    font-weight: 500;
   }
 
   .site-nav a {
     position: relative;
-    color: var(--muted);
+    padding: 0.4rem 0;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
     text-decoration: none;
-    padding: 0.3rem 0;
+    color: var(--muted);
   }
 
   .site-nav a::after {
@@ -296,14 +396,12 @@ const whatsapp = whatsappUrl('Hola Urban Buho Prints, quiero información del ca
     left: 0;
     bottom: 0;
     width: 0;
-    height: 2px;
-    border-radius: 2px;
-    background: linear-gradient(90deg, var(--cyan), var(--magenta));
+    height: 1px;
+    background: var(--magenta);
     transition: width 0.2s ease;
   }
 
-  .site-nav a:hover,
-  .site-nav a:focus-visible {
+  .site-nav a:hover {
     color: var(--text);
   }
 
@@ -311,143 +409,219 @@ const whatsapp = whatsappUrl('Hola Urban Buho Prints, quiero información del ca
     width: 100%;
   }
 
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    background-image: linear-gradient(120deg, var(--magenta) 0%, #b13bff 55%, var(--violet) 100%);
-    color: #fff;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 0.95rem;
-    text-decoration: none;
-    padding: 0.78rem 1.45rem;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 10px 30px -14px rgba(255, 46, 154, 0.8);
-    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
-  }
-
-  .btn:hover {
-    filter: brightness(1.08);
-    transform: translateY(-1px);
-    box-shadow: 0 14px 36px -12px rgba(255, 46, 154, 0.9);
-  }
-
-  .btn--ghost {
-    background-image: none;
-    background-color: rgba(53, 231, 242, 0.06);
-    color: var(--text);
-    border: 1px solid rgba(53, 231, 242, 0.38);
-    box-shadow: none;
-  }
-
-  .btn--ghost:hover {
-    background-color: rgba(53, 231, 242, 0.12);
-    border-color: rgba(53, 231, 242, 0.65);
-    box-shadow: 0 0 26px -8px rgba(53, 231, 242, 0.5);
-  }
-
-  .btn--sm {
-    padding: 0.5rem 1.05rem;
-    font-size: 0.82rem;
-  }
-
-  .section {
-    padding: 4.5rem 0;
-  }
-
-  .section-head {
-    max-width: 640px;
-    margin-bottom: 2.2rem;
-  }
-
-  .section-head h2 {
-    margin: 0 0 0.7rem;
-    font-size: clamp(1.7rem, 3vw, 2.3rem);
-  }
-
-  .section-head h2::after {
-    content: '';
-    display: block;
-    width: 58px;
-    height: 3px;
-    margin-top: 0.75rem;
-    border-radius: 2px;
-    background: linear-gradient(90deg, var(--cyan), var(--magenta));
-  }
-
-  .section-head p {
-    margin: 0;
-    color: var(--muted);
-  }
-
-  .site-footer {
-    margin-top: 2rem;
-    border-top: 1px solid var(--line);
-    padding: 3rem 0 2rem;
-    background:
-      radial-gradient(700px 200px at 20% 0%, rgba(255, 46, 154, 0.08), transparent 70%),
-      var(--bg-soft);
-  }
-
-  .footer-inner {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    justify-content: space-between;
-    align-items: flex-start;
-  }
-
-  .footer-brand-block {
+  .header-actions {
     display: flex;
     align-items: center;
     gap: 0.9rem;
   }
 
-  .footer-logo {
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 1px solid var(--line);
-  }
+  /* ---------- botones ---------- */
 
-  .footer-brand {
-    margin: 0;
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1.5rem;
+    border: 1px solid var(--magenta);
+    border-radius: 0;
+    background: var(--magenta);
+    color: #0a0a0a;
     font-family: var(--font-display);
+    font-size: 0.78rem;
     font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
   }
 
-  .footer-brand span {
+  .btn:hover {
+    background: transparent;
     color: var(--magenta);
   }
 
-  .footer-inner p {
-    margin: 0;
-    font-size: 0.9rem;
+  .btn--ghost {
+    background: transparent;
+    border-color: var(--line-strong);
+    color: var(--text);
   }
 
-  .footer-links {
+  .btn--ghost:hover {
+    background: var(--paper);
+    border-color: var(--paper);
+    color: var(--ink);
+  }
+
+  .btn--sm {
+    padding: 0.62rem 1rem;
+    font-size: 0.7rem;
+  }
+
+  .btn--block {
+    width: 100%;
+  }
+
+  /* ---------- menu movil ---------- */
+
+  .menu-mobile {
+    display: none;
+    position: relative;
+  }
+
+  .menu-mobile summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.5rem 0;
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .menu-mobile summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .menu-mobile[open] summary {
+    color: var(--magenta);
+  }
+
+  .menu-mobile nav {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.8rem);
+    display: flex;
+    flex-direction: column;
+    min-width: 210px;
+    padding: 0.6rem;
+    border: 1px solid var(--line);
+    background: #0d0d0c;
+    box-shadow: 0 24px 50px -30px #000;
+  }
+
+  .menu-mobile a {
+    padding: 0.7rem 0.8rem;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--text);
+  }
+
+  .menu-mobile a:hover {
+    background: #171716;
+    color: var(--magenta);
+  }
+
+  /* ---------- secciones ---------- */
+
+  .section {
+    padding: clamp(3.4rem, 7vw, 6rem) 0;
+  }
+
+  .section-head {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.2rem;
-    font-size: 0.9rem;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.4rem;
+    margin-bottom: clamp(1.6rem, 3vw, 2.6rem);
   }
 
-  .footer-links a {
+  .section-head h2 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 600;
+  }
+
+  .section-head p {
+    margin: 0;
+    max-width: 46ch;
     color: var(--muted);
+  }
+
+  /* ---------- footer ---------- */
+
+  .site-footer {
+    margin-top: 2rem;
+    border-top: 1px solid var(--line);
+    padding-top: clamp(2.6rem, 5vw, 4rem);
+    overflow: hidden;
+    background: #070707;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr repeat(3, 1fr);
+    gap: 2rem;
+    padding-bottom: 3rem;
+  }
+
+  .footer-brand img {
+    margin-bottom: 1rem;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+  }
+
+  .footer-name {
+    margin: 0 0 0.7rem;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .footer-name span {
+    color: var(--magenta);
+  }
+
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .footer-col .eyebrow {
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-col a {
+    font-size: 0.88rem;
     text-decoration: none;
+    color: var(--text);
+    width: fit-content;
   }
 
-  .footer-links a:hover {
-    color: var(--cyan);
+  .footer-col a:hover {
+    color: var(--magenta);
   }
 
-  .footer-copy {
-    margin: 2rem auto 0 !important;
-    font-size: 0.82rem;
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-word {
+    margin: 0;
+    padding: 0 0 0.1em;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(3.4rem, 17vw, 15rem);
+    line-height: 0.75;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    text-align: center;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(242, 240, 234, 0.14);
+    user-select: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -455,35 +629,48 @@ const whatsapp = whatsappUrl('Hola Urban Buho Prints, quiero información del ca
       scroll-behavior: auto;
     }
 
+    .ticker-track {
+      animation: none;
+    }
+
     *,
     *::before,
     *::after {
       transition-duration: 0.01ms !important;
-      animation-duration: 0.01ms !important;
     }
   }
 
-  @media (max-width: 420px) {
-    .brand-text {
-      display: none;
-    }
-  }
-
-  @media (max-width: 720px) {
+  @media (max-width: 960px) {
     .site-nav {
       display: none;
     }
 
-    .header-inner {
-      justify-content: space-between;
+    .menu-mobile {
+      display: block;
     }
 
+    .header-actions {
+      margin-left: auto;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
     .brand-text {
-      font-size: 0.95rem;
+      font-size: 0.98rem;
     }
 
-    .section {
-      padding: 3.2rem 0;
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 1.6rem;
     }
   }
 </style>

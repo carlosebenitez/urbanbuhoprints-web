@@ -1,5 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { whatsappUrl } from '../lib/catalogo';
+
+const whatsapp = whatsappUrl('Hola Urban Buho Prints, no encontré una página en el sitio y necesito ayuda.');
 ---
 
 <BaseLayout
@@ -7,13 +10,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   description="La página que buscas no existe. Vuelve al catálogo de Urban Buho Prints."
 >
   <section class="error">
-    <div class="container">
-      <p class="code">404</p>
-      <h1>Esta pieza no está en el catálogo</h1>
-      <p class="muted">Puede que el enlace haya cambiado o que el producto ya no esté disponible.</p>
-      <div class="acciones">
-        <a class="btn" href="/">Ir al inicio</a>
-        <a class="btn btn--ghost" href="/productos/">Ver productos</a>
+    <div class="container error-grid">
+      <p class="code" aria-hidden="true">404</p>
+
+      <div class="error-copy">
+        <p class="eyebrow">Error <b>//</b> Fuera de catálogo</p>
+        <h1>Esta pieza<br /><span class="hollow">no existe.</span></h1>
+        <p class="muted">
+          Puede que el enlace haya cambiado o que el producto ya no esté disponible.
+          Vuelve al archivo o escríbenos y lo buscamos contigo.
+        </p>
+        <div class="acciones">
+          <a class="btn" href="/">Ir al inicio</a>
+          <a class="btn btn--ghost" href="/productos/">Ver el archivo</a>
+          <a class="btn btn--ghost" href={whatsapp} target="_blank" rel="noopener">WhatsApp</a>
+        </div>
       </div>
     </div>
   </section>
@@ -21,34 +32,61 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <style>
   .error {
-    padding: clamp(5rem, 14vw, 9rem) 0;
-    text-align: center;
+    padding: clamp(3rem, 8vw, 6rem) 0 clamp(4rem, 9vw, 7rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .error-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.6rem, 5vw, 4rem);
   }
 
   .code {
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(3.5rem, 12vw, 7rem);
-    font-weight: 800;
+    font-size: clamp(7rem, 26vw, 20rem);
+    font-weight: 700;
+    line-height: 0.72;
     letter-spacing: -0.04em;
-    line-height: 1;
-    background: linear-gradient(92deg, var(--cyan), #b06bff 50%, var(--magenta));
-    -webkit-background-clip: text;
-    background-clip: text;
     color: transparent;
+    -webkit-text-stroke: 1px var(--line-strong);
+    user-select: none;
   }
 
   h1 {
-    margin: 0.4rem 0 0.7rem;
-    font-size: clamp(1.6rem, 4vw, 2.2rem);
-    letter-spacing: -0.02em;
+    margin: 0.9rem 0 1.1rem;
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+    font-weight: 700;
+    line-height: 0.88;
+    letter-spacing: -0.015em;
+  }
+
+  .hollow {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--text);
+  }
+
+  .muted {
+    max-width: 46ch;
+    margin: 0;
   }
 
   .acciones {
     display: flex;
     flex-wrap: wrap;
     gap: 0.7rem;
-    justify-content: center;
     margin-top: 2rem;
+  }
+
+  @media (max-width: 900px) {
+    .error-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .code {
+      font-size: clamp(6rem, 34vw, 12rem);
+    }
   }
 </style>

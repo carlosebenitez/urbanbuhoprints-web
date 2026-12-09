@@ -173,32 +173,38 @@ Puntos importantes:
   GitHub Pages por defecto (`build.format: 'directory'`).
 - **`@astrojs/sitemap`** genera `sitemap-index.xml` a partir de `site`; `robots.txt` lo referencia.
 
-### 4.1 Paleta, tipografía y tendencia
+### 4.1 Estilo, paleta y tipografía
 
-La paleta sale del propio logo (búho biomecánico con anillo cian y "PRINTS" en magenta) y se
-alinea con lo que hoy domina el diseño para público joven en Medellín y Colombia: estética
-**streetwear / cyber**, alto contraste sobre negro, neón heredado del Y2K y acentos ácidos.
+El sitio sigue un lenguaje **editorial / brutalista** inspirado en `loftme.co`: tipografía
+condensada en mayúsculas, retícula visible, separadores `//`, bordes rectos, imágenes a sangre
+y bloques de papel claro sobre fondo oscuro. La diferencia es que aquí el neón nace del propio
+logo (anillo cian, "PRINTS" magenta), no de una paleta importada.
 
 | Token | Hex | Uso |
 | --- | --- | --- |
-| `--bg` | `#07060C` | fondo casi negro con tinte violeta |
-| `--bg-soft` | `#0D0A16` | secciones alternas y footer |
-| `--card` | `#141020` | tarjetas y superficies |
-| `--cyan` | `#35E7F2` | color primario: precios, tags, foco, enlaces |
-| `--magenta` | `#FF2E9A` | CTA de WhatsApp, "Prints", degradados |
-| `--violet` | `#8B5CF6` | profundidad, bordes y degradados |
-| `--lime` | `#C6FF3D` | micro-acentos (badge, viñetas de categoría) |
-| `--ember` | `#FF8A2B` | reservado a detalles de producto |
-| `--text` | `#F5F2FF` | texto principal |
-| `--muted` | `#A9A3C2` | texto secundario |
+| `--bg` | `#0A0A0A` | fondo base |
+| `--bg-2` | `#111110` | superficies y tarjetas |
+| `--paper` | `#EFECE4` | bloque claro del taller y hover de botones |
+| `--text` | `#F2F0EA` | texto principal |
+| `--muted` | `#9B968D` | texto secundario |
+| `--line` | `rgba(242,240,234,.16)` | retícula, bordes y separadores |
+| `--line-strong` | `rgba(242,240,234,.42)` | contornos de énfasis y títulos huecos |
+| `--cyan` | `#35E7F2` | respaldo gráfico (posters, resplandores) |
+| `--magenta` | `#FF2E9A` | acento primario: CTAs, `//`, índices, precios |
+| `--violet` | `#8B5CF6` | profundidad en posters y detalles |
+| `--lime` | `#C6FF3D` | micro-acento puntual |
 
 Reglas de aplicación:
 
-- **60 / 30 / 10**: negro-violeta domina, cian estructura, magenta solo en acciones y acentos.
-- El lima no se usa en botones ni párrafos: únicamente puntos, badges y detalles de 8 px.
-- Los degradados van de cian a magenta pasando por violeta (títulos, línea del header, 404).
-- Contraste alto pensado para pantallas OLED de celular, que es donde llega la mayoría del tráfico desde Instagram/TikTok.
-- Tipografía: **Space Grotesk** para títulos y botones (geométrica, técnica) e **Inter** para texto.
+- **Monocromo primero**: el sitio es casi blanco y negro; el color entra en dosis pequeñas
+  (índices, `//`, un borde, un resplandor), nunca en párrafos ni fondos grandes.
+- **Magenta = acción**: botón de WhatsApp, pestaña activa, flechas y numeración.
+- **Títulos huecos** (`-webkit-text-stroke`) para la segunda línea del hero y del 404.
+- **Sin sombras suaves ni píldoras**: esquinas rectas, bordes de 1 px y mucho aire.
+- **Tipografía**: **Barlow Condensed** (400–700) para títulos, botones, etiquetas y metadatos;
+  **Inter** para párrafos y descripciones.
+- **Marquesinas**: cinta superior con datos del taller y banda tipográfica bajo el hero; ambas
+  se detienen con `prefers-reduced-motion`.
 
 ### 4.2 Logo y favicon
 

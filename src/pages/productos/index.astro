@@ -1,92 +1,128 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
-import { categorias, productos } from '../../lib/catalogo';
+import { categorias, contarCategoria, porCategoria, productos, slugCategoria } from '../../lib/catalogo';
 ---
 
 <BaseLayout
-  title="Todos los productos | Urban Buho Prints"
-  description="Catálogo completo: bolsos rígidos PETG, charms, pines y figuras articuladas impresas en 3D en Medellín."
+  title="Archivo completo | Urban Buho Prints"
+  description="Todas las piezas de Urban Buho Prints: bolsos rígidos PETG, charms, pines y figuras articuladas impresas en 3D en Medellín."
 >
-  <section class="section">
+  <section class="archive-head">
     <div class="container">
-      <nav class="migas" aria-label="Migas de pan">
-        <a href="/">Inicio</a>
-        <span aria-hidden="true">/</span>
-        <span>Productos</span>
-      </nav>
-
-      <header class="section-head">
-        <h1>Todos los <span class="grad">productos</span></h1>
-        <p>{productos.length} piezas en {categorias.length} categorías. Cada una se fabrica bajo pedido.</p>
-      </header>
-
-      {categorias.map((categoria) => (
-        <section class="bloque">
-          <h2>{categoria}</h2>
-          <div class="grid">
-            {productos
-              .filter((producto) => producto.categoria === categoria)
-              .map((producto) => <ProductCard producto={producto} />)}
-          </div>
-        </section>
-      ))}
+      <p class="eyebrow">Archivo <b>//</b> {productos.length} piezas</p>
+      <h1>Todos los<br /><span class="hollow">objetos</span></h1>
+      <div class="head-row">
+        <p class="muted">
+          Catálogo completo, agrupado por familia. Cada pieza se fabrica bajo pedido y se
+          coordina por WhatsApp.
+        </p>
+        <a class="btn btn--ghost" href="/#catalogo">Volver al catálogo</a>
+      </div>
     </div>
   </section>
+
+  <div class="container archive-body">
+    {categorias.map((categoria, indice) => (
+      <section class="bloque" id={slugCategoria(categoria)}>
+        <header class="bloque-head">
+          <span class="bloque-index">0{indice + 1}</span>
+          <h2>{categoria}</h2>
+          <span class="bloque-count">{contarCategoria(categoria)} piezas</span>
+        </header>
+        <div class="grid">
+          {porCategoria(categoria).map((producto) => <ProductCard producto={producto} />)}
+        </div>
+      </section>
+    ))}
+  </div>
 </BaseLayout>
 
 <style>
-  .migas {
-    display: flex;
-    gap: 0.4rem;
-    font-size: 0.85rem;
-    color: var(--muted);
-    margin-bottom: 1.4rem;
-  }
-
-  .migas a {
-    text-decoration: none;
-  }
-
-  .migas a:hover {
-    color: var(--cyan);
-  }
-
-  h1 {
-    margin: 0 0 0.5rem;
-    font-size: clamp(1.9rem, 4vw, 2.6rem);
-    letter-spacing: -0.025em;
-  }
-
-  .bloque {
-    margin-bottom: 3rem;
-  }
-
-  .bloque h2 {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    font-size: 0.95rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 0 0 1rem;
-    padding-bottom: 0.6rem;
+  .archive-head {
+    padding: clamp(2.6rem, 6vw, 4.5rem) 0 clamp(2rem, 4vw, 3rem);
     border-bottom: 1px solid var(--line);
   }
 
-  .bloque h2::before {
-    content: '';
-    width: 8px;
-    height: 8px;
-    border-radius: 2px;
-    background: var(--lime);
-    box-shadow: 0 0 12px rgba(198, 255, 61, 0.7);
+  .archive-head h1 {
+    margin: 1rem 0 1.6rem;
+    font-size: clamp(3rem, 9vw, 7rem);
+    font-weight: 700;
+    line-height: 0.84;
+    letter-spacing: -0.015em;
+  }
+
+  .hollow {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--text);
+  }
+
+  .head-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.4rem;
+  }
+
+  .head-row p {
+    margin: 0;
+    max-width: 48ch;
+  }
+
+  .archive-body {
+    padding-bottom: clamp(2rem, 5vw, 4rem);
+  }
+
+  .bloque {
+    padding: clamp(2.2rem, 4vw, 3.4rem) 0 0;
+    scroll-margin-top: 90px;
+  }
+
+  .bloque-head {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.6rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bloque-index {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--magenta);
+  }
+
+  .bloque h2 {
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+    font-weight: 600;
+  }
+
+  .bloque-count {
+    margin-left: auto;
+    font-family: var(--font-display);
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
   }
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 1.3rem;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 2rem 1.2rem;
+  }
+
+  @media (max-width: 560px) {
+    .bloque-head {
+      flex-wrap: wrap;
+    }
+
+    .bloque-count {
+      margin-left: 0;
+      width: 100%;
+    }
   }
 </style>

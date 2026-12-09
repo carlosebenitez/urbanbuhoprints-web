@@ -1,9 +1,32 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductCard from '../components/ProductCard.astro';
-import { categorias, productos, whatsappUrl } from '../lib/catalogo';
+import {
+  categorias,
+  contarCategoria,
+  productos,
+  slugCategoria,
+  whatsappUrl,
+} from '../lib/catalogo';
 
 const pedidoGeneral = whatsappUrl('Hola Urban Buho Prints, quiero información del catálogo y precios.');
+
+const pasos = [
+  {
+    titulo: 'Elige tu pieza',
+    texto: 'Filtra por categoría o abre la ficha del producto que te interesa.',
+  },
+  {
+    titulo: 'Escríbenos',
+    texto: 'El botón de WhatsApp abre el chat con el nombre y el precio ya escritos.',
+  },
+  {
+    titulo: 'Confirmamos y fabricamos',
+    texto: 'Acordamos color, acabado, tiempo de producción y envío en Medellín o al resto del país.',
+  },
+];
+
+const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Bajo pedido'];
 ---
 
 <BaseLayout
@@ -11,81 +34,185 @@ const pedidoGeneral = whatsappUrl('Hola Urban Buho Prints, quiero información d
   description="Catálogo de bolsos rígidos en PETG, charms, pines y figuras articuladas impresas en 3D en Medellín. Diseño de autor y fabricación bajo pedido."
 >
   <section class="hero">
-    <div class="container hero-inner">
-      <span class="badge">Medellín · Impresión 3D de autor</span>
-      <h1>Bolsos, charms y figuras <span class="grad">que no se ven en ninguna vitrina.</span></h1>
-      <p class="lead">
-        Piezas rígidas en PETG, accesorios intercambiables y figuras multi-ensamble diseñadas
-        y fabricadas una por una en nuestro taller.
-      </p>
-      <div class="hero-actions">
-        <a class="btn" href="#catalogo">Ver catálogo</a>
-        <a class="btn btn--ghost" href={pedidoGeneral} target="_blank" rel="noopener">Pedir por WhatsApp</a>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Catálogo 2026 <b>//</b> Medellín</p>
+        <h1>
+          Objetos<br />
+          impresos<br />
+          <span class="hollow">en 3D.</span>
+        </h1>
+        <p class="lead">
+          Bolsos rígidos en PETG, charms y figuras multi-ensamble. Diseñados y fabricados
+          uno por uno en nuestro taller.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#catalogo">Ver catálogo</a>
+          <a class="btn btn--ghost" href={pedidoGeneral} target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
       </div>
-      <ul class="hero-stats">
-        <li><strong>PETG</strong><span>Alta resistencia</span></li>
-        <li><strong>Hecho a mano</strong><span>Una pieza a la vez</span></li>
-        <li><strong>Envíos</strong><span>Colombia</span></li>
-      </ul>
+
+      <div class="hero-media">
+        <div class="hero-poster">
+          <img src="/logo-512.png" alt="Emblema de Urban Buho Prints" width="512" height="512" />
+          <span class="tag tag--tl">PETG // PLA</span>
+          <span class="tag tag--tr">Medellín</span>
+          <span class="tag tag--bl">Edición 2026</span>
+          <span class="tag tag--br">Hecho a mano</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container hero-foot">
+      <span>3D printed. Hand finished.</span>
+      <span>Desliza // 01</span>
     </div>
   </section>
 
+  <div class="band" aria-hidden="true">
+    <div class="band-track">
+      {[0, 1].map(() => (
+        <div class="band-group">
+          {marquee.map((item) => (
+            <>
+              <span>{item}</span>
+              <i>//</i>
+            </>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+
   <section id="catalogo" class="section">
     <div class="container">
-      <header class="section-head">
-        <h2>Catálogo</h2>
-        <p>Filtra por categoría y escríbenos por WhatsApp con la pieza que te guste.</p>
-      </header>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Catálogo <b>//</b> {productos.length} piezas</p>
+          <h2>Piezas<br />disponibles</h2>
+        </div>
+        <p>Filtra por categoría y abre la ficha para ver materiales y tiempos de producción.</p>
+      </div>
 
-      <div class="filtros" role="group" aria-label="Filtrar catálogo por categoría">
-        <button class="chip is-active" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+      <div class="tabs" role="group" aria-label="Filtrar catálogo por categoría">
+        <button class="tab is-active" type="button" data-filtro="todos" data-slug="todos" aria-pressed="true">
+          Todos <span>{productos.length}</span>
+        </button>
         {categorias.map((categoria) => (
-          <button class="chip" type="button" data-filtro={categoria} aria-pressed="false">{categoria}</button>
+          <button
+            class="tab"
+            type="button"
+            data-filtro={categoria}
+            data-slug={slugCategoria(categoria)}
+            aria-pressed="false"
+          >
+            {categoria} <span>{contarCategoria(categoria)}</span>
+          </button>
         ))}
       </div>
 
-      <div class="grid" id="grid-productos">
-        {productos.map((producto) => <ProductCard producto={producto} />)}
+      <div class="grid">
+        {productos.map((producto, indice) => (
+          <ProductCard producto={producto} priority={indice < 4} />
+        ))}
       </div>
 
       <p class="vacio muted" id="sin-resultados" hidden>No hay piezas en esta categoría por ahora.</p>
     </div>
   </section>
 
-  <section id="como-comprar" class="section section-alt">
-    <div class="container">
-      <header class="section-head">
-        <h2>Cómo comprar</h2>
-        <p>Sin carrito ni pasarela: coordinamos todo por WhatsApp para ajustar color, acabado y entrega.</p>
-      </header>
+  <section id="taller" class="workshop">
+    <div class="container workshop-grid">
+      <div>
+        <p class="eyebrow eyebrow--ink">Taller <b>//</b> Medellín</p>
+        <h2>Impreso en 3D.<br /><span>Terminado a mano.</span></h2>
+      </div>
+      <div class="workshop-copy">
+        <p>
+          Cada pieza se imprime por capas, se limpia, se lija y se pule a mano. No hay dos
+          exactamente iguales: eso es parte del objeto, no un defecto.
+        </p>
+        <dl class="stats">
+          <div>
+            <dt>0.12<span>mm</span></dt>
+            <dd>Altura de capa</dd>
+          </div>
+          <div>
+            <dt>PETG<span>/PLA</span></dt>
+            <dd>Materiales</dd>
+          </div>
+          <div>
+            <dt>1<span>×1</span></dt>
+            <dd>Una pieza a la vez</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
 
-      <ol class="pasos">
-        <li>
-          <span class="paso-num">1</span>
-          <h3>Elige tu pieza</h3>
-          <p>Filtra el catálogo o abre la ficha del producto que te interesa.</p>
-        </li>
-        <li>
-          <span class="paso-num">2</span>
-          <h3>Escríbenos</h3>
-          <p>El botón de WhatsApp abre el chat con el nombre y el precio ya escritos.</p>
-        </li>
-        <li>
-          <span class="paso-num">3</span>
-          <h3>Confirmamos y fabricamos</h3>
-          <p>Acordamos acabado, tiempo de producción y envío en Medellín o al resto del país.</p>
-        </li>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Explora <b>//</b> Por categoría</p>
+          <h2>Encuentra<br />tu pieza</h2>
+        </div>
+        <p>Tres familias de objetos, un mismo taller. Toca una categoría para filtrar el catálogo.</p>
+      </div>
+
+      <div class="tiles">
+        {categorias.map((categoria, indice) => (
+          <a class="tile" href={`/?categoria=${slugCategoria(categoria)}#catalogo`} data-categoria-link={slugCategoria(categoria)}>
+            <span class="tile-index">0{indice + 1}</span>
+            <span class="tile-name">{categoria}</span>
+            <span class="tile-count">{contarCategoria(categoria)} piezas</span>
+            <span class="tile-arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="como-comprar" class="section steps-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Pedidos <b>//</b> Sin carrito</p>
+          <h2>Cómo comprar</h2>
+        </div>
+        <p>Sin pasarela ni registro: coordinamos todo por WhatsApp para ajustar color, acabado y entrega.</p>
+      </div>
+
+      <ol class="steps">
+        {pasos.map((paso, indice) => (
+          <li>
+            <span class="num">0{indice + 1}</span>
+            <div>
+              <h3>{paso.titulo}</h3>
+              <p>{paso.texto}</p>
+            </div>
+          </li>
+        ))}
       </ol>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container cta-inner">
+      <p class="eyebrow">Pedidos <b>//</b> WhatsApp</p>
+      <h2>¿Listo para<br /><span class="hollow">encargar?</span></h2>
+      <a class="btn" href={pedidoGeneral} target="_blank" rel="noopener">Escribir al taller</a>
+      <p class="muted small">Respondemos el mismo día hábil · Lun a sáb, 9:00 a 18:00</p>
     </div>
   </section>
 </BaseLayout>
 
 <script>
-  const botones = document.querySelectorAll('[data-filtro]');
-  const tarjetas = document.querySelectorAll('[data-categoria]');
+  const tabs = Array.from(document.querySelectorAll('[data-filtro]'));
+  const tarjetas = Array.from(document.querySelectorAll('[data-categoria]'));
   const vacio = document.getElementById('sin-resultados');
 
-  function aplicar(filtro) {
+  function aplicar(filtro, slug) {
     let visibles = 0;
 
     tarjetas.forEach((tarjeta) => {
@@ -94,197 +221,487 @@ const pedidoGeneral = whatsappUrl('Hola Urban Buho Prints, quiero información d
       if (coincide) visibles += 1;
     });
 
-    botones.forEach((boton) => {
-      const activo = boton.getAttribute('data-filtro') === filtro;
-      boton.classList.toggle('is-active', activo);
-      boton.setAttribute('aria-pressed', String(activo));
+    tabs.forEach((tab) => {
+      const activo = tab.getAttribute('data-filtro') === filtro;
+      tab.classList.toggle('is-active', activo);
+      tab.setAttribute('aria-pressed', String(activo));
     });
 
     if (vacio) vacio.hidden = visibles !== 0;
+
+    const url = new URL(window.location.href);
+    if (slug && slug !== 'todos') {
+      url.searchParams.set('categoria', slug);
+      url.hash = 'catalogo';
+      history.replaceState(null, '', url);
+    } else {
+      url.searchParams.delete('categoria');
+      history.replaceState(null, '', url);
+    }
   }
 
-  botones.forEach((boton) => {
-    boton.addEventListener('click', () => {
-      const filtro = boton.getAttribute('data-filtro');
-      if (filtro) aplicar(filtro);
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const filtro = tab.getAttribute('data-filtro');
+      if (filtro) aplicar(filtro, tab.getAttribute('data-slug') || 'todos');
     });
   });
+
+  const param = new URLSearchParams(window.location.search).get('categoria');
+  const inicial = tabs.find((tab) => tab.getAttribute('data-slug') === param);
+  if (inicial) {
+    aplicar(inicial.getAttribute('data-filtro') || 'todos', param);
+  }
 </script>
 
 <style>
+  /* ---------- hero ---------- */
+
   .hero {
-    padding: clamp(3.5rem, 9vw, 7rem) 0 3.5rem;
-    border-bottom: 1px solid var(--line);
+    padding: clamp(2.6rem, 6vw, 5rem) 0 0;
   }
 
-  .hero-inner {
-    max-width: 760px;
-  }
-
-  .badge {
-    display: inline-flex;
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
     align-items: center;
-    gap: 0.5rem;
-    font-size: 0.76rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--lime);
-    background: rgba(198, 255, 61, 0.08);
-    border: 1px solid rgba(198, 255, 61, 0.3);
-    padding: 0.32rem 0.85rem;
-    border-radius: 999px;
-    margin-bottom: 1.4rem;
+    gap: clamp(2rem, 5vw, 4.5rem);
   }
 
-  .badge::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--lime);
-    box-shadow: 0 0 10px var(--lime);
+  .hero h1 {
+    margin: 1rem 0 1.4rem;
+    font-size: clamp(3.6rem, 10.5vw, 8.4rem);
+    font-weight: 700;
+    line-height: 0.82;
+    letter-spacing: -0.015em;
   }
 
-  h1 {
-    font-size: clamp(2.1rem, 5.2vw, 3.6rem);
-    margin: 0 0 1.1rem;
+  .hollow {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--text);
   }
 
   .lead {
-    font-size: clamp(1rem, 1.6vw, 1.15rem);
-    color: var(--muted);
+    max-width: 42ch;
     margin: 0 0 2rem;
-    max-width: 60ch;
+    color: var(--muted);
+    font-size: 1.02rem;
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.8rem;
+    gap: 0.7rem;
   }
 
-  .hero-stats {
+  .hero-media {
     display: flex;
-    flex-wrap: wrap;
-    gap: 2.5rem;
-    list-style: none;
-    padding: 2.2rem 0 0;
-    margin: 2.6rem 0 0;
-    border-top: 1px solid var(--line);
+    justify-content: flex-end;
   }
 
-  .hero-stats li {
-    display: flex;
-    flex-direction: column;
-    font-size: 0.85rem;
+  .hero-poster {
+    position: relative;
+    width: min(100%, 480px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    padding: clamp(2rem, 6vw, 3.4rem);
+    border: 1px solid var(--line);
+    background-color: #101010;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 25%),
+      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 25%),
+      radial-gradient(120% 120% at 100% 0%, rgba(255, 46, 154, 0.16), transparent 55%),
+      radial-gradient(100% 100% at 0% 100%, rgba(53, 231, 242, 0.12), transparent 60%);
+  }
+
+  .hero-poster img {
+    width: 72%;
+    height: auto;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(242, 240, 234, 0.18), 0 40px 90px -60px rgba(53, 231, 242, 0.9);
+  }
+
+  .tag {
+    position: absolute;
+    font-family: var(--font-display);
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
     color: var(--muted);
   }
 
-  .hero-stats strong {
+  .tag--tl { top: 0.9rem; left: 0.9rem; }
+  .tag--tr { top: 0.9rem; right: 0.9rem; }
+  .tag--bl { bottom: 0.9rem; left: 0.9rem; }
+  .tag--br { bottom: 0.9rem; right: 0.9rem; color: var(--magenta); }
+
+  .hero-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: clamp(2.2rem, 5vw, 3.6rem);
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--line);
     font-family: var(--font-display);
-    font-size: 1.05rem;
-    color: var(--cyan);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
   }
 
-  .filtros {
+  /* ---------- banda ---------- */
+
+  .band {
+    margin-top: 1.6rem;
+    border-block: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  .band-track {
+    display: flex;
+    width: max-content;
+    animation: band 26s linear infinite;
+  }
+
+  .band-group {
+    display: flex;
+    align-items: center;
+  }
+
+  .band-group span,
+  .band-group i {
+    padding: 0.7rem 1.2rem;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5.5vw, 4.2rem);
+    font-weight: 600;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .band-group i {
+    font-style: normal;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--line-strong);
+  }
+
+  @keyframes band {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* ---------- catalogo ---------- */
+
+  .tabs {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-bottom: 1.8rem;
+    gap: 0.4rem 1.6rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--line);
   }
 
-  .chip {
-    font: inherit;
-    font-size: 0.88rem;
-    cursor: pointer;
-    padding: 0.45rem 1rem;
-    border-radius: 999px;
+  .tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
     background: transparent;
     color: var(--muted);
-    border: 1px solid var(--line);
-    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease;
   }
 
-  .chip:hover {
+  .tab span {
+    font-size: 0.66rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  .tab:hover {
     color: var(--text);
-    border-color: rgba(53, 231, 242, 0.5);
-    background: rgba(53, 231, 242, 0.06);
   }
 
-  .chip.is-active {
-    background: var(--cyan);
-    border-color: var(--cyan);
-    color: var(--accent-ink);
-    font-weight: 700;
-    box-shadow: 0 0 24px -6px rgba(53, 231, 242, 0.6);
+  .tab.is-active {
+    color: var(--text);
+    border-bottom-color: var(--magenta);
+  }
+
+  .tab.is-active span {
+    color: var(--magenta);
   }
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 1.3rem;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 2rem 1.2rem;
   }
 
   .vacio {
-    margin-top: 1.5rem;
+    margin-top: 2rem;
   }
 
-  .section-alt {
-    background:
-      radial-gradient(650px 260px at 85% 10%, rgba(255, 46, 154, 0.09), transparent 70%),
-      var(--bg-soft);
-    border-block: 1px solid var(--line);
+  /* ---------- taller ---------- */
+
+  .workshop {
+    margin-top: clamp(2rem, 5vw, 4rem);
+    padding: clamp(3rem, 7vw, 5.5rem) 0;
+    background: var(--paper);
+    color: var(--ink);
   }
 
-  .pasos {
+  .workshop-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.3rem;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .eyebrow--ink {
+    color: #6b675f;
+  }
+
+  .eyebrow--ink b {
+    color: var(--magenta);
+  }
+
+  .workshop h2 {
+    margin-top: 0.9rem;
+    font-size: clamp(2.4rem, 5.6vw, 4rem);
+    font-weight: 700;
+    line-height: 0.9;
+  }
+
+  .workshop h2 span {
+    color: #7a756b;
+  }
+
+  .workshop-copy p {
+    margin: 0 0 2rem;
+    max-width: 46ch;
+    color: #3a372f;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 0;
+    padding-top: 1.4rem;
+    border-top: 1px solid rgba(10, 10, 10, 0.25);
+  }
+
+  .stats dt {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .stats dt span {
+    font-size: 0.55em;
+    color: #6b675f;
+  }
+
+  .stats dd {
+    margin: 0.4rem 0 0;
+    font-family: var(--font-display);
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #6b675f;
+  }
+
+  /* ---------- tiles ---------- */
+
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 260px;
+    padding: 1.3rem;
+    border: 1px solid var(--line);
+    background: #0e0e0d;
+    text-decoration: none;
+    overflow: hidden;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .tile::after {
+    content: '';
+    position: absolute;
+    right: -22%;
+    bottom: -22%;
+    width: 62%;
+    aspect-ratio: 1;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    transition: border-color 0.2s ease;
+  }
+
+  .tile:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .tile:hover::after {
+    border-color: rgba(10, 10, 10, 0.3);
+  }
+
+  .tile-index {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--magenta);
+  }
+
+  .tile-name {
+    position: relative;
+    z-index: 1;
+    margin: 2rem 0 0.4rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+    font-weight: 700;
+    line-height: 0.92;
+    text-transform: uppercase;
+  }
+
+  .tile-count {
+    font-family: var(--font-display);
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .tile:hover .tile-count {
+    color: #6b675f;
+  }
+
+  .tile-arrow {
+    position: absolute;
+    right: 1.2rem;
+    bottom: 1rem;
+    font-size: 1.3rem;
+    color: var(--magenta);
+  }
+
+  /* ---------- pasos ---------- */
+
+  .steps {
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
-  .pasos li {
-    position: relative;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 1.6rem 1.4rem;
+  .steps li {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1.4rem;
+    padding: 1.6rem 0;
+    border-top: 1px solid var(--line);
   }
 
-  .paso-num {
-    display: inline-grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 50%;
-    margin-bottom: 0.9rem;
+  .steps li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .num {
     font-family: var(--font-display);
-    font-weight: 700;
-    color: #fff;
-    background-image: linear-gradient(135deg, var(--magenta), var(--violet));
-    box-shadow: 0 0 18px -4px rgba(255, 46, 154, 0.6);
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--magenta);
   }
 
-  .pasos li {
-    transition: border-color 0.18s ease, transform 0.18s ease;
+  .steps h3 {
+    margin-bottom: 0.3rem;
+    font-size: 1.35rem;
+    font-weight: 600;
   }
 
-  .pasos li:hover {
-    border-color: rgba(139, 92, 246, 0.5);
-    transform: translateY(-2px);
-  }
-
-  .pasos h3 {
-    margin: 0 0 0.4rem;
-    font-size: 1.02rem;
-  }
-
-  .pasos p {
+  .steps p {
     margin: 0;
+    max-width: 58ch;
     color: var(--muted);
-    font-size: 0.9rem;
+  }
+
+  /* ---------- cta ---------- */
+
+  .cta {
+    padding: clamp(3.4rem, 8vw, 6.5rem) 0;
+    border-top: 1px solid var(--line);
+    background:
+      radial-gradient(700px 300px at 50% 120%, rgba(255, 46, 154, 0.14), transparent 70%),
+      #0b0b0b;
+    text-align: center;
+  }
+
+  .cta-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.4rem;
+  }
+
+  .cta h2 {
+    font-size: clamp(2.8rem, 7vw, 5.6rem);
+    font-weight: 700;
+    line-height: 0.88;
+  }
+
+  .cta .small {
+    margin: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .band-track {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 920px) {
+    .hero-grid,
+    .workshop-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-poster {
+      width: min(100%, 420px);
+      margin-inline: auto;
+    }
+
+    .tiles {
+      grid-template-columns: 1fr;
+    }
+
+    .tile {
+      min-height: 190px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .steps li {
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+
+    .stats {
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+    }
   }
 </style>

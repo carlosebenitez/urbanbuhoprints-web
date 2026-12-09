@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
+import ProductMedia from '../../components/ProductMedia.astro';
 import {
   SITIO,
   formatearPrecio,
@@ -59,27 +60,21 @@ const datosEstructurados = {
     <div class="container">
       <nav class="migas" aria-label="Migas de pan">
         <a href="/">Inicio</a>
-        <span aria-hidden="true">/</span>
-        <a href="/productos/">Productos</a>
-        <span aria-hidden="true">/</span>
-        <span>{producto.nombre}</span>
+        <span>/</span>
+        <a href="/productos/">Archivo</a>
+        <span>/</span>
+        <span class="actual">{producto.nombre}</span>
       </nav>
 
       <div class="ficha-grid">
         <div class="ficha-media">
-          <img
-            src={producto.imagen}
-            alt={producto.nombre}
-            width="800"
-            height="800"
-            fetchpriority="high"
-            decoding="async"
-            onerror="this.onerror=null;this.src='/productos/placeholder.svg';"
-          />
+          <ProductMedia producto={producto} priority={true} indice={productos.findIndex((item) => item.slug === producto.slug) + 1} />
         </div>
 
         <div class="ficha-info">
-          <span class="tag">{producto.categoria}</span>
+          <p class="eyebrow">
+            {producto.categoria} <b>//</b> {producto.material}
+          </p>
           <h1>{producto.nombre}</h1>
           <p class="precio">{precio}</p>
           <p class="descripcion">{producto.descripcion}</p>
@@ -104,12 +99,14 @@ const datosEstructurados = {
           </dl>
 
           <div class="acciones">
-            <a class="btn" href={whatsappUrl(mensaje)} target="_blank" rel="noopener">Pedir por WhatsApp</a>
-            <a class="btn btn--ghost" href="/productos/">Ver más productos</a>
+            <a class="btn" href={whatsappUrl(mensaje)} target="_blank" rel="noopener">
+              Pedir por WhatsApp
+            </a>
+            <a class="btn btn--ghost" href="/productos/">Seguir viendo</a>
           </div>
 
-          <p class="nota muted">
-            Los colores y acabados se confirman por WhatsApp antes de imprimir. Cada pieza puede
+          <p class="nota small muted">
+            Colores y acabados se confirman por WhatsApp antes de imprimir. Cada pieza puede
             tener pequeñas variaciones por ser fabricación artesanal.
           </p>
         </div>
@@ -118,12 +115,15 @@ const datosEstructurados = {
   </section>
 
   {relacionados.length > 0 && (
-    <section class="section relacionados">
+    <section class="section relacionadas">
       <div class="container">
-        <header class="section-head">
-          <h2>También te puede gustar</h2>
-          <p>Otras piezas de la categoría {producto.categoria}.</p>
-        </header>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Colección <b>//</b> {producto.categoria}</p>
+            <h2>También te<br />puede gustar</h2>
+          </div>
+          <p>Otras piezas de la misma familia, con el mismo proceso.</p>
+        </div>
         <div class="grid">
           {relacionados.map((item) => <ProductCard producto={item} />)}
         </div>
@@ -134,16 +134,20 @@ const datosEstructurados = {
 
 <style>
   .ficha {
-    padding: 2.5rem 0 4rem;
+    padding: clamp(1.6rem, 3vw, 2.4rem) 0 clamp(2.4rem, 5vw, 4rem);
   }
 
   .migas {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
-    font-size: 0.85rem;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: clamp(1.4rem, 3vw, 2.2rem);
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
     color: var(--muted);
-    margin-bottom: 1.6rem;
   }
 
   .migas a {
@@ -151,123 +155,106 @@ const datosEstructurados = {
   }
 
   .migas a:hover {
-    color: var(--cyan);
+    color: var(--magenta);
+  }
+
+  .migas span {
+    color: var(--line-strong);
+  }
+
+  .migas .actual {
+    color: var(--text);
   }
 
   .ficha-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(1.5rem, 4vw, 3.5rem);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(1.8rem, 4.5vw, 4rem);
     align-items: start;
   }
 
   .ficha-media {
     position: sticky;
-    top: 96px;
-    border-radius: var(--radius);
+    top: 92px;
+    aspect-ratio: 4 / 5;
     overflow: hidden;
-    border: 1px solid rgba(139, 92, 246, 0.35);
-    background: linear-gradient(145deg, #1e1731, #0b0912);
-    box-shadow: 0 30px 80px -50px rgba(53, 231, 242, 0.7);
-    aspect-ratio: 1 / 1;
+    border: 1px solid var(--line);
+    background: #121212;
   }
 
-  .ficha-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .tag {
-    display: inline-block;
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--cyan);
-    background: rgba(53, 231, 242, 0.1);
-    border: 1px solid rgba(53, 231, 242, 0.22);
-    padding: 0.2rem 0.6rem;
-    border-radius: 999px;
-    margin-bottom: 0.9rem;
-  }
-
-  h1 {
-    margin: 0 0 0.7rem;
-    font-size: clamp(1.8rem, 3.6vw, 2.5rem);
-    line-height: 1.12;
-    letter-spacing: -0.025em;
+  .ficha-info h1 {
+    margin: 0.8rem 0 0.6rem;
+    font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+    font-weight: 700;
+    line-height: 0.9;
   }
 
   .precio {
-    margin: 0 0 1.1rem;
+    margin: 0 0 1.4rem;
     font-family: var(--font-display);
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: var(--cyan);
-    text-shadow: 0 0 26px rgba(53, 231, 242, 0.35);
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--text);
   }
 
   .descripcion {
-    margin: 0 0 1.6rem;
+    max-width: 46ch;
+    margin: 0 0 1.8rem;
     color: var(--muted);
-    max-width: 55ch;
   }
 
   .specs {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    overflow: hidden;
     margin: 0 0 1.8rem;
+    border-top: 1px solid var(--line);
   }
 
   .specs div {
-    background: var(--card-2);
-    padding: 0.85rem 1rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
   }
 
   .specs dt {
-    font-size: 0.72rem;
-    letter-spacing: 0.07em;
+    font-family: var(--font-display);
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--muted);
   }
 
   .specs dd {
-    margin: 0.15rem 0 0;
-    font-size: 0.92rem;
+    margin: 0;
+    text-align: right;
+    font-size: 0.9rem;
   }
 
   .acciones {
     display: flex;
     flex-wrap: wrap;
     gap: 0.7rem;
-    margin-bottom: 1.3rem;
+    margin-bottom: 1.2rem;
   }
 
   .nota {
-    font-size: 0.82rem;
+    max-width: 46ch;
     margin: 0;
-    max-width: 55ch;
   }
 
-  .relacionados {
+  .relacionadas {
     border-top: 1px solid var(--line);
-    background:
-      radial-gradient(650px 240px at 15% 0%, rgba(53, 231, 242, 0.07), transparent 70%),
-      var(--bg-soft);
   }
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 1.3rem;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 2rem 1.2rem;
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 900px) {
     .ficha-grid {
       grid-template-columns: 1fr;
     }

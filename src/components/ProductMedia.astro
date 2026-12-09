@@ -1,0 +1,123 @@
+---
+import { formatearPrecio, tieneImagen, type Producto } from '../lib/catalogo';
+
+interface Props {
+  producto: Producto;
+  priority?: boolean;
+  /** Posicion 1-based dentro del catalogo; se usa como numero de lamina. */
+  indice?: number;
+}
+
+const { producto, priority = false, indice } = Astro.props;
+const hayFoto = tieneImagen(producto.imagen);
+const precio = formatearPrecio(producto.precioCop);
+const lamina = typeof indice === 'number' ? String(indice).padStart(2, '0') : null;
+---
+
+{
+  hayFoto ? (
+    <img
+      class="media-img"
+      src={producto.imagen}
+      alt={producto.nombre}
+      width="800"
+      height="1000"
+      loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchpriority={priority ? 'high' : 'auto'}
+    />
+  ) : (
+    <div class="poster">
+      <span class="poster-top">
+        Urban Buho <i>//</i> {producto.categoria}
+      </span>
+
+      <div class="poster-foot">
+        {lamina && <span class="poster-num" aria-hidden="true">{lamina}</span>}
+        <span class="poster-spec">
+          {producto.material} <i>—</i> {precio}
+        </span>
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .media-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .poster {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    padding: 0.9rem;
+    container-type: inline-size;
+    overflow: hidden;
+    background-color: #121212;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 20%),
+      radial-gradient(120% 110% at 100% 0%, rgba(255, 46, 154, 0.16), transparent 55%),
+      radial-gradient(100% 100% at 0% 100%, rgba(53, 231, 242, 0.12), transparent 60%);
+  }
+
+  .poster::after {
+    content: '';
+    position: absolute;
+    right: -20%;
+    top: 22%;
+    width: 78%;
+    aspect-ratio: 1;
+    border: 1px solid rgba(53, 231, 242, 0.35);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(255, 46, 154, 0.2);
+  }
+
+  .poster-top,
+  .poster-spec {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-display);
+    font-size: clamp(0.58rem, 5cqw, 0.72rem);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .poster-top i,
+  .poster-spec i {
+    color: var(--magenta);
+    font-style: normal;
+  }
+
+  .poster-foot {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+
+  .poster-num {
+    font-family: var(--font-display);
+    font-size: 34cqw;
+    font-weight: 700;
+    line-height: 0.62;
+    letter-spacing: -0.03em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(242, 240, 234, 0.38);
+    user-select: none;
+  }
+
+  .poster-spec {
+    padding-bottom: 0.15rem;
+    text-align: right;
+  }
+</style>
