@@ -40,6 +40,18 @@ const materiales = [
     texto:
       'Ideal para figuras, charms y piezas de exhibición: reproduce mejor los detalles pequeños y deja un acabado mate muy limpio.',
   },
+  {
+    sigla: 'TPU',
+    nombre: 'Flexibilidad y agarre',
+    texto:
+      'Material flexible para piezas que necesitan absorber movimiento, tener tacto suave o adaptarse mejor al uso.',
+  },
+  {
+    sigla: 'ASA',
+    nombre: 'Resistencia exterior',
+    texto:
+      'Material técnico para piezas que requieren mayor resistencia en exteriores. Su uso se confirma según el proyecto.',
+  },
 ];
 
 const compromisos = [
@@ -50,7 +62,7 @@ const compromisos = [
 
 const datos = [
   { etiqueta: 'Altura de capa', valor: '0,12', unidad: 'mm' },
-  { etiqueta: 'Materiales', valor: 'PETG', unidad: '/ PLA' },
+  { etiqueta: 'Materiales', valor: 'PETG', unidad: '/ PLA / TPU / ASA' },
   { etiqueta: 'Producción', valor: '3–7', unidad: 'días' },
   { etiqueta: 'Piezas al mes', valor: '1', unidad: 'por pedido' },
 ];
@@ -58,7 +70,7 @@ const datos = [
 
 <BaseLayout
   title="Taller | Urban Buho Prints"
-  description="Cómo se fabrican las piezas de Urban Buho Prints: impresión 3D en PETG y PLA, acabado a mano y ensamble en Medellín."
+  description="Cómo se fabrican las piezas de Urban Buho Prints: impresión 3D en PETG, PLA, TPU y ASA, acabado a mano y ensamble en Medellín."
 >
   <section class="taller-hero">
     <div class="container hero-grid">
@@ -71,8 +83,8 @@ const datos = [
         </h1>
         <p class="lead">
           No hay fábrica ni línea de producción: hay una impresora, un escritorio y una pieza
-          que se revisa antes de salir. Así se hacen los bolsos, charms y figuras de Urban Buho
-          Prints.
+          que se revisa antes de salir. Así se hacen los accesorios, las calcas y las piezas
+          técnicas de Urban Buho Prints.
         </p>
         <div class="acciones">
           <a class="btn" href={taller} target="_blank" rel="noopener">Escribir al taller</a>
@@ -129,10 +141,10 @@ const datos = [
   <section class="materiales">
     <div class="container mat-grid">
       <div class="mat-head">
-        <p class="eyebrow eyebrow--ink">Materiales <b>//</b> Dos familias</p>
+        <p class="eyebrow eyebrow--ink">Materiales <b>//</b> Cuatro familias</p>
         <h2>
           PETG<br />
-          <span>y PLA</span>
+          <span>PLA / TPU / ASA</span>
         </h2>
         <p class="mat-nota">
           Elegimos el material según el uso. No es lo mismo una figura que va a un estante que un
