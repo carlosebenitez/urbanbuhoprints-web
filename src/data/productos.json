@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "bolso-rigido-petg-01",
+    "nombre": "Bolso Rígido Biomecánico v1",
+    "categoria": "Bolsos PETG",
+    "material": "PETG",
+    "precioCop": 145000,
+    "imagen": "/productos/bolso-01.webp",
+    "descripcion": "Estructura rígida impresa en PETG con acabado texturizado, cierre magnético oculto y herrajes reforzados."
+  },
+  {
+    "slug": "bolso-rigido-organico-02",
+    "nombre": "Bolso Rígido Orgánico v2",
+    "categoria": "Bolsos PETG",
+    "material": "PETG",
+    "precioCop": 165000,
+    "imagen": "/productos/bolso-02.webp",
+    "descripcion": "Volumen orgánico de una sola pieza, bisagra impresa y espacio interior para smartphones de gran formato."
+  },
+  {
+    "slug": "charm-buho-urbano",
+    "nombre": "Charm Búho Urbano",
+    "categoria": "Charms",
+    "material": "PLA / PETG",
+    "precioCop": 18000,
+    "imagen": "/productos/charm-buho.webp",
+    "descripcion": "Dije ligero para bolsos, llaves o cremalleras, con argolla metálica y acabado mate."
+  },
+  {
+    "slug": "pin-buho-nocturno",
+    "nombre": "Pin Búho Nocturno",
+    "categoria": "Charms",
+    "material": "PLA",
+    "precioCop": 22000,
+    "imagen": "/productos/pin-buho.webp",
+    "descripcion": "Pin de solapa con relieve de alto detalle y base reforzada para uso diario."
+  },
+  {
+    "slug": "figura-articulada-buho",
+    "nombre": "Figura Articulada Búho",
+    "categoria": "Figuras",
+    "material": "PLA",
+    "precioCop": 48000,
+    "imagen": "/productos/figura-buho.webp",
+    "descripcion": "Pieza articulada impresa en ensamble, con movimiento fluido y acabado limpio sin soportes visibles."
+  },
+  {
+    "slug": "figura-multipieza-dragon",
+    "nombre": "Figura Multi-pieza Dragón",
+    "categoria": "Figuras",
+    "material": "PLA / PETG",
+    "precioCop": 95000,
+    "imagen": "/productos/figura-dragon.webp",
+    "descripcion": "Modelo de varios ensambles con encajes a presión, pensado para exhibición y colección."
+  }
+]

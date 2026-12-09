@@ -1,0 +1,273 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import {
+  SITIO,
+  formatearPrecio,
+  productos,
+  rutaProducto,
+  whatsappUrl,
+  type Producto,
+} from '../../lib/catalogo';
+
+export function getStaticPaths() {
+  return productos.map((producto) => ({
+    params: { slug: producto.slug },
+    props: { producto },
+  }));
+}
+
+interface Props {
+  producto: Producto;
+}
+
+const { producto } = Astro.props;
+const precio = formatearPrecio(producto.precioCop);
+const mensaje = `Hola Urban Buho Prints, quiero pedir "${producto.nombre}" (${precio}). ¿Tienen disponible?`;
+const relacionados = productos
+  .filter((item) => item.categoria === producto.categoria && item.slug !== producto.slug)
+  .slice(0, 3);
+const url = new URL(rutaProducto(producto.slug), SITIO).href;
+
+const datosEstructurados = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: producto.nombre,
+  description: producto.descripcion,
+  image: [new URL(producto.imagen, SITIO).href],
+  category: producto.categoria,
+  material: producto.material,
+  brand: { '@type': 'Brand', name: 'Urban Buho Prints' },
+  offers: {
+    '@type': 'Offer',
+    price: producto.precioCop,
+    priceCurrency: 'COP',
+    availability: 'https://schema.org/InStock',
+    url,
+  },
+};
+---
+
+<BaseLayout
+  title={`${producto.nombre} | Urban Buho Prints`}
+  description={producto.descripcion}
+  image={producto.imagen}
+>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(datosEstructurados)} />
+
+  <section class="ficha">
+    <div class="container">
+      <nav class="migas" aria-label="Migas de pan">
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <a href="/productos/">Productos</a>
+        <span aria-hidden="true">/</span>
+        <span>{producto.nombre}</span>
+      </nav>
+
+      <div class="ficha-grid">
+        <div class="ficha-media">
+          <img
+            src={producto.imagen}
+            alt={producto.nombre}
+            width="800"
+            height="800"
+            fetchpriority="high"
+            decoding="async"
+            onerror="this.onerror=null;this.src='/productos/placeholder.svg';"
+          />
+        </div>
+
+        <div class="ficha-info">
+          <span class="tag">{producto.categoria}</span>
+          <h1>{producto.nombre}</h1>
+          <p class="precio">{precio}</p>
+          <p class="descripcion">{producto.descripcion}</p>
+
+          <dl class="specs">
+            <div>
+              <dt>Material</dt>
+              <dd>{producto.material}</dd>
+            </div>
+            <div>
+              <dt>Categoría</dt>
+              <dd>{producto.categoria}</dd>
+            </div>
+            <div>
+              <dt>Producción</dt>
+              <dd>Bajo pedido · 3 a 7 días</dd>
+            </div>
+            <div>
+              <dt>Entrega</dt>
+              <dd>Medellín y envíos a Colombia</dd>
+            </div>
+          </dl>
+
+          <div class="acciones">
+            <a class="btn" href={whatsappUrl(mensaje)} target="_blank" rel="noopener">Pedir por WhatsApp</a>
+            <a class="btn btn--ghost" href="/productos/">Ver más productos</a>
+          </div>
+
+          <p class="nota muted">
+            Los colores y acabados se confirman por WhatsApp antes de imprimir. Cada pieza puede
+            tener pequeñas variaciones por ser fabricación artesanal.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {relacionados.length > 0 && (
+    <section class="section relacionados">
+      <div class="container">
+        <header class="section-head">
+          <h2>También te puede gustar</h2>
+          <p>Otras piezas de la categoría {producto.categoria}.</p>
+        </header>
+        <div class="grid">
+          {relacionados.map((item) => <ProductCard producto={item} />)}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .ficha {
+    padding: 2.5rem 0 4rem;
+  }
+
+  .migas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1.6rem;
+  }
+
+  .migas a {
+    text-decoration: none;
+  }
+
+  .migas a:hover {
+    color: var(--text);
+  }
+
+  .ficha-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .ficha-media {
+    position: sticky;
+    top: 92px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: linear-gradient(145deg, #1b2029, #10131a);
+    aspect-ratio: 1 / 1;
+  }
+
+  .ficha-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(0, 229, 168, 0.1);
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    margin-bottom: 0.9rem;
+  }
+
+  h1 {
+    margin: 0 0 0.7rem;
+    font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+
+  .precio {
+    margin: 0 0 1.1rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .descripcion {
+    margin: 0 0 1.6rem;
+    color: var(--muted);
+    max-width: 55ch;
+  }
+
+  .specs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 0 0 1.8rem;
+  }
+
+  .specs div {
+    background: var(--card);
+    padding: 0.85rem 1rem;
+  }
+
+  .specs dt {
+    font-size: 0.72rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .specs dd {
+    margin: 0.15rem 0 0;
+    font-size: 0.92rem;
+  }
+
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-bottom: 1.3rem;
+  }
+
+  .nota {
+    font-size: 0.82rem;
+    margin: 0;
+    max-width: 55ch;
+  }
+
+  .relacionados {
+    border-top: 1px solid var(--line);
+    background: var(--bg-soft);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.3rem;
+  }
+
+  @media (max-width: 860px) {
+    .ficha-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .ficha-media {
+      position: static;
+    }
+  }
+</style>

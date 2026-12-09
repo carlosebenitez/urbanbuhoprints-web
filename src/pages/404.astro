@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Página no encontrada | Urban Buho Prints"
+  description="La página que buscas no existe. Vuelve al catálogo de Urban Buho Prints."
+>
+  <section class="error">
+    <div class="container">
+      <p class="code">404</p>
+      <h1>Esta pieza no está en el catálogo</h1>
+      <p class="muted">Puede que el enlace haya cambiado o que el producto ya no esté disponible.</p>
+      <div class="acciones">
+        <a class="btn" href="/">Ir al inicio</a>
+        <a class="btn btn--ghost" href="/productos/">Ver productos</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .error {
+    padding: clamp(5rem, 14vw, 9rem) 0;
+    text-align: center;
+  }
+
+  .code {
+    margin: 0;
+    font-size: clamp(3.5rem, 12vw, 7rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: rgba(0, 229, 168, 0.25);
+    line-height: 1;
+  }
+
+  h1 {
+    margin: 0.4rem 0 0.7rem;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    letter-spacing: -0.02em;
+  }
+
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+</style>

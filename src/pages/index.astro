@@ -1,0 +1,264 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { categorias, productos, whatsappUrl } from '../lib/catalogo';
+
+const pedidoGeneral = whatsappUrl('Hola Urban Buho Prints, quiero información del catálogo y precios.');
+---
+
+<BaseLayout
+  title="Urban Buho Prints | Bolsos PETG, Charms y Figuras 3D en Medellín"
+  description="Catálogo de bolsos rígidos en PETG, charms, pines y figuras articuladas impresas en 3D en Medellín. Diseño de autor y fabricación bajo pedido."
+>
+  <section class="hero">
+    <div class="container hero-inner">
+      <span class="badge">Medellín · Impresión 3D de autor</span>
+      <h1>Bolsos, charms y figuras que no se ven en ninguna vitrina.</h1>
+      <p class="lead">
+        Piezas rígidas en PETG, accesorios intercambiables y figuras multi-ensamble diseñadas
+        y fabricadas una por una en nuestro taller.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="#catalogo">Ver catálogo</a>
+        <a class="btn btn--ghost" href={pedidoGeneral} target="_blank" rel="noopener">Pedir por WhatsApp</a>
+      </div>
+      <ul class="hero-stats">
+        <li><strong>PETG</strong><span>Alta resistencia</span></li>
+        <li><strong>Hecho a mano</strong><span>Una pieza a la vez</span></li>
+        <li><strong>Envíos</strong><span>Colombia</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="catalogo" class="section">
+    <div class="container">
+      <header class="section-head">
+        <h2>Catálogo</h2>
+        <p>Filtra por categoría y escríbenos por WhatsApp con la pieza que te guste.</p>
+      </header>
+
+      <div class="filtros" role="group" aria-label="Filtrar catálogo por categoría">
+        <button class="chip is-active" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+        {categorias.map((categoria) => (
+          <button class="chip" type="button" data-filtro={categoria} aria-pressed="false">{categoria}</button>
+        ))}
+      </div>
+
+      <div class="grid" id="grid-productos">
+        {productos.map((producto) => <ProductCard producto={producto} />)}
+      </div>
+
+      <p class="vacio muted" id="sin-resultados" hidden>No hay piezas en esta categoría por ahora.</p>
+    </div>
+  </section>
+
+  <section id="como-comprar" class="section section-alt">
+    <div class="container">
+      <header class="section-head">
+        <h2>Cómo comprar</h2>
+        <p>Sin carrito ni pasarela: coordinamos todo por WhatsApp para ajustar color, acabado y entrega.</p>
+      </header>
+
+      <ol class="pasos">
+        <li>
+          <span class="paso-num">1</span>
+          <h3>Elige tu pieza</h3>
+          <p>Filtra el catálogo o abre la ficha del producto que te interesa.</p>
+        </li>
+        <li>
+          <span class="paso-num">2</span>
+          <h3>Escríbenos</h3>
+          <p>El botón de WhatsApp abre el chat con el nombre y el precio ya escritos.</p>
+        </li>
+        <li>
+          <span class="paso-num">3</span>
+          <h3>Confirmamos y fabricamos</h3>
+          <p>Acordamos acabado, tiempo de producción y envío en Medellín o al resto del país.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const botones = document.querySelectorAll('[data-filtro]');
+  const tarjetas = document.querySelectorAll('[data-categoria]');
+  const vacio = document.getElementById('sin-resultados');
+
+  function aplicar(filtro) {
+    let visibles = 0;
+
+    tarjetas.forEach((tarjeta) => {
+      const coincide = filtro === 'todos' || tarjeta.getAttribute('data-categoria') === filtro;
+      tarjeta.hidden = !coincide;
+      if (coincide) visibles += 1;
+    });
+
+    botones.forEach((boton) => {
+      const activo = boton.getAttribute('data-filtro') === filtro;
+      boton.classList.toggle('is-active', activo);
+      boton.setAttribute('aria-pressed', String(activo));
+    });
+
+    if (vacio) vacio.hidden = visibles !== 0;
+  }
+
+  botones.forEach((boton) => {
+    boton.addEventListener('click', () => {
+      const filtro = boton.getAttribute('data-filtro');
+      if (filtro) aplicar(filtro);
+    });
+  });
+</script>
+
+<style>
+  .hero {
+    padding: clamp(3.5rem, 9vw, 7rem) 0 3.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-inner {
+    max-width: 760px;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(0, 229, 168, 0.1);
+    border: 1px solid rgba(0, 229, 168, 0.25);
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    margin-bottom: 1.4rem;
+  }
+
+  h1 {
+    font-size: clamp(2.1rem, 5.2vw, 3.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin: 0 0 1.1rem;
+  }
+
+  .lead {
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    color: var(--muted);
+    margin: 0 0 2rem;
+    max-width: 60ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+    list-style: none;
+    padding: 2.2rem 0 0;
+    margin: 2.6rem 0 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .hero-stats li {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .hero-stats strong {
+    font-size: 1.05rem;
+    color: var(--text);
+  }
+
+  .filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .chip {
+    font: inherit;
+    font-size: 0.88rem;
+    cursor: pointer;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .chip:hover {
+    color: var(--text);
+    border-color: #3a4554;
+  }
+
+  .chip.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 700;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.3rem;
+  }
+
+  .vacio {
+    margin-top: 1.5rem;
+  }
+
+  .section-alt {
+    background: var(--bg-soft);
+    border-block: 1px solid var(--line);
+  }
+
+  .pasos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.3rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pasos li {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.6rem 1.4rem;
+  }
+
+  .paso-num {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: rgba(0, 229, 168, 0.12);
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.9rem;
+  }
+
+  .pasos h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.02rem;
+  }
+
+  .pasos p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>

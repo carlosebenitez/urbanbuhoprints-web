@@ -1,0 +1,316 @@
+---
+import { whatsappUrl } from '../lib/catalogo';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+}
+
+const {
+  title,
+  description = 'Catálogo de bolsos rígidos en PETG, charms, pines y figuras articuladas impresas en 3D en Medellín.',
+  image = '/productos/placeholder.svg',
+} = Astro.props;
+
+const site = Astro.site ?? new URL('https://urbanbuhoprints.com');
+const canonical = new URL(Astro.url.pathname, site);
+const ogImage = new URL(image, site);
+const anio = new Date().getFullYear();
+const whatsapp = whatsappUrl('Hola Urban Buho Prints, quiero información del catálogo.');
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0b0d11" />
+    <meta name="generator" content={Astro.generator} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Urban Buho Prints" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={ogImage.href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage.href} />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="Urban Buho Prints, inicio">
+          <img src="/favicon.svg" alt="" width="32" height="32" />
+          <span>Urban Buho <em>Prints</em></span>
+        </a>
+        <nav class="site-nav" aria-label="Navegación principal">
+          <a href="/#catalogo">Catálogo</a>
+          <a href="/productos/">Productos</a>
+          <a href="/#como-comprar">Cómo comprar</a>
+        </nav>
+        <a class="btn btn--sm" href={whatsapp} target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="footer-brand">Urban Buho Prints</p>
+          <p class="muted">Impresión 3D de autor · Medellín, Colombia</p>
+        </div>
+        <div class="footer-links">
+          <a href={whatsapp} target="_blank" rel="noopener">WhatsApp</a>
+          <a href="/productos/">Catálogo</a>
+          <a href="/#como-comprar">Cómo comprar</a>
+        </div>
+      </div>
+      <p class="container muted footer-copy">© {anio} Urban Buho Prints. Todas las piezas se fabrican bajo pedido.</p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #0b0d11;
+    --bg-soft: #12151c;
+    --card: #171b23;
+    --line: #262b36;
+    --text: #f3f4f6;
+    --muted: #9aa3b2;
+    --accent: #00e5a8;
+    --accent-ink: #06231c;
+    --radius: 16px;
+    --max: 1120px;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: radial-gradient(1100px 560px at 50% -12%, #14211f 0%, var(--bg) 58%) no-repeat, var(--bg);
+    color: var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .container {
+    width: min(100% - 2.5rem, var(--max));
+    margin-inline: auto;
+  }
+
+  .muted {
+    color: var(--muted);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -999px;
+    top: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 0.6rem 1rem;
+    border-radius: 0 0 8px 0;
+    z-index: 100;
+    font-weight: 700;
+  }
+
+  .skip-link:focus {
+    left: 0;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(12px);
+    background: rgba(11, 13, 17, 0.82);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 68px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    font-size: 1.05rem;
+  }
+
+  .brand em {
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  .site-nav {
+    display: flex;
+    gap: 1.4rem;
+    margin-left: auto;
+    font-size: 0.92rem;
+  }
+
+  .site-nav a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .site-nav a:hover,
+  .site-nav a:focus-visible {
+    color: var(--text);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    padding: 0.75rem 1.4rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+
+  .btn:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+  }
+
+  .btn--ghost {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--line);
+  }
+
+  .btn--sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .section {
+    padding: 4.5rem 0;
+  }
+
+  .section-head {
+    max-width: 620px;
+    margin-bottom: 2rem;
+  }
+
+  .section-head h2 {
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    letter-spacing: -0.02em;
+    margin: 0 0 0.5rem;
+  }
+
+  .section-head p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .site-footer {
+    margin-top: 2rem;
+    border-top: 1px solid var(--line);
+    padding: 3rem 0 2rem;
+    background: var(--bg-soft);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .footer-brand {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .footer-inner p {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    font-size: 0.9rem;
+  }
+
+  .footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .footer-links a:hover {
+    color: var(--text);
+  }
+
+  .footer-copy {
+    margin: 2rem auto 0 !important;
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 720px) {
+    .site-nav {
+      display: none;
+    }
+
+    .header-inner {
+      justify-content: space-between;
+    }
+
+    .section {
+      padding: 3.2rem 0;
+    }
+  }
+</style>

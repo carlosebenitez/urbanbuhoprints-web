@@ -1,0 +1,132 @@
+---
+import { formatearPrecio, rutaProducto, whatsappUrl, type Producto } from '../lib/catalogo';
+
+interface Props {
+  producto: Producto;
+}
+
+const { producto } = Astro.props;
+const precio = formatearPrecio(producto.precioCop);
+const mensaje = `Hola Urban Buho Prints, me interesa "${producto.nombre}" (${precio}). ¿Está disponible?`;
+---
+
+<article class="card" data-categoria={producto.categoria}>
+  <a class="card-media" href={rutaProducto(producto.slug)} tabindex="-1" aria-hidden="true">
+    <img
+      src={producto.imagen}
+      alt={producto.nombre}
+      width="640"
+      height="640"
+      loading="lazy"
+      decoding="async"
+      onerror="this.onerror=null;this.src='/productos/placeholder.svg';"
+    />
+  </a>
+
+  <div class="card-body">
+    <span class="tag">{producto.categoria}</span>
+    <h3>
+      <a href={rutaProducto(producto.slug)}>{producto.nombre}</a>
+    </h3>
+    <p class="card-desc">{producto.descripcion}</p>
+    <p class="card-material">Material: {producto.material}</p>
+
+    <div class="card-foot">
+      <strong>{precio}</strong>
+      <a class="btn btn--sm" href={whatsappUrl(mensaje)} target="_blank" rel="noopener">Pedir</a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: #35404f;
+  }
+
+  .card-media {
+    display: block;
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(145deg, #1b2029, #10131a);
+    overflow: hidden;
+  }
+
+  .card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1.15rem 1.2rem 1.25rem;
+    flex: 1;
+  }
+
+  .tag {
+    align-self: flex-start;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(0, 229, 168, 0.1);
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+  }
+
+  h3 a {
+    text-decoration: none;
+  }
+
+  h3 a:hover {
+    color: var(--accent);
+  }
+
+  .card-desc {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-material {
+    margin: 0;
+    color: #7d8797;
+    font-size: 0.8rem;
+  }
+
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 0.9rem;
+  }
+
+  .card-foot strong {
+    font-size: 1.02rem;
+  }
+</style>

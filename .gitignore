@@ -1,0 +1,21 @@
+# build
+dist/
+.output/
+
+# dependencias
+node_modules/
+
+# astro
+.astro/
+
+# entorno
+.env
+.env.production
+.env.*.local
+
+# sistema / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
