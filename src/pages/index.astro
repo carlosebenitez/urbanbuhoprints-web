@@ -13,6 +13,9 @@ import {
 } from '../lib/catalogo';
 
 const pedidoGeneral = whatsappUrl('Hola Urban Buho Prints, quiero información del catálogo y precios.');
+const pedidoMoto = whatsappUrl(
+  'Hola Urban Buho Prints, quiero información sobre las calcomanías 3D en resina para motocicletas.',
+);
 
 const look = productos.filter((producto) =>
   ['bolso-rigido-petg-01', 'charm-buho-urbano', 'figura-articulada-buho'].includes(producto.slug),
@@ -33,7 +36,7 @@ const pasos = [
   },
 ];
 
-const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Bajo pedido'];
+const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 'Bajo pedido'];
 ---
 
 <BaseLayout
@@ -250,7 +253,7 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Bajo pedido'];
           <p class="eyebrow">Explora <b>//</b> Por categoría</p>
           <h2>Encuentra<br />tu pieza</h2>
         </div>
-        <p>Tres familias de objetos, un mismo taller. Toca una categoría para filtrar el catálogo.</p>
+        <p>Cuatro líneas de objetos, un mismo taller. Toca una categoría para filtrar el catálogo.</p>
       </div>
 
       <div class="tiles">
@@ -262,6 +265,58 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Bajo pedido'];
             <span class="tile-arrow" aria-hidden="true">→</span>
           </a>
         ))}
+        <a class="tile tile--moto" href="#moto-resina">
+          <span class="tile-index">M-01</span>
+          <span class="tile-name">Moto<br />// Resina</span>
+          <span class="tile-count">Calcomanías 3D</span>
+          <span class="tile-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="moto-resina" class="moto-section">
+    <div class="container">
+      <div class="moto-head">
+        <div>
+          <p class="eyebrow">Moto <b>//</b> Resina</p>
+          <h2>Identidad<br /><span>para rodar.</span></h2>
+        </div>
+        <p>
+          Calcomanías 3D en resina para personalizar motocicletas. Relieve, color y carácter,
+          fabricados bajo pedido y revisados pieza por pieza.
+        </p>
+      </div>
+
+      <div class="moto-grid">
+        <article class="moto-card moto-card--feature">
+          <span class="moto-code">M-01 <i>//</i> RELIEVE</span>
+          <div class="moto-symbol" aria-hidden="true">✦</div>
+          <h3>Más volumen.<br />Más presencia.</h3>
+          <p>Una pieza pequeña que cambia la lectura completa de la moto.</p>
+        </article>
+        <article class="moto-card">
+          <span class="moto-code">M-02 <i>//</i> ACABADO</span>
+          <div class="moto-lines" aria-hidden="true"></div>
+          <h3>Color y textura<br />a tu medida.</h3>
+          <p>Define color, acabado y tamaño antes de producir.</p>
+        </article>
+        <article class="moto-card">
+          <span class="moto-code">M-03 <i>//</i> COMPATIBILIDAD</span>
+          <div class="moto-fit" aria-hidden="true">FIT?</div>
+          <h3>Primero<br />preguntamos.</h3>
+          <p>Confirma modelo, superficie y medida por WhatsApp.</p>
+        </article>
+      </div>
+
+      <div class="moto-foot">
+        <p>
+          Cada material responde a un uso distinto. La resina se reserva para piezas de relieve y
+          personalización; la compatibilidad se confirma antes de fabricar.
+        </p>
+        <a class="btn btn--ghost" href={pedidoMoto} target="_blank" rel="noopener">
+          Consultar mi moto
+        </a>
       </div>
     </div>
   </section>
@@ -1075,6 +1130,171 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Bajo pedido'];
     color: var(--magenta);
   }
 
+  .tile--moto {
+    border-color: rgba(255, 46, 154, 0.55);
+    background:
+      linear-gradient(135deg, rgba(255, 46, 154, 0.13), transparent 56%),
+      #0e0e0d;
+  }
+
+  .tile--moto:hover {
+    border-color: var(--magenta);
+  }
+
+  /* ---------- moto // resina ---------- */
+
+  .moto-section {
+    padding: clamp(3.2rem, 7vw, 5.6rem) 0;
+    border-block: 1px solid var(--line);
+    background:
+      radial-gradient(700px 380px at 100% 0%, rgba(255, 46, 154, 0.13), transparent 65%),
+      #0d0d0c;
+  }
+
+  .moto-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: clamp(1.8rem, 4vw, 3rem);
+  }
+
+  .moto-head h2 {
+    margin: 0.9rem 0 0;
+    font-size: clamp(2.7rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 0.84;
+  }
+
+  .moto-head h2 span {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--text);
+  }
+
+  .moto-head > p {
+    max-width: 42ch;
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .moto-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .moto-card {
+    position: relative;
+    display: flex;
+    min-height: 280px;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 1.3rem;
+    border: 1px solid var(--line);
+    background: #111110;
+  }
+
+  .moto-card::after {
+    content: '';
+    position: absolute;
+    right: -20%;
+    bottom: -28%;
+    width: 72%;
+    aspect-ratio: 1;
+    border: 1px solid rgba(53, 231, 242, 0.35);
+    border-radius: 50%;
+  }
+
+  .moto-card--feature {
+    border-color: rgba(255, 46, 154, 0.5);
+    background:
+      linear-gradient(145deg, rgba(255, 46, 154, 0.16), transparent 55%),
+      #111110;
+  }
+
+  .moto-code {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+  }
+
+  .moto-code i {
+    color: var(--magenta);
+    font-style: normal;
+  }
+
+  .moto-card h3 {
+    position: relative;
+    z-index: 1;
+    margin: auto 0 0.55rem;
+    font-size: clamp(1.5rem, 3vw, 2.3rem);
+    font-weight: 600;
+    line-height: 0.9;
+  }
+
+  .moto-card p {
+    position: relative;
+    z-index: 1;
+    max-width: 30ch;
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .moto-symbol,
+  .moto-fit,
+  .moto-lines {
+    position: absolute;
+    z-index: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(242, 240, 234, 0.38);
+  }
+
+  .moto-symbol {
+    top: 28%;
+    left: 1.2rem;
+    font-size: clamp(5rem, 10vw, 8rem);
+    line-height: 0.8;
+  }
+
+  .moto-fit {
+    top: 29%;
+    right: 1rem;
+    font-family: var(--font-display);
+    font-size: clamp(3.8rem, 8vw, 6rem);
+    font-weight: 700;
+    line-height: 0.8;
+  }
+
+  .moto-lines {
+    top: 35%;
+    left: 1.3rem;
+    width: 72%;
+    height: 4rem;
+    border-block: 1px solid var(--cyan);
+    transform: skewY(-15deg);
+    box-shadow: 0 1.3rem 0 rgba(255, 46, 154, 0.55), 0 2.6rem 0 rgba(53, 231, 242, 0.35);
+  }
+
+  .moto-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-top: 1.4rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .moto-foot p {
+    max-width: 60ch;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
   /* ---------- pasos ---------- */
 
   .steps {
@@ -1174,6 +1394,19 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Bajo pedido'];
     .look:nth-child(3) {
       margin-top: 0;
     }
+
+    .moto-head {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .moto-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .moto-card:last-child {
+      grid-column: 1 / -1;
+    }
   }
 
   @media (max-width: 560px) {
@@ -1194,6 +1427,24 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Bajo pedido'];
     .look:nth-child(2),
     .look:nth-child(3) {
       margin-top: 0;
+    }
+
+    .moto-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .moto-card:last-child {
+      grid-column: auto;
+    }
+
+    .moto-foot {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .moto-foot .btn {
+      width: 100%;
     }
   }
 </style>
