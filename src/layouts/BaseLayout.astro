@@ -10,7 +10,7 @@ interface Props {
 const {
   title,
   description = 'Catálogo de bolsos rígidos en PETG, charms, pines y figuras articuladas impresas en 3D en Medellín.',
-  image = '/productos/placeholder.svg',
+  image = '/logo-512.png',
 } = Astro.props;
 
 const site = Astro.site ?? new URL('https://urbanbuhoprints.com');
@@ -29,7 +29,9 @@ const whatsapp = whatsappUrl('Hola Urban Buho Prints, quiero información del ca
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical.href} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="icon" href="/logo-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/logo-192.png" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="/logo-512.png" />
     <meta name="theme-color" content="#07060c" />
     <meta name="generator" content={Astro.generator} />
 
@@ -60,7 +62,7 @@ const whatsapp = whatsappUrl('Hola Urban Buho Prints, quiero información del ca
         <a class="brand" href="/" aria-label="Urban Buho Prints, inicio">
           <span class="brand-mark">
             <img
-              src="/logo.png"
+              src="/logo-192.png"
               alt="Logo de Urban Buho Prints"
               width="44"
               height="44"
@@ -85,7 +87,7 @@ const whatsapp = whatsappUrl('Hola Urban Buho Prints, quiero información del ca
     <footer class="site-footer">
       <div class="container footer-inner">
         <div class="footer-brand-block">
-          <img class="footer-logo" src="/logo.png" alt="" width="52" height="52" loading="lazy" onerror="this.style.display='none';" />
+          <img class="footer-logo" src="/logo-192.png" alt="" width="52" height="52" loading="lazy" onerror="this.style.display='none';" />
           <div>
             <p class="footer-brand">Urban Buho <span>Prints</span></p>
             <p class="muted">Impresión 3D de autor · Medellín, Colombia</p>

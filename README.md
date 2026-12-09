@@ -15,13 +15,14 @@ desplegado automáticamente en GitHub Pages con dominio propio.
 
 | Herramienta | Versión mínima | Para qué |
 | --- | --- | --- |
-| Node.js | 20 LTS (Astro 5 pide 18.17.1+ / 20.3+) | compilar el sitio |
+| Node.js | 24 LTS (Astro 7 exige ≥ 22.23.4) | compilar el sitio |
 | npm | incluido con Node | instalar dependencias |
 | Git | cualquiera reciente | versionar y hacer push |
 
 ### 1.1 Instalar Node en Windows (esta máquina)
 
-Node **no viene instalado** de fábrica y `npm` no existe sin Node. En PowerShell:
+En esta máquina ya está instalado **Node v26.14.0 / npm 11.21.3**, que cumple el mínimo de Astro 7.
+Si hay que reinstalarlo o montarlo en otro equipo, en PowerShell:
 
 ```powershell
 winget install --id OpenJS.NodeJS.LTS -e --source winget --accept-source-agreements --accept-package-agreements
@@ -29,6 +30,7 @@ winget install --id OpenJS.NodeJS.LTS -e --source winget --accept-source-agreeme
 
 - Acepta el aviso de UAC si aparece.
 - `--accept-source-agreements` evita el prompt de términos/región que rompe a winget en modo no interactivo.
+- Con un Node anterior a **22.23.4**, `astro build` falla aunque `npm install` termine bien.
 
 Luego **cierra todas las terminales** (y la ventana del editor si ejecutas ahí dentro) y abre una
 nueva. El PATH recién queda disponible en procesos nuevos. Verifica:
@@ -130,8 +132,11 @@ public/
   CNAME                           urbanbuhoprints.com (se copia a dist/ en cada build)
   .nojekyll                       evita el procesado Jekyll de GitHub Pages
   robots.txt                      allow + referencia al sitemap
-  favicon.svg                     icono del sitio (marca mínima del logo)
-  logo.png                        logo de la compañía (PENDIENTE: guardar la imagen aquí)
+  favicon.svg                     icono alterno (marca mínima del logo)
+  logo.png                        logo original de la compañía (1600×1194, master)
+  logo-512.png                    recorte cuadrado para apple-touch-icon / og:image
+  logo-192.png                    recorte para header y footer
+  logo-32.png                     favicon PNG
   productos/                      imágenes de producto + placeholder.svg
 
 .github/workflows/deploy.yml      build + deploy a GitHub Pages
@@ -196,15 +201,17 @@ Reglas de aplicación:
 
 ### 4.2 Logo y favicon
 
-- El logo se sirve desde **`public/logo.png`**. El header y el footer lo muestran en un círculo con
-  anillo cian; si el archivo no existe, hacen fallback automático a `/favicon.svg`.
-- **Pendiente:** guardar la imagen original del logo como `public/logo.png` (cuadrada o con el
-  emblema centrado; ideal ≥ 512×512 px).
-- `public/favicon.svg` es una marca mínima derivada del logo (ojos cian, pupilas magenta, pico
-  lima) para que la pestaña se lea bien a 16 px. Si prefieres el logo literal en la pestaña,
-  guarda un recorte cuadrado como `public/favicon.png` y cambia en `BaseLayout.astro`:
-  `<link rel="icon" href="/favicon.png" type="image/png" />`.
-- `apple-touch-icon` ya apunta a `/logo.png`.
+- El logo original vive en **`public/logo.png`** (1600×1194). De ahí se generaron versiones
+  cuadradas recortando el emblema al centro:
+  - `public/logo-192.png` → header y footer (77 KB)
+  - `public/logo-512.png` → `apple-touch-icon` y `og:image` por defecto
+  - `public/logo-32.png` → favicon PNG de respaldo
+- El header y el footer lo muestran en un círculo con anillo cian; si falta algún archivo, hacen
+  fallback a `/favicon.svg`.
+- `public/favicon.svg` sigue disponible como marca mínima (ojos cian, pupilas magenta, pico lima)
+  y como respaldo si un navegador no acepta los PNG.
+- Si cambias el logo: reemplaza `public/logo.png` y vuelve a generar los tamaños (recorte cuadrado
+  centrado + `HighQualityBicubic`); no uses el original de 2.4 MB en el header.
 
 ---
 
@@ -301,20 +308,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
+      # Astro 7 exige Node >= 22.23.4. Node 24 es la LTS actual.
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version: "24"
+          cache: "npm"
 
       - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            npm install --no-audit --no-fund
-          fi
+        run: npm ci
 
       - name: Build Astro catalog
         run: npm run build
@@ -323,7 +327,7 @@ jobs:
         run: test -f dist/CNAME && cat dist/CNAME
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist
 
@@ -336,7 +340,7 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 ```
 
 Qué hace cada parte:
@@ -344,10 +348,14 @@ Qué hace cada parte:
 - **Triggers:** cada push a `main` y ejecución manual desde **Actions → Run workflow**.
 - **Permisos:** `pages: write` e `id-token: write` son obligatorios para el deploy oficial de Pages.
 - **Concurrency:** agrupa los deploys en `pages` y no cancela uno en curso, para no dejar el sitio a medias.
-- **`npm ci` condicional:** `npm ci` exige `package-lock.json`; si aún no existe, cae a `npm install`.
-  Cuando commitees el lockfile, el build pasa a ser reproducible.
+- **`Setup Node.js` con `node-version: "24"`:** Astro 7 exige Node ≥ 22.23.4. Con Node 20 el
+  `npm install` pasa pero `astro build` falla. `cache: "npm"` usa `package-lock.json`.
+- **`npm ci`:** instalación reproducible desde el lockfile. Si `package.json` y el lock se
+  desincronizan, el job falla y hay que correr `npm install` en local y commitear el lock.
 - **`Verify custom domain file`:** falla el job si `dist/CNAME` no existe, para no publicar sin dominio propio.
-- **Artefacto:** sube `./dist` y `deploy-pages@v4` lo publica.
+- **Artefacto:** sube `./dist` y `deploy-pages@v5` lo publica.
+- **Versiones de actions:** `checkout@v7`, `setup-node@v7`, `upload-pages-artifact@v5` y
+  `deploy-pages@v5` corren sobre Node 24, lo que elimina el warning de deprecación de Node 20.
 
 ---
 
@@ -433,6 +441,7 @@ En el proveedor de `urbanbuhoprints.com`:
 | `npm : no se reconoce como nombre de un cmdlet...` | Node no está instalado o la terminal no tiene el PATH nuevo | instalar Node con winget/MSI y **abrir una terminal nueva**; refrescar PATH con el comando de §1.1 |
 | `No se puede cargar el archivo ...npm.ps1 porque la ejecución de scripts está deshabilitada` | política de ejecución `Restricted` | `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned` o usar `npm.cmd` |
 | `npm ci can only install packages when your package.json and package-lock.json are in sync` | lockfile ausente o desactualizado | correr `npm install` en local y commitear `package-lock.json` |
+| `npm install` pasa pero `astro build` falla con error de versión de Node | Astro 7 exige Node ≥ 22.23.4 y el runner usa Node 20 | en el workflow poner `node-version: "24"` (o ≥ 22.23.4) |
 | Deploy falla en `Verify custom domain file` | falta `public/CNAME` en el build | restaurar `public/CNAME` con `urbanbuhoprints.com` |
 | El sitio abre en `carlosebenitez.github.io/...` en vez del dominio | Pages sin Custom domain o CNAME ausente del artefacto | revisar Settings → Pages y `public/CNAME` |
 | Imágenes rotas | archivo no está en `public/productos/` o el nombre no coincide | subir la imagen con el nombre exacto del JSON (o dejar que use `placeholder.svg`) |
@@ -455,11 +464,11 @@ En el proveedor de `urbanbuhoprints.com`:
 
 ## Checklist de puesta en marcha
 
-- [ ] Node instalado y `node -v` / `npm -v` responden
+- [ ] Node ≥ 22.23.4 instalado y `node -v` / `npm -v` responden
 - [ ] `Set-ExecutionPolicy` aplicado (o uso de `npm.cmd`)
 - [ ] `npm install` ejecutado y `package-lock.json` commiteado
 - [ ] `npm run build` y `npm run preview` sin errores
-- [ ] Logo guardado en `public/logo.png` (header, footer y apple-touch-icon)
+- [ ] Logo en `public/logo.png` + derivados `logo-192/512/32.png`
 - [ ] `git push origin main`
 - [ ] Settings → Pages → Source = **GitHub Actions**
 - [ ] Custom domain `urbanbuhoprints.com` + **Enforce HTTPS**
