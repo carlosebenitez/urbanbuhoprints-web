@@ -65,7 +65,7 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
       <div class="hero-media">
         <div class="hero-carousel" data-hero-carousel tabindex="0" aria-label="Historias del taller">
           <div class="hero-track">
-            <article class="hero-slide hero-slide--identity">
+            <a class="hero-slide hero-slide--identity" href="#catalogo">
               <div class="hero-poster">
                 <img src="/logo-512.png" alt="Emblema de Urban Buho Prints" width="512" height="512" />
                 <span class="tag tag--tl">PETG // PLA</span>
@@ -73,9 +73,9 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
                 <span class="tag tag--bl">Edición 2026</span>
                 <span class="tag tag--br">Hecho a mano</span>
               </div>
-            </article>
+            </a>
 
-            <article class="hero-slide hero-slide--sustainable">
+            <a class="hero-slide hero-slide--sustainable" href="/taller/">
               <img
                 class="hero-sustainable-image"
                 src="/hero-sostenible.svg"
@@ -93,7 +93,27 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
                 </p>
               </div>
               <span class="tag tag--br">Diseño circular</span>
-            </article>
+            </a>
+
+            <a class="hero-slide hero-slide--moto" href="#moto-resina">
+              <img
+                class="hero-sustainable-image"
+                src="/hero-moto-resina.svg"
+                alt="Calcomanía 3D en resina sobre una superficie inspirada en una motocicleta"
+                width="960"
+                height="960"
+                loading="lazy"
+              />
+              <div class="hero-sustainable-copy">
+                <p class="hero-sustainable-kicker">Moto <b>//</b> Resina</p>
+                <h2>Identidad<br />para<br /><span>Rodar.</span></h2>
+                <p>
+                  Calcomanías 3D para motocicletas. Define modelo, medida y acabado; nosotros
+                  confirmamos la compatibilidad antes de fabricar.
+                </p>
+              </div>
+              <span class="tag tag--br">M-01 // Bajo pedido</span>
+            </a>
           </div>
 
           <button class="hero-arrow hero-arrow--prev" type="button" data-hero-prev>
@@ -110,6 +130,9 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
             <button type="button" role="tab" data-hero-dot="1" aria-label="02 — Ver materiales y proceso" aria-selected="false">
               02
             </button>
+            <button type="button" role="tab" data-hero-dot="2" aria-label="03 — Ver Moto y Resina" aria-selected="false">
+              03
+            </button>
           </div>
         </div>
       </div>
@@ -117,7 +140,7 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
 
     <div class="container hero-foot">
       <span>3D printed. Hand finished.</span>
-       <span>Explora // <b data-hero-index>01/02</b></span>
+       <span>Explora // <b data-hero-index>01/03</b></span>
     </div>
   </section>
 
@@ -315,7 +338,7 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
           personalización; la compatibilidad se confirma antes de fabricar.
         </p>
         <a class="btn btn--ghost" href={pedidoMoto} target="_blank" rel="noopener">
-          Consultar mi moto
+          Preguntar por mis Calcas
         </a>
       </div>
     </div>
@@ -412,7 +435,11 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
     const showHeroSlide = (index: number) => {
       heroCurrent = (index + heroSlides.length) % heroSlides.length;
       heroTrack.style.transform = `translateX(-${heroCurrent * 100}%)`;
-      heroSlides.forEach((slide, i) => slide.setAttribute('aria-hidden', String(i !== heroCurrent)));
+      heroSlides.forEach((slide, i) => {
+        const activo = i === heroCurrent;
+        slide.setAttribute('aria-hidden', String(!activo));
+        slide.setAttribute('tabindex', activo ? '0' : '-1');
+      });
       heroDots.forEach((dot, i) => dot.setAttribute('aria-selected', String(i === heroCurrent)));
       if (heroIndex) heroIndex.textContent = `${String(heroCurrent + 1).padStart(2, '0')}/${String(heroSlides.length).padStart(2, '0')}`;
     };
@@ -494,9 +521,18 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
 
   .hero-slide {
     position: relative;
+    display: block;
     flex: 0 0 100%;
     min-width: 0;
     height: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .hero-slide:focus-visible {
+    z-index: 4;
+    outline: 2px solid var(--cyan);
+    outline-offset: -3px;
   }
 
   .hero-poster {

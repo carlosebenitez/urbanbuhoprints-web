@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960" role="img" aria-labelledby="title desc">
+  <title id="title">Calcomanía 3D para motocicleta</title>
+  <desc id="desc">Composición abstracta de una calcomanía con relieve sobre una superficie inspirada en una motocicleta.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#111111"/>
+      <stop offset=".52" stop-color="#1c1019"/>
+      <stop offset="1" stop-color="#08191a"/>
+    </linearGradient>
+    <radialGradient id="pink" cx=".92" cy=".08" r=".7">
+      <stop stop-color="#ff2e9a" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#ff2e9a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyan" cx=".05" cy=".92" r=".75">
+      <stop stop-color="#35e7f2" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#35e7f2" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="120" height="120" patternUnits="userSpaceOnUse">
+      <path d="M120 0H0V120" fill="none" stroke="#f2f0ea" stroke-opacity=".12"/>
+    </pattern>
+    <filter id="shadow">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="16"/>
+      <feOffset dy="12"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".65"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="960" height="960" fill="url(#bg)"/>
+  <rect width="960" height="960" fill="url(#pink)"/>
+  <rect width="960" height="960" fill="url(#cyan)"/>
+  <rect width="960" height="960" fill="url(#grid)"/>
+
+  <g fill="none" stroke="#35e7f2" stroke-opacity=".6">
+    <circle cx="716" cy="282" r="250"/>
+    <circle cx="716" cy="282" r="210" stroke="#ff2e9a" stroke-opacity=".55"/>
+    <circle cx="716" cy="282" r="168" stroke="#f2f0ea" stroke-opacity=".25"/>
+  </g>
+
+  <g transform="translate(60 260)" filter="url(#shadow)">
+    <path d="M72 270c58-118 166-184 314-184h112c72 0 139 36 181 96l62 88H72z" fill="#101517" stroke="#f2f0ea" stroke-opacity=".48" stroke-width="4"/>
+    <path d="M148 252c52-88 137-133 250-133h82c55 0 104 24 137 68l35 47H148z" fill="#1d2426" stroke="#35e7f2" stroke-opacity=".7" stroke-width="4"/>
+    <path d="M322 123c-7 48 16 89 68 121l70 42H260c15-84 33-137 62-163z" fill="#ff2e9a" fill-opacity=".22" stroke="#ff2e9a" stroke-width="4"/>
+    <path d="M333 148c-4 37 15 67 54 90l44 26H292c10-54 23-91 41-116z" fill="#35e7f2" fill-opacity=".22" stroke="#35e7f2" stroke-width="3"/>
+    <path d="M92 286h620" stroke="#f2f0ea" stroke-opacity=".32" stroke-width="3"/>
+    <path d="M126 320h520" stroke="#ff2e9a" stroke-opacity=".55" stroke-width="3"/>
+  </g>
+
+  <g transform="translate(595 650)">
+    <path d="M0 90 96 0h188l96 90-96 90H96z" fill="#17191a" stroke="#35e7f2" stroke-width="4"/>
+    <path d="M45 90 126 20h128l81 70-81 70H126z" fill="none" stroke="#ff2e9a" stroke-width="5"/>
+    <path d="M94 90 160 42h60l66 48-66 48h-60z" fill="#35e7f2" fill-opacity=".2" stroke="#f2f0ea" stroke-opacity=".65" stroke-width="3"/>
+  </g>
+
+  <g fill="#f2f0ea" opacity=".8">
+    <circle cx="122" cy="155" r="4"/>
+    <circle cx="208" cy="204" r="3"/>
+    <circle cx="350" cy="120" r="5"/>
+    <circle cx="452" cy="194" r="3"/>
+  </g>
+</svg>
