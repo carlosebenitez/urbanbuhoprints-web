@@ -301,10 +301,13 @@ Toda la tienda se administra desde este archivo; no hay que tocar componentes pa
 
 - Van en `public/productos/` y se referencian como `/productos/archivo.webp`.
 - Formatos recomendados: **WebP** o JPG, verticales (4:5), ~1000×1250 px, < 200 KB.
-- Si el archivo no existe, la tarjeta y la ficha muestran automáticamente una **lámina
-  tipográfica numerada** (CSS puro, sin imagen): el catálogo nunca queda con huecos rotos.
-- Para varias fotos por producto agrega `"galeria": ["/productos/bolso-01-b.webp", "..."]`:
-  la ficha muestra la principal y una fila de miniaturas para cambiar de vista.
+- Si no hay fotos disponibles, la ficha muestra automáticamente **tres láminas tipográficas
+  dummy** navegables (CSS puro, sin imágenes reales); el catálogo nunca queda con huecos rotos.
+- `imagen` cuenta como la primera foto. Para agregar una segunda o tercera agrega
+  `"galeria": ["/productos/bolso-01-b.webp", "/productos/bolso-01-c.webp"]`.
+  La ficha muestra un carrusel con flechas, contador, miniaturas, teclado y swipe táctil.
+- Con una sola foto real se muestra una imagen fija, sin controles de carrusel. Las fotos que no
+  existan en `public/` se ignoran automáticamente.
 - La comprobación de archivos se hace con `process.cwd() + '/public'` en `src/lib/catalogo.ts`.
   **No** la cambies a `import.meta.url`: en build, Astro mueve el módulo y la ruta relativa
   apunta fuera del proyecto, así que las fotos se verían en `dev` pero no en producción.

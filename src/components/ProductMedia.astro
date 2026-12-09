@@ -6,12 +6,15 @@ interface Props {
   priority?: boolean;
   /** Posicion 1-based dentro del catalogo; se usa como numero de lamina. */
   indice?: number;
+  /** Numero de sustitucion para las laminas dummy del carrusel. */
+  dummyNumber?: string;
 }
 
-const { producto, priority = false, indice } = Astro.props;
+const { producto, priority = false, indice, dummyNumber } = Astro.props;
 const hayFoto = tieneImagen(producto.imagen);
 const precio = formatearPrecio(producto.precioCop);
 const lamina = typeof indice === 'number' ? String(indice).padStart(2, '0') : null;
+const numeroPoster = dummyNumber ?? lamina;
 ---
 
 {
@@ -27,13 +30,13 @@ const lamina = typeof indice === 'number' ? String(indice).padStart(2, '0') : nu
       fetchpriority={priority ? 'high' : 'auto'}
     />
   ) : (
-    <div class="poster">
+    <div class:list={['poster', dummyNumber && `poster--dummy-${dummyNumber}`]}>
       <span class="poster-top">
         Urban Buho <i>//</i> {producto.categoria}
       </span>
 
       <div class="poster-foot">
-        {lamina && <span class="poster-num" aria-hidden="true">{lamina}</span>}
+        {numeroPoster && <span class="poster-num" aria-hidden="true">{numeroPoster}</span>}
         <span class="poster-spec">
           {producto.material} <i>—</i> {precio}
         </span>
