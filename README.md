@@ -132,7 +132,8 @@ public/
   CNAME                           urbanbuhoprints.com (se copia a dist/ en cada build)
   .nojekyll                       evita el procesado Jekyll de GitHub Pages
   robots.txt                      allow + referencia al sitemap
-  favicon.svg                     icono alterno (marca mínima del logo)
+  favicon.svg                     respaldo del logo en el header (ya no es el icono de pestaña)
+  favicon.ico                     icono de pestaña 32×32 generado desde el logo
   logo.png                        logo original de la compañía (1600×1194, master)
   logo-512.png                    recorte cuadrado para apple-touch-icon / og:image
   logo-192.png                    recorte para header y footer
@@ -208,8 +209,11 @@ Reglas de aplicación:
   - `public/logo-32.png` → favicon PNG de respaldo
 - El header y el footer lo muestran en un círculo con anillo cian; si falta algún archivo, hacen
   fallback a `/favicon.svg`.
-- `public/favicon.svg` sigue disponible como marca mínima (ojos cian, pupilas magenta, pico lima)
-  y como respaldo si un navegador no acepta los PNG.
+- `public/favicon.ico` (32×32) y los PNG son los iconos declarados en el `<head>`; el `.ico` cubre
+  la petición automática de `/favicon.ico` de algunos navegadores. Las URLs llevan `?v=2` para
+  romper la caché de favicons, que es muy agresiva.
+- `public/favicon.svg` ya no se declara como icono (el navegador prefería el SVG y mostraba la
+  marca mínima en vez del logo); queda solo como respaldo del `<img>` del header.
 - Si cambias el logo: reemplaza `public/logo.png` y vuelve a generar los tamaños (recorte cuadrado
   centrado + `HighQualityBicubic`); no uses el original de 2.4 MB en el header.
 
