@@ -10,4 +10,12 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'ignore',
   integrations: [sitemap()],
+  vite: {
+    build: {
+      // Telefonos de gama media en Colombia: iOS 15 y Android antiguos.
+      // Sin esto el minificador moderniza los @media y rompe el layout en iOS 15.
+      target: ['safari15', 'chrome100', 'firefox100'],
+      cssTarget: ['safari15', 'chrome100', 'firefox100'],
+    },
+  },
 });

@@ -247,6 +247,11 @@ Detalles de la navegación:
 - Se respetan `prefers-reduced-motion` y `:focus-visible` (anillo cian) para navegación con teclado.
 - Verificado sin desbordamiento horizontal en 320, 360, 390, 414, 480, 600, 768, 834, 1024 y 1280 px.
 
+Compatibilidad de compilación: `astro.config.mjs` fija `vite.build.target` / `cssTarget` en
+Safari 15, Chrome 100 y Firefox 100. Sin eso el minificador reescribe los `@media` a la sintaxis
+moderna `(width<=400px)`, que **no** existe en iOS 15, y el layout móvil se rompe en esos teléfonos.
+No quites esa configuración.
+
 ---
 
 ## 5. Catálogo: `src/data/productos.json`
