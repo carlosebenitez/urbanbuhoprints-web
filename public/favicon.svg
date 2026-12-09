@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Urban Buho Prints">
-  <rect width="64" height="64" rx="16" fill="#0f1115"/>
-  <circle cx="24" cy="28" r="8" fill="none" stroke="#00e5a8" stroke-width="3"/>
-  <circle cx="40" cy="28" r="8" fill="none" stroke="#00e5a8" stroke-width="3"/>
-  <circle cx="24" cy="28" r="2.5" fill="#00e5a8"/>
-  <circle cx="40" cy="28" r="2.5" fill="#00e5a8"/>
-  <path d="M27 42c3 3 7 3 10 0" fill="none" stroke="#00e5a8" stroke-width="3" stroke-linecap="round"/>
+  <rect width="64" height="64" rx="16" fill="#07060c"/>
+  <circle cx="24" cy="27" r="8" fill="none" stroke="#35e7f2" stroke-width="3"/>
+  <circle cx="40" cy="27" r="8" fill="none" stroke="#35e7f2" stroke-width="3"/>
+  <circle cx="24" cy="27" r="3" fill="#ff2e9a"/>
+  <circle cx="40" cy="27" r="3" fill="#ff2e9a"/>
+  <path d="M32 36l-5.5 8h11z" fill="#c6ff3d"/>
+  <path d="M27 50c3 2.5 7 2.5 10 0" fill="none" stroke="#8b5cf6" stroke-width="3" stroke-linecap="round"/>
 </svg>

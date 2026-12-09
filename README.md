@@ -130,7 +130,8 @@ public/
   CNAME                           urbanbuhoprints.com (se copia a dist/ en cada build)
   .nojekyll                       evita el procesado Jekyll de GitHub Pages
   robots.txt                      allow + referencia al sitemap
-  favicon.svg                     icono del sitio
+  favicon.svg                     icono del sitio (marca mínima del logo)
+  logo.png                        logo de la compañía (PENDIENTE: guardar la imagen aquí)
   productos/                      imágenes de producto + placeholder.svg
 
 .github/workflows/deploy.yml      build + deploy a GitHub Pages
@@ -165,6 +166,45 @@ Puntos importantes:
 - **`trailingSlash: 'ignore'`**: los enlaces internos usan `/productos/slug/`, que es lo que genera
   GitHub Pages por defecto (`build.format: 'directory'`).
 - **`@astrojs/sitemap`** genera `sitemap-index.xml` a partir de `site`; `robots.txt` lo referencia.
+
+### 4.1 Paleta, tipografía y tendencia
+
+La paleta sale del propio logo (búho biomecánico con anillo cian y "PRINTS" en magenta) y se
+alinea con lo que hoy domina el diseño para público joven en Medellín y Colombia: estética
+**streetwear / cyber**, alto contraste sobre negro, neón heredado del Y2K y acentos ácidos.
+
+| Token | Hex | Uso |
+| --- | --- | --- |
+| `--bg` | `#07060C` | fondo casi negro con tinte violeta |
+| `--bg-soft` | `#0D0A16` | secciones alternas y footer |
+| `--card` | `#141020` | tarjetas y superficies |
+| `--cyan` | `#35E7F2` | color primario: precios, tags, foco, enlaces |
+| `--magenta` | `#FF2E9A` | CTA de WhatsApp, "Prints", degradados |
+| `--violet` | `#8B5CF6` | profundidad, bordes y degradados |
+| `--lime` | `#C6FF3D` | micro-acentos (badge, viñetas de categoría) |
+| `--ember` | `#FF8A2B` | reservado a detalles de producto |
+| `--text` | `#F5F2FF` | texto principal |
+| `--muted` | `#A9A3C2` | texto secundario |
+
+Reglas de aplicación:
+
+- **60 / 30 / 10**: negro-violeta domina, cian estructura, magenta solo en acciones y acentos.
+- El lima no se usa en botones ni párrafos: únicamente puntos, badges y detalles de 8 px.
+- Los degradados van de cian a magenta pasando por violeta (títulos, línea del header, 404).
+- Contraste alto pensado para pantallas OLED de celular, que es donde llega la mayoría del tráfico desde Instagram/TikTok.
+- Tipografía: **Space Grotesk** para títulos y botones (geométrica, técnica) e **Inter** para texto.
+
+### 4.2 Logo y favicon
+
+- El logo se sirve desde **`public/logo.png`**. El header y el footer lo muestran en un círculo con
+  anillo cian; si el archivo no existe, hacen fallback automático a `/favicon.svg`.
+- **Pendiente:** guardar la imagen original del logo como `public/logo.png` (cuadrada o con el
+  emblema centrado; ideal ≥ 512×512 px).
+- `public/favicon.svg` es una marca mínima derivada del logo (ojos cian, pupilas magenta, pico
+  lima) para que la pestaña se lea bien a 16 px. Si prefieres el logo literal en la pestaña,
+  guarda un recorte cuadrado como `public/favicon.png` y cambia en `BaseLayout.astro`:
+  `<link rel="icon" href="/favicon.png" type="image/png" />`.
+- `apple-touch-icon` ya apunta a `/logo.png`.
 
 ---
 
@@ -419,6 +459,7 @@ En el proveedor de `urbanbuhoprints.com`:
 - [ ] `Set-ExecutionPolicy` aplicado (o uso de `npm.cmd`)
 - [ ] `npm install` ejecutado y `package-lock.json` commiteado
 - [ ] `npm run build` y `npm run preview` sin errores
+- [ ] Logo guardado en `public/logo.png` (header, footer y apple-touch-icon)
 - [ ] `git push origin main`
 - [ ] Settings → Pages → Source = **GitHub Actions**
 - [ ] Custom domain `urbanbuhoprints.com` + **Enforce HTTPS**

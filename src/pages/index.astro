@@ -13,7 +13,7 @@ const pedidoGeneral = whatsappUrl('Hola Urban Buho Prints, quiero información d
   <section class="hero">
     <div class="container hero-inner">
       <span class="badge">Medellín · Impresión 3D de autor</span>
-      <h1>Bolsos, charms y figuras que no se ven en ninguna vitrina.</h1>
+      <h1>Bolsos, charms y figuras <span class="grad">que no se ven en ninguna vitrina.</span></h1>
       <p class="lead">
         Piezas rígidas en PETG, accesorios intercambiables y figuras multi-ensamble diseñadas
         y fabricadas una por una en nuestro taller.
@@ -122,22 +122,32 @@ const pedidoGeneral = whatsappUrl('Hola Urban Buho Prints, quiero información d
   }
 
   .badge {
-    display: inline-block;
-    font-size: 0.78rem;
-    letter-spacing: 0.06em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--accent);
-    background: rgba(0, 229, 168, 0.1);
-    border: 1px solid rgba(0, 229, 168, 0.25);
-    padding: 0.3rem 0.8rem;
+    color: var(--lime);
+    background: rgba(198, 255, 61, 0.08);
+    border: 1px solid rgba(198, 255, 61, 0.3);
+    padding: 0.32rem 0.85rem;
     border-radius: 999px;
     margin-bottom: 1.4rem;
   }
 
+  .badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 10px var(--lime);
+  }
+
   h1 {
     font-size: clamp(2.1rem, 5.2vw, 3.6rem);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
     margin: 0 0 1.1rem;
   }
 
@@ -172,8 +182,9 @@ const pedidoGeneral = whatsappUrl('Hola Urban Buho Prints, quiero información d
   }
 
   .hero-stats strong {
+    font-family: var(--font-display);
     font-size: 1.05rem;
-    color: var(--text);
+    color: var(--cyan);
   }
 
   .filtros {
@@ -197,14 +208,16 @@ const pedidoGeneral = whatsappUrl('Hola Urban Buho Prints, quiero información d
 
   .chip:hover {
     color: var(--text);
-    border-color: #3a4554;
+    border-color: rgba(53, 231, 242, 0.5);
+    background: rgba(53, 231, 242, 0.06);
   }
 
   .chip.is-active {
-    background: var(--accent);
-    border-color: var(--accent);
+    background: var(--cyan);
+    border-color: var(--cyan);
     color: var(--accent-ink);
     font-weight: 700;
+    box-shadow: 0 0 24px -6px rgba(53, 231, 242, 0.6);
   }
 
   .grid {
@@ -218,7 +231,9 @@ const pedidoGeneral = whatsappUrl('Hola Urban Buho Prints, quiero información d
   }
 
   .section-alt {
-    background: var(--bg-soft);
+    background:
+      radial-gradient(650px 260px at 85% 10%, rgba(255, 46, 154, 0.09), transparent 70%),
+      var(--bg-soft);
     border-block: 1px solid var(--line);
   }
 
@@ -245,10 +260,21 @@ const pedidoGeneral = whatsappUrl('Hola Urban Buho Prints, quiero información d
     width: 2rem;
     height: 2rem;
     border-radius: 50%;
-    background: rgba(0, 229, 168, 0.12);
-    color: var(--accent);
-    font-weight: 700;
     margin-bottom: 0.9rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: #fff;
+    background-image: linear-gradient(135deg, var(--magenta), var(--violet));
+    box-shadow: 0 0 18px -4px rgba(255, 46, 154, 0.6);
+  }
+
+  .pasos li {
+    transition: border-color 0.18s ease, transform 0.18s ease;
+  }
+
+  .pasos li:hover {
+    border-color: rgba(139, 92, 246, 0.5);
+    transform: translateY(-2px);
   }
 
   .pasos h3 {

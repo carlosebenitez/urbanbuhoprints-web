@@ -1,20 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-label="Imagen de referencia Urban Buho Prints">
   <defs>
     <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#171b23"/>
-      <stop offset="1" stop-color="#0b0d11"/>
+      <stop offset="0" stop-color="#1e1731"/>
+      <stop offset="1" stop-color="#0b0912"/>
+    </linearGradient>
+    <linearGradient id="brillo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#35e7f2"/>
+      <stop offset="0.55" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#ff2e9a"/>
     </linearGradient>
   </defs>
   <rect width="640" height="640" fill="url(#fondo)"/>
-  <g fill="none" stroke="#00e5a8" stroke-width="10">
+  <g fill="none" stroke="url(#brillo)" stroke-width="10">
     <circle cx="245" cy="270" r="62"/>
     <circle cx="395" cy="270" r="62"/>
     <path d="M270 380c30 34 70 34 100 0" stroke-linecap="round"/>
   </g>
-  <g fill="#00e5a8">
+  <g fill="#ff2e9a">
     <circle cx="245" cy="270" r="18"/>
     <circle cx="395" cy="270" r="18"/>
   </g>
-  <text x="320" y="480" fill="#9aa3b2" font-family="system-ui, sans-serif" font-size="26" text-anchor="middle" letter-spacing="6">URBAN BUHO PRINTS</text>
-  <text x="320" y="516" fill="#5f6878" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">Foto de producto pendiente</text>
+  <path d="M320 345l-16 26h32z" fill="#c6ff3d"/>
+  <text x="320" y="480" fill="#a9a3c2" font-family="system-ui, sans-serif" font-size="26" text-anchor="middle" letter-spacing="6">URBAN BUHO PRINTS</text>
+  <text x="320" y="516" fill="#6f6889" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">Foto de producto pendiente</text>
 </svg>

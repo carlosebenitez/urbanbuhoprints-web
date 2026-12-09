@@ -151,7 +151,7 @@ const datosEstructurados = {
   }
 
   .migas a:hover {
-    color: var(--text);
+    color: var(--cyan);
   }
 
   .ficha-grid {
@@ -163,11 +163,12 @@ const datosEstructurados = {
 
   .ficha-media {
     position: sticky;
-    top: 92px;
+    top: 96px;
     border-radius: var(--radius);
     overflow: hidden;
-    border: 1px solid var(--line);
-    background: linear-gradient(145deg, #1b2029, #10131a);
+    border: 1px solid rgba(139, 92, 246, 0.35);
+    background: linear-gradient(145deg, #1e1731, #0b0912);
+    box-shadow: 0 30px 80px -50px rgba(53, 231, 242, 0.7);
     aspect-ratio: 1 / 1;
   }
 
@@ -182,8 +183,9 @@ const datosEstructurados = {
     font-size: 0.72rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--accent);
-    background: rgba(0, 229, 168, 0.1);
+    color: var(--cyan);
+    background: rgba(53, 231, 242, 0.1);
+    border: 1px solid rgba(53, 231, 242, 0.22);
     padding: 0.2rem 0.6rem;
     border-radius: 999px;
     margin-bottom: 0.9rem;
@@ -198,9 +200,11 @@ const datosEstructurados = {
 
   .precio {
     margin: 0 0 1.1rem;
-    font-size: 1.5rem;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
     font-weight: 700;
-    color: var(--accent);
+    color: var(--cyan);
+    text-shadow: 0 0 26px rgba(53, 231, 242, 0.35);
   }
 
   .descripcion {
@@ -221,7 +225,7 @@ const datosEstructurados = {
   }
 
   .specs div {
-    background: var(--card);
+    background: var(--card-2);
     padding: 0.85rem 1rem;
   }
 
@@ -252,7 +256,9 @@ const datosEstructurados = {
 
   .relacionados {
     border-top: 1px solid var(--line);
-    background: var(--bg-soft);
+    background:
+      radial-gradient(650px 240px at 15% 0%, rgba(53, 231, 242, 0.07), transparent 70%),
+      var(--bg-soft);
   }
 
   .grid {

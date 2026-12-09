@@ -17,7 +17,7 @@ import { categorias, productos } from '../../lib/catalogo';
       </nav>
 
       <header class="section-head">
-        <h1>Todos los productos</h1>
+        <h1>Todos los <span class="grad">productos</span></h1>
         <p>{productos.length} piezas en {categorias.length} categorías. Cada una se fabrica bajo pedido.</p>
       </header>
 
@@ -49,7 +49,7 @@ import { categorias, productos } from '../../lib/catalogo';
   }
 
   .migas a:hover {
-    color: var(--text);
+    color: var(--cyan);
   }
 
   h1 {
@@ -63,13 +63,25 @@ import { categorias, productos } from '../../lib/catalogo';
   }
 
   .bloque h2 {
-    font-size: 1.15rem;
-    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--muted);
     margin: 0 0 1rem;
     padding-bottom: 0.6rem;
     border-bottom: 1px solid var(--line);
+  }
+
+  .bloque h2::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--lime);
+    box-shadow: 0 0 12px rgba(198, 255, 61, 0.7);
   }
 
   .grid {
