@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
-import ProductMedia from '../../components/ProductMedia.astro';
+import ProductGallery from '../../components/ProductGallery.astro';
 import {
   SITIO,
   formatearPrecio,
+  fotosProducto,
   productos,
   rutaProducto,
   whatsappUrl,
@@ -24,6 +25,8 @@ interface Props {
 
 const { producto } = Astro.props;
 const precio = formatearPrecio(producto.precioCop);
+const fotos = fotosProducto(producto);
+const portada = fotos[0] ?? '/og-default.jpg';
 const mensaje = `Hola Urban Buho Prints, quiero pedir "${producto.nombre}" (${precio}). ¿Tienen disponible?`;
 const relacionados = productos
   .filter((item) => item.categoria === producto.categoria && item.slug !== producto.slug)
@@ -35,7 +38,7 @@ const datosEstructurados = {
   '@type': 'Product',
   name: producto.nombre,
   description: producto.descripcion,
-  image: [new URL(producto.imagen, SITIO).href],
+  image: (fotos.length > 0 ? fotos : ['/og-default.jpg']).map((foto) => new URL(foto, SITIO).href),
   category: producto.categoria,
   material: producto.material,
   brand: { '@type': 'Brand', name: 'Urban Buho Prints' },
@@ -52,7 +55,7 @@ const datosEstructurados = {
 <BaseLayout
   title={`${producto.nombre} | Urban Buho Prints`}
   description={producto.descripcion}
-  image={producto.imagen}
+  image={portada}
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(datosEstructurados)} />
 
@@ -68,7 +71,10 @@ const datosEstructurados = {
 
       <div class="ficha-grid">
         <div class="ficha-media">
-          <ProductMedia producto={producto} priority={true} indice={productos.findIndex((item) => item.slug === producto.slug) + 1} />
+          <ProductGallery
+            producto={producto}
+            indice={productos.findIndex((item) => item.slug === producto.slug) + 1}
+          />
         </div>
 
         <div class="ficha-info">
@@ -176,10 +182,7 @@ const datosEstructurados = {
   .ficha-media {
     position: sticky;
     top: 92px;
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    background: #121212;
+    min-width: 0;
   }
 
   .ficha-info h1 {
@@ -261,7 +264,6 @@ const datosEstructurados = {
 
     .ficha-media {
       position: static;
-      max-height: min(62vh, 520px);
     }
   }
 </style>

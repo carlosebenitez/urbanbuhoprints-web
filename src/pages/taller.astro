@@ -1,0 +1,517 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { WHATSAPP, productos, whatsappUrl } from '../lib/catalogo';
+
+const taller = whatsappUrl('Hola Urban Buho Prints, quiero saber más del taller y del proceso de fabricación.');
+
+const pasos = [
+  {
+    titulo: 'Diseño y ajuste',
+    texto:
+      'Ajustamos el modelo, el espesor de pared y los encajes antes de imprimir. Si la pieza necesita tolerancias distintas, se rediseñan las partes que lo requieren.',
+  },
+  {
+    titulo: 'Impresión por capas',
+    texto:
+      'Cada objeto se imprime con 0,12 mm de altura de capa. Las piezas grandes se imprimen por partes para controlar la deformación y el acabado.',
+  },
+  {
+    titulo: 'Limpieza y lijado',
+    texto:
+      'Se retiran soportes, se lijan las uniones y se repasan los bordes a mano. Esta es la etapa que separa una impresión cruda de un objeto terminado.',
+  },
+  {
+    titulo: 'Ensamble y control',
+    texto:
+      'Se prueban bisagras, cierres y articulaciones. Si algo no encaja como debe, se vuelve a imprimir: no se envía una pieza que no cierre bien.',
+  },
+];
+
+const materiales = [
+  {
+    sigla: 'PETG',
+    nombre: 'Resistencia y flexibilidad',
+    texto:
+      'Lo usamos en bolsos y piezas que reciben golpes. Aguanta mejor la intemperie y tiene algo de flexibilidad, así que no se parte con un impacto leve.',
+  },
+  {
+    sigla: 'PLA',
+    nombre: 'Detalle y definición',
+    texto:
+      'Ideal para figuras, charms y piezas de exhibición: reproduce mejor los detalles pequeños y deja un acabado mate muy limpio.',
+  },
+];
+
+const compromisos = [
+  { titulo: 'Una pieza a la vez', texto: 'Sin producción en serie: cada objeto se imprime y se revisa de forma individual.' },
+  { titulo: 'Sin moldes', texto: 'El diseño vive en un archivo. Cambiar color o medida cuesta menos que hacer un molde nuevo.' },
+  { titulo: 'Repuestos reales', texto: 'Si una parte se desgasta, se puede volver a imprimir en lugar de reemplazar el objeto completo.' },
+];
+
+const datos = [
+  { etiqueta: 'Altura de capa', valor: '0,12', unidad: 'mm' },
+  { etiqueta: 'Materiales', valor: 'PETG', unidad: '/ PLA' },
+  { etiqueta: 'Producción', valor: '3–7', unidad: 'días' },
+  { etiqueta: 'Piezas al mes', valor: '1', unidad: 'por pedido' },
+];
+---
+
+<BaseLayout
+  title="Taller | Urban Buho Prints"
+  description="Cómo se fabrican las piezas de Urban Buho Prints: impresión 3D en PETG y PLA, acabado a mano y ensamble en Medellín."
+>
+  <section class="taller-hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Taller <b>//</b> Medellín</p>
+        <h1>
+          Impreso<br />
+          en capas.<br />
+          <span class="hollow">Terminado a mano.</span>
+        </h1>
+        <p class="lead">
+          No hay fábrica ni línea de producción: hay una impresora, un escritorio y una pieza
+          que se revisa antes de salir. Así se hacen los bolsos, charms y figuras de Urban Buho
+          Prints.
+        </p>
+        <div class="acciones">
+          <a class="btn" href={taller} target="_blank" rel="noopener">Escribir al taller</a>
+          <a class="btn btn--ghost" href="/productos/">Ver el archivo</a>
+        </div>
+      </div>
+
+      <aside class="ficha" aria-label="Datos del taller">
+        <p class="ficha-titulo">Ficha técnica <span>// 01</span></p>
+        <dl>
+          {datos.map((dato) => (
+            <div class="fila">
+              <dt>{dato.etiqueta}</dt>
+              <dd>
+                {dato.valor}<span>{dato.unidad}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p class="ficha-pie">
+          {productos.length} piezas en catálogo · {WHATSAPP}
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Proceso <b>//</b> Cuatro etapas</p>
+          <h2>Del modelo<br />al objeto</h2>
+        </div>
+        <p>
+          El mismo recorrido para un charm de 18.000 y para un bolso de 165.000. Cambia el
+          tamaño, no el cuidado.
+        </p>
+      </div>
+
+      <ol class="pasos">
+        {pasos.map((paso, indice) => (
+          <li>
+            <span class="num">0{indice + 1}</span>
+            <div class="paso-copy">
+              <h3>{paso.titulo}</h3>
+              <p>{paso.texto}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="materiales">
+    <div class="container mat-grid">
+      <div class="mat-head">
+        <p class="eyebrow eyebrow--ink">Materiales <b>//</b> Dos familias</p>
+        <h2>
+          PETG<br />
+          <span>y PLA</span>
+        </h2>
+        <p class="mat-nota">
+          Elegimos el material según el uso. No es lo mismo una figura que va a un estante que un
+          bolso que sale a la calle todos los días.
+        </p>
+      </div>
+
+      <dl class="mat-lista">
+        {materiales.map((material) => (
+          <div>
+            <dt>
+              {material.sigla}
+              <span>{material.nombre}</span>
+            </dt>
+            <dd>{material.texto}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Compromisos <b>//</b> Cómo trabajamos</p>
+          <h2>Tres reglas<br />del taller</h2>
+        </div>
+        <p>Lo que no cambia, aunque cambie el catálogo.</p>
+      </div>
+
+      <div class="compromisos">
+        {compromisos.map((item, indice) => (
+          <article>
+            <span class="indice">0{indice + 1}</span>
+            <h3>{item.titulo}</h3>
+            <p>{item.texto}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container cta-inner">
+      <p class="eyebrow">Pedidos <b>//</b> WhatsApp</p>
+      <h2>¿Tienes una<br /><span class="hollow">idea?</span></h2>
+      <a class="btn" href={taller} target="_blank" rel="noopener">Contarnos el proyecto</a>
+      <p class="muted small">Respondemos el mismo día hábil · Lun a sáb, 9:00 a 18:00</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ---------- hero ---------- */
+
+  .taller-hero {
+    padding: clamp(2.4rem, 6vw, 4.5rem) 0 clamp(2.6rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: start;
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  h1 {
+    margin: 1rem 0 1.4rem;
+    font-size: clamp(3rem, 7.6vw, 6.2rem);
+    font-weight: 700;
+    line-height: 0.84;
+    letter-spacing: -0.015em;
+  }
+
+  .hollow {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--text);
+  }
+
+  .lead {
+    max-width: 44ch;
+    margin: 0 0 2rem;
+    color: var(--muted);
+    font-size: 1.02rem;
+  }
+
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  /* ---------- ficha tecnica ---------- */
+
+  .ficha {
+    border: 1px solid var(--line);
+    background: #0e0e0d;
+  }
+
+  .ficha-titulo {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0;
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .ficha-titulo span {
+    color: var(--magenta);
+  }
+
+  .ficha dl {
+    margin: 0;
+    padding: 0 1rem;
+  }
+
+  .fila {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .fila dt {
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .fila dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .fila dd span {
+    font-size: 0.62em;
+    color: var(--muted);
+  }
+
+  .ficha-pie {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    font-family: var(--font-display);
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ---------- pasos ---------- */
+
+  .pasos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .pasos li {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 2.4rem);
+    padding: 1.8rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .num {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 0.8;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--line-strong);
+  }
+
+  .paso-copy h3 {
+    margin: 0 0 0.4rem;
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    font-weight: 600;
+  }
+
+  .paso-copy p {
+    max-width: 62ch;
+    margin: 0;
+    color: var(--muted);
+  }
+
+  /* ---------- materiales ---------- */
+
+  .materiales {
+    padding: clamp(3rem, 7vw, 5rem) 0;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .mat-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .eyebrow--ink {
+    color: #6b675f;
+  }
+
+  .eyebrow--ink b {
+    color: var(--magenta);
+  }
+
+  .mat-head h2 {
+    margin: 0.9rem 0 1.2rem;
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    font-weight: 700;
+    line-height: 0.86;
+  }
+
+  .mat-head h2 span {
+    color: #7a756b;
+  }
+
+  .mat-nota {
+    max-width: 40ch;
+    margin: 0;
+    color: #3a372f;
+  }
+
+  .mat-lista {
+    margin: 0;
+    border-top: 1px solid rgba(10, 10, 10, 0.25);
+  }
+
+  .mat-lista > div {
+    padding: 1.4rem 0;
+    border-bottom: 1px solid rgba(10, 10, 10, 0.25);
+  }
+
+  .mat-lista dt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .mat-lista dt span {
+    font-size: 0.5em;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #6b675f;
+  }
+
+  .mat-lista dd {
+    max-width: 56ch;
+    margin: 0.5rem 0 0;
+    color: #3a372f;
+  }
+
+  /* ---------- compromisos ---------- */
+
+  .compromisos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .compromisos article {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    min-height: 220px;
+    padding: 1.4rem;
+    border: 1px solid var(--line);
+    background: #0e0e0d;
+    overflow: hidden;
+  }
+
+  .compromisos article::after {
+    content: '';
+    position: absolute;
+    right: -18%;
+    bottom: -18%;
+    width: 60%;
+    aspect-ratio: 1;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+  }
+
+  .indice {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--magenta);
+  }
+
+  .compromisos h3 {
+    margin: auto 0 0;
+    font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .compromisos p {
+    margin: 0;
+    max-width: 34ch;
+    color: var(--muted);
+  }
+
+  /* ---------- cta ---------- */
+
+  .cta {
+    padding: clamp(3.4rem, 8vw, 6.5rem) 0;
+    border-top: 1px solid var(--line);
+    background:
+      radial-gradient(700px 300px at 50% 120%, rgba(255, 46, 154, 0.14), transparent 70%),
+      #0b0b0b;
+    text-align: center;
+  }
+
+  .cta-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.4rem;
+  }
+
+  .cta h2 {
+    font-size: clamp(2.8rem, 7vw, 5.6rem);
+    font-weight: 700;
+    line-height: 0.88;
+  }
+
+  .cta .small {
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid,
+    .mat-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .compromisos {
+      grid-template-columns: 1fr;
+    }
+
+    .compromisos article {
+      min-height: 180px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .pasos li {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+
+    .num {
+      font-size: 1.8rem;
+    }
+  }
+</style>

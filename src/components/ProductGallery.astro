@@ -1,0 +1,163 @@
+---
+import ProductMedia from './ProductMedia.astro';
+import { fotosProducto, type Producto } from '../lib/catalogo';
+
+interface Props {
+  producto: Producto;
+  indice?: number;
+}
+
+const { producto, indice } = Astro.props;
+const fotos = fotosProducto(producto);
+---
+
+{
+  fotos.length === 0 ? (
+    <div class="galeria">
+      <div class="galeria-main">
+        <ProductMedia producto={producto} priority indice={indice} />
+      </div>
+    </div>
+  ) : (
+    <div class="galeria">
+      <div class="galeria-main">
+        <img
+          id="galeria-img"
+          src={fotos[0]}
+          alt={`${producto.nombre}, vista 1`}
+          width="1000"
+          height="1250"
+          loading="eager"
+          decoding="async"
+        />
+        {fotos.length > 1 && (
+          <span class="galeria-count" aria-hidden="true">
+            1 / {fotos.length}
+          </span>
+        )}
+      </div>
+
+      {fotos.length > 1 && (
+        <div class="galeria-thumbs" role="group" aria-label="Fotos del producto">
+          {fotos.map((foto, i) => (
+            <button
+              type="button"
+              class="thumb"
+              data-src={foto}
+              data-index={i + 1}
+              data-nombre={producto.nombre}
+              aria-label={`Ver foto ${i + 1} de ${fotos.length}`}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+            >
+              <img src={foto} alt="" width="160" height="200" loading="lazy" decoding="async" />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+<script>
+  const galeria = document.querySelector('.galeria');
+
+  if (galeria) {
+    const img = galeria.querySelector<HTMLImageElement>('#galeria-img');
+    const contador = galeria.querySelector('.galeria-count');
+    const thumbs = Array.from(galeria.querySelectorAll<HTMLButtonElement>('.thumb'));
+
+    thumbs.forEach((thumb) => {
+      thumb.addEventListener('click', () => {
+        const src = thumb.dataset.src;
+        if (!src || !img) return;
+
+        img.src = src;
+        img.alt = `${thumb.dataset.nombre}, vista ${thumb.dataset.index}`;
+        thumbs.forEach((item) => item.setAttribute('aria-pressed', String(item === thumb)));
+        if (contador) contador.textContent = `${thumb.dataset.index} / ${thumbs.length}`;
+      });
+    });
+  }
+</script>
+
+<style>
+  .galeria {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .galeria-main {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #121212;
+  }
+
+  .galeria-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .galeria-count {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    padding: 0.2rem 0.45rem;
+    background: rgba(10, 10, 10, 0.82);
+    border: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    color: var(--text);
+  }
+
+  .galeria-thumbs {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.2rem;
+    scrollbar-width: thin;
+  }
+
+  .thumb {
+    flex: none;
+    width: 72px;
+    aspect-ratio: 4 / 5;
+    padding: 0;
+    border: 1px solid var(--line);
+    background: #121212;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 0.15s ease;
+  }
+
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .thumb[aria-pressed='true'] {
+    border-color: var(--magenta);
+  }
+
+  .thumb:hover {
+    border-color: var(--line-strong);
+  }
+
+  @media (max-width: 900px) {
+    .galeria-main {
+      max-height: min(62vh, 520px);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .thumb {
+      width: 60px;
+    }
+  }
+</style>

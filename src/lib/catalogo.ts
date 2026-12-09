@@ -1,6 +1,5 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import productosJson from '../data/productos.json';
 
 export interface Producto {
@@ -10,6 +9,8 @@ export interface Producto {
   material: string;
   precioCop: number;
   imagen: string;
+  /** Fotos adicionales; se muestran solo si el archivo existe en public/. */
+  galeria?: string[];
   descripcion: string;
 }
 
@@ -22,11 +23,17 @@ export const productos = productosJson satisfies Producto[];
 /** Categorias unicas en el orden en que aparecen en productos.json. */
 export const categorias: string[] = [...new Set(productos.map((producto) => producto.categoria))];
 
-const PUBLIC_DIR = fileURLToPath(new URL('../../public/', import.meta.url));
+const PUBLIC_DIR = join(process.cwd(), 'public');
 
 /** true si la foto existe en public/; si no, la UI usa un poster tipografico. */
 export function tieneImagen(imagen: string): boolean {
   return existsSync(join(PUBLIC_DIR, imagen));
+}
+
+/** Fotos disponibles en orden (principal + galeria). Vacio = usar lamina tipografica. */
+export function fotosProducto(producto: Producto): string[] {
+  const candidatas = [producto.imagen, ...(producto.galeria ?? [])];
+  return [...new Set(candidatas)].filter((foto) => Boolean(foto) && tieneImagen(foto));
 }
 
 export function porCategoria(categoria: string): Producto[] {

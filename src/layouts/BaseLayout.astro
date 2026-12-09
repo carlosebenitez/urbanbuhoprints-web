@@ -10,7 +10,7 @@ interface Props {
 const {
   title,
   description = 'Catálogo de bolsos rígidos en PETG, charms, pines y figuras articuladas impresas en 3D en Medellín.',
-  image = '/logo-512.png',
+  image = '/og-default.jpg',
 } = Astro.props;
 
 const site = Astro.site ?? new URL('https://urbanbuhoprints.com');
@@ -21,8 +21,9 @@ const whatsapp = whatsappUrl('Hola Urban Buho Prints, quiero información del ca
 
 const nav = [
   { href: '/#catalogo', label: 'Catálogo' },
+  { href: '/#lookbook', label: 'Lookbook' },
   { href: '/productos/', label: 'Archivo' },
-  { href: '/#taller', label: 'Taller' },
+  { href: '/taller/', label: 'Taller' },
   { href: '/#como-comprar', label: 'Cómo comprar' },
 ];
 
@@ -128,7 +129,8 @@ const ticker = [
           <p class="eyebrow">Catálogo //</p>
           <a href="/#catalogo">Piezas</a>
           <a href="/productos/">Archivo completo</a>
-          <a href="/#taller">Taller</a>
+          <a href="/#lookbook">Lookbook</a>
+          <a href="/taller/">Taller</a>
         </nav>
 
         <nav class="footer-col" aria-label="Ayuda">

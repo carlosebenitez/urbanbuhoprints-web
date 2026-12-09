@@ -1,15 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductCard from '../components/ProductCard.astro';
+import ProductMedia from '../components/ProductMedia.astro';
 import {
   categorias,
   contarCategoria,
+  formatearPrecio,
   productos,
+  rutaProducto,
   slugCategoria,
   whatsappUrl,
 } from '../lib/catalogo';
 
 const pedidoGeneral = whatsappUrl('Hola Urban Buho Prints, quiero información del catálogo y precios.');
+
+const look = productos.filter((producto) =>
+  ['bolso-rigido-petg-01', 'charm-buho-urbano', 'figura-articulada-buho'].includes(producto.slug),
+);
 
 const pasos = [
   {
@@ -121,6 +128,47 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Bajo pedido'];
     </div>
   </section>
 
+  <section id="lookbook" class="lookbook">
+    <div class="container">
+      <div class="look-head">
+        <div>
+          <p class="eyebrow">Lookbook <b>//</b> 2026</p>
+          <h2>Objetos<br />en uso</h2>
+        </div>
+        <p class="look-note">
+          Tres familias, un mismo taller. Así se ven las piezas terminadas, con su número de
+          archivo y su precio.
+        </p>
+      </div>
+
+      <div class="look-grid">
+        {look.map((producto, indice) => {
+          const numero = String(productos.findIndex((item) => item.slug === producto.slug) + 1).padStart(2, '0');
+          return (
+            <a class="look" href={rutaProducto(producto.slug)}>
+              <div class="look-media">
+                <ProductMedia producto={producto} indice={Number(numero)} />
+                <span class="look-ver" aria-hidden="true">Ver pieza</span>
+              </div>
+              <div class="look-meta">
+                <span>{numero} <i>//</i> {producto.categoria}</span>
+                <span class="look-precio">{formatearPrecio(producto.precioCop)}</span>
+              </div>
+              <h3>
+                {producto.nombre}
+                <span class="look-arrow" aria-hidden="true">→</span>
+              </h3>
+            </a>
+          );
+        })}
+      </div>
+
+      <div class="look-foot">
+        <a href="/productos/">Ver el archivo completo <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
   <section id="taller" class="workshop">
     <div class="container workshop-grid">
       <div>
@@ -146,6 +194,9 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Bajo pedido'];
             <dd>Una pieza a la vez</dd>
           </div>
         </dl>
+        <a class="workshop-link" href="/taller/">
+          Conocer el taller <span aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
   </section>
@@ -449,6 +500,177 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Bajo pedido'];
     margin-top: 2rem;
   }
 
+  /* ---------- lookbook ---------- */
+
+  .lookbook {
+    padding: clamp(3.2rem, 7vw, 5.6rem) 0;
+    border-block: 1px solid var(--line);
+    background: #080808;
+  }
+
+  .look-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.4rem;
+    margin-bottom: clamp(1.6rem, 3vw, 2.6rem);
+  }
+
+  .look-head h2 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 600;
+  }
+
+  .look-note {
+    max-width: 42ch;
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .look-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.8rem, 2vw, 1.4rem);
+    align-items: start;
+  }
+
+  .look {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .look:nth-child(2) {
+    margin-top: clamp(1rem, 4vw, 3rem);
+  }
+
+  .look:nth-child(3) {
+    margin-top: clamp(0.5rem, 2vw, 1.5rem);
+  }
+
+  .look-media {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #121212;
+    transition: border-color 0.2s ease;
+  }
+
+  .look:hover .look-media {
+    border-color: var(--line-strong);
+  }
+
+  .look-media :global(img) {
+    transition: transform 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+  }
+
+  .look:hover .look-media :global(img) {
+    transform: scale(1.04);
+  }
+
+  .look-ver {
+    position: absolute;
+    left: 0.7rem;
+    bottom: 0.7rem;
+    z-index: 2;
+    padding: 0.28rem 0.55rem;
+    background: var(--magenta);
+    color: #0a0a0a;
+    font-family: var(--font-display);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .look:hover .look-ver {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .look-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.8rem;
+    margin-top: 0.7rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .look-meta i {
+    color: var(--magenta);
+    font-style: normal;
+  }
+
+  .look-precio {
+    flex: none;
+    color: var(--text);
+    letter-spacing: 0.08em;
+  }
+
+  .look h3 {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.8rem;
+    margin: 0.55rem 0 0;
+    font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+    font-weight: 600;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  .look-arrow {
+    flex: none;
+    color: var(--muted);
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  .look:hover .look-arrow {
+    transform: translateX(4px);
+    color: var(--magenta);
+  }
+
+  .look-foot {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: clamp(1.6rem, 3vw, 2.4rem);
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .look-foot a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--text);
+  }
+
+  .look-foot a span {
+    color: var(--magenta);
+    transition: transform 0.2s ease;
+  }
+
+  .look-foot a:hover span {
+    transform: translateX(4px);
+  }
+
   /* ---------- taller ---------- */
 
   .workshop {
@@ -518,6 +740,30 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Bajo pedido'];
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: #6b675f;
+  }
+
+  .workshop-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(10, 10, 10, 0.35);
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .workshop-link span {
+    color: var(--magenta);
+    transition: transform 0.2s ease;
+  }
+
+  .workshop-link:hover span {
+    transform: translateX(4px);
   }
 
   /* ---------- tiles ---------- */
@@ -692,6 +938,14 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Bajo pedido'];
     .tile {
       min-height: 190px;
     }
+
+    .look-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .look:nth-child(3) {
+      margin-top: 0;
+    }
   }
 
   @media (max-width: 560px) {
@@ -703,6 +957,15 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Bajo pedido'];
     .stats {
       grid-template-columns: 1fr;
       gap: 1.2rem;
+    }
+
+    .look-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .look:nth-child(2),
+    .look:nth-child(3) {
+      margin-top: 0;
     }
   }
 </style>

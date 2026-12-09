@@ -252,6 +252,20 @@ Safari 15, Chrome 100 y Firefox 100. Sin eso el minificador reescribe los `@medi
 moderna `(width<=400px)`, que **no** existe en iOS 15, y el layout móvil se rompe en esos teléfonos.
 No quites esa configuración.
 
+### 4.4 Imagen para compartir (OG)
+
+`public/og-default.jpg` es la tarjeta de 1200×630 que aparece en WhatsApp, Instagram y X cuando se
+comparte una página sin foto propia. Está construida con la misma tipografía, retícula y logo del
+sitio. `BaseLayout.astro` la usa por defecto (`image = '/og-default.jpg'`) y cada ficha la reemplaza
+por su primera foto disponible.
+
+Si hay que regenerarla: mantén las medidas exactas 1200×630, menos de 300 KB (límite cómodo de
+WhatsApp) y el texto principal dentro de los 100 px centrales de cada borde.
+
+Regla de diseño del lookbook (`#lookbook` en la home): tres piezas de tres categorías distintas,
+en retícula de 3 columnas con desplazamiento vertical escalonado; en tablet pasa a 2 columnas y en
+móvil a 1, sin desplazamiento.
+
 ---
 
 ## 5. Catálogo: `src/data/productos.json`
@@ -280,14 +294,20 @@ Toda la tienda se administra desde este archivo; no hay que tocar componentes pa
 | `material` | string | texto libre (`PETG`, `PLA`, `PLA / PETG`...). |
 | `precioCop` | number | entero sin puntos ni símbolos; se formatea a COP en pantalla. |
 | `imagen` | string | ruta absoluta en `public/`, por ejemplo `/productos/bolso-01.webp`. |
+| `galeria` | string[] *(opcional)* | fotos adicionales de la ficha, en orden. Solo se muestran las que existan en `public/`. |
 | `descripcion` | string | se usa en la tarjeta y en la ficha; también alimenta el JSON-LD. |
 
 ### Imágenes
 
 - Van en `public/productos/` y se referencian como `/productos/archivo.webp`.
-- Formatos recomendados: **WebP** o JPG, cuadradas (1:1), ~800×800 px, < 200 KB.
-- Si el archivo no existe, la tarjeta y la ficha muestran automáticamente
-  `/productos/placeholder.svg`, así que el catálogo no se rompe mientras subes fotos.
+- Formatos recomendados: **WebP** o JPG, verticales (4:5), ~1000×1250 px, < 200 KB.
+- Si el archivo no existe, la tarjeta y la ficha muestran automáticamente una **lámina
+  tipográfica numerada** (CSS puro, sin imagen): el catálogo nunca queda con huecos rotos.
+- Para varias fotos por producto agrega `"galeria": ["/productos/bolso-01-b.webp", "..."]`:
+  la ficha muestra la principal y una fila de miniaturas para cambiar de vista.
+- La comprobación de archivos se hace con `process.cwd() + '/public'` en `src/lib/catalogo.ts`.
+  **No** la cambies a `import.meta.url`: en build, Astro mueve el módulo y la ruta relativa
+  apunta fuera del proyecto, así que las fotos se verían en `dev` pero no en producción.
 
 ### Categorías
 
@@ -310,9 +330,10 @@ Cada tarjeta y ficha genera un enlace `wa.me` con el nombre y el precio ya escri
 
 | Ruta | Archivo | Contenido |
 | --- | --- | --- |
-| `/` | `src/pages/index.astro` | hero, catálogo filtrable, cómo comprar |
+| `/` | `src/pages/index.astro` | hero, catálogo filtrable, lookbook, taller, cómo comprar |
+| `/taller/` | `src/pages/taller.astro` | proceso, materiales, compromisos y ficha técnica |
 | `/productos/` | `src/pages/productos/index.astro` | listado completo por categoría |
-| `/productos/<slug>/` | `src/pages/productos/[slug].astro` | ficha con `getStaticPaths` |
+| `/productos/<slug>/` | `src/pages/productos/[slug].astro` | ficha con `getStaticPaths` y galería opcional |
 | `/404.html` | `src/pages/404.astro` | página no encontrada |
 | `/sitemap-index.xml` | integración sitemap | mapa del sitio |
 
