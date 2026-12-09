@@ -52,5 +52,50 @@
     "precioCop": 95000,
     "imagen": "/productos/figura-dragon.webp",
     "descripcion": "Modelo de varios ensambles con encajes a presión, pensado para exhibición y colección."
+  },
+  {
+    "slug": "calca-yamaha",
+    "nombre": "Calca 3D Yamaha",
+    "categoria": "Calcas",
+    "material": "Resina",
+    "precioCop": 35000,
+    "imagen": "/productos/calca-yamaha.webp",
+    "descripcion": "Calca 3D en resina para personalizar tu motocicleta Yamaha. Precio provisional, sujeto a diseño y medida."
+  },
+  {
+    "slug": "calca-okley",
+    "nombre": "Calca 3D Okley",
+    "categoria": "Calcas",
+    "material": "Resina",
+    "precioCop": 35000,
+    "imagen": "/productos/calca-okley.webp",
+    "descripcion": "Calca 3D en resina para personalizar tu motocicleta Okley. Precio provisional, sujeto a diseño y medida."
+  },
+  {
+    "slug": "calca-astra",
+    "nombre": "Calca 3D Astra",
+    "categoria": "Calcas",
+    "material": "Resina",
+    "precioCop": 35000,
+    "imagen": "/productos/calca-astra.webp",
+    "descripcion": "Calca 3D en resina para personalizar tu motocicleta Astra. Precio provisional, sujeto a diseño y medida."
+  },
+  {
+    "slug": "chasis-rc",
+    "nombre": "Chasis RC",
+    "categoria": "Mecatrónica",
+    "material": "PLA / PETG",
+    "precioCop": 65000,
+    "imagen": "/productos/chasis-rc.webp",
+    "descripcion": "Pieza de producción 3D para proyectos de vehículos RC. Precio provisional, sujeto a medidas y especificaciones."
+  },
+  {
+    "slug": "brazo-robot",
+    "nombre": "Brazo Robot",
+    "categoria": "Mecatrónica",
+    "material": "PLA / PETG",
+    "precioCop": 65000,
+    "imagen": "/productos/brazo-robot.webp",
+    "descripcion": "Pieza de producción 3D para proyectos de brazo robótico. Precio provisional, sujeto a medidas y especificaciones."
   }
 ]

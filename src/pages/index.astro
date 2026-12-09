@@ -16,9 +16,14 @@ const pedidoGeneral = whatsappUrl('Hola Urban Buho Prints, quiero información d
 const pedidoMoto = whatsappUrl(
   'Hola Urban Buho Prints, quiero información sobre las calcomanías 3D en resina para motocicletas.',
 );
+const pedidoTecnico = whatsappUrl(
+  'Hola Urban Buho Prints, necesito cotizar una pieza o prototipo para un proyecto de mecatrónica.',
+);
 
 const look = productos.filter((producto) =>
-  ['bolso-rigido-petg-01', 'charm-buho-urbano', 'figura-articulada-buho'].includes(producto.slug),
+  ['bolso-rigido-petg-01', 'charm-buho-urbano', 'figura-articulada-buho', 'calca-yamaha', 'chasis-rc'].includes(
+    producto.slug,
+  ),
 );
 
 const pasos = [
@@ -48,13 +53,13 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
       <div class="hero-copy">
         <p class="eyebrow">Catálogo 2026 <b>//</b> Medellín</p>
         <h1>
-          Objetos<br />
-          impresos<br />
-          <span class="hollow">en 3D.</span>
+          Accesorios<br />
+          3D<br />
+          <span class="hollow">personalizados.</span>
         </h1>
         <p class="lead">
-          Bolsos rígidos en PETG, charms y figuras multi-ensamble. Diseñados y fabricados
-          uno por uno en nuestro taller.
+          Para tu moto, tu bolso y tu mundo. Diseñados y fabricados uno por uno en nuestro
+          taller, bajo pedido.
         </p>
         <div class="hero-actions">
           <a class="btn" href="#catalogo">Ver catálogo</a>
@@ -159,6 +164,39 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
     </div>
   </div>
 
+  <section id="lineas" class="section lines-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Oferta <b>//</b> Tres líneas</p>
+          <h2>Hecho para<br />tu proyecto</h2>
+        </div>
+        <p>Elige una dirección. Cada línea tiene su propio proceso, público y forma de pedir.</p>
+      </div>
+
+      <div class="lines-grid">
+        <a class="line-card line-card--main" href="#catalogo">
+          <span class="line-index">01</span>
+          <span class="line-card-kicker">Accesorios // Personalizados</span>
+          <h3>Para tu outfit,<br />tu día a día.</h3>
+          <span class="line-card-foot">Bolsos · charms · llaveros <b>→</b></span>
+        </a>
+        <a class="line-card" href="#moto-resina">
+          <span class="line-index">02</span>
+          <span class="line-card-kicker">Moto // Resina</span>
+          <h3>Para tu moto.<br />Identidad para rodar.</h3>
+          <span class="line-card-foot">Lujos · calcas 3D bajo pedido <b>→</b></span>
+        </a>
+        <a class="line-card" href="#servicio-tecnico">
+          <span class="line-index">03</span>
+          <span class="line-card-kicker">Servicio // Mecatrónica</span>
+          <h3>Mecatrónica a medida:<br />una pieza que resuelve.</h3>
+          <span class="line-card-foot">Prototipos · soportes · repuestos <b>→</b></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section id="catalogo" class="section">
     <div class="container">
       <div class="section-head">
@@ -201,11 +239,11 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
       <div class="look-head">
         <div>
           <p class="eyebrow">Lookbook <b>//</b> 2026</p>
-          <h2>Objetos<br />en uso</h2>
+          <h2>Objetos<br />destacados en uso</h2>
         </div>
         <p class="look-note">
-          Tres familias, un mismo taller. Así se ven las piezas terminadas, con su número de
-          archivo y su precio.
+          Accesorios, calcas y piezas técnicas. Una selección de objetos terminados, con su número
+          de archivo y su precio.
         </p>
       </div>
 
@@ -344,6 +382,28 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
     </div>
   </section>
 
+  <section id="servicio-tecnico" class="technical-section">
+    <div class="container technical-grid">
+      <div>
+        <p class="eyebrow eyebrow--ink">Servicio <b>//</b> Mecatrónica</p>
+        <h2>Del archivo<br /><span>a la pieza.</span></h2>
+      </div>
+      <div class="technical-copy">
+        <p>
+          Producimos partes para prototipos, proyectos académicos y soluciones maker. Trabajamos
+          a partir de una idea, una medida, un archivo STL o una pieza de referencia.
+        </p>
+        <div class="technical-list">
+          <span>Prototipos</span>
+          <span>Carcasas</span>
+          <span>Soportes</span>
+          <span>Repuestos</span>
+        </div>
+        <a class="btn" href={pedidoTecnico} target="_blank" rel="noopener">Cotizar una pieza técnica</a>
+      </div>
+    </div>
+  </section>
+
   <section id="como-comprar" class="section steps-section">
     <div class="container">
       <div class="section-head">
@@ -466,14 +526,18 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
 
   .hero-grid {
     display: grid;
-    grid-template-columns: 1.12fr 0.88fr;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
     align-items: center;
     gap: clamp(2rem, 5vw, 4.5rem);
   }
 
+  .hero-copy {
+    min-width: 0;
+  }
+
   .hero h1 {
     margin: 1rem 0 1.4rem;
-    font-size: clamp(3.6rem, 10.5vw, 8.4rem);
+    font-size: clamp(3rem, 7.8vw, 6rem);
     font-weight: 700;
     line-height: 0.82;
     letter-spacing: -0.015em;
@@ -761,6 +825,101 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
     to {
       transform: translateX(-50%);
     }
+  }
+
+  /* ---------- líneas comerciales ---------- */
+
+  .lines-section {
+    padding-top: clamp(3rem, 6vw, 5rem);
+  }
+
+  .lines-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.9fr 0.9fr;
+    gap: 1rem;
+  }
+
+  .line-card {
+    position: relative;
+    display: flex;
+    min-height: 270px;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 1.3rem;
+    border: 1px solid var(--line);
+    background: #111110;
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .line-card::after {
+    content: '';
+    position: absolute;
+    right: -18%;
+    bottom: -25%;
+    width: 72%;
+    aspect-ratio: 1;
+    border: 1px solid rgba(53, 231, 242, 0.35);
+    border-radius: 50%;
+  }
+
+  .line-card:hover {
+    border-color: var(--magenta);
+    background: #161313;
+  }
+
+  .line-card--main {
+    background:
+      radial-gradient(600px 260px at 100% 0%, rgba(255, 46, 154, 0.18), transparent 65%),
+      #111110;
+  }
+
+  .line-index,
+  .line-card-kicker,
+  .line-card-foot {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+  }
+
+  .line-index {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: var(--magenta);
+  }
+
+  .line-card-kicker {
+    margin-top: 1.4rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+  }
+
+  .line-card h3 {
+    position: relative;
+    z-index: 1;
+    margin: auto 0 0.8rem;
+    font-size: clamp(1.7rem, 3.4vw, 2.8rem);
+    font-weight: 600;
+    line-height: 0.88;
+  }
+
+  .line-card-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.62rem;
+    letter-spacing: 0.13em;
+    color: var(--muted);
+  }
+
+  .line-card-foot b {
+    color: var(--magenta);
+    font-size: 1rem;
   }
 
   /* ---------- catalogo ---------- */
@@ -1331,6 +1490,54 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
     font-size: 0.88rem;
   }
 
+  /* ---------- servicio técnico ---------- */
+
+  .technical-section {
+    padding: clamp(3.2rem, 7vw, 5.6rem) 0;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .technical-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .technical-grid h2 {
+    margin: 0.9rem 0 0;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 0.84;
+  }
+
+  .technical-grid h2 span {
+    color: #7a756b;
+  }
+
+  .technical-copy > p {
+    max-width: 48ch;
+    margin: 0 0 1.5rem;
+    color: #3a372f;
+  }
+
+  .technical-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .technical-list span {
+    padding: 0.45rem 0.6rem;
+    border: 1px solid rgba(10, 10, 10, 0.3);
+    font-family: var(--font-display);
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
   /* ---------- pasos ---------- */
 
   .steps {
@@ -1431,6 +1638,11 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
       margin-top: 0;
     }
 
+    .lines-grid,
+    .technical-grid {
+      grid-template-columns: 1fr;
+    }
+
     .moto-head {
       align-items: flex-start;
       flex-direction: column;
@@ -1469,6 +1681,10 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
       grid-template-columns: 1fr;
     }
 
+    .lines-grid {
+      gap: 0.7rem;
+    }
+
     .moto-card:last-child {
       grid-column: auto;
     }
@@ -1479,7 +1695,7 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
       gap: 1rem;
     }
 
-    .moto-foot .btn {
+  .moto-foot .btn {
       width: 100%;
     }
   }

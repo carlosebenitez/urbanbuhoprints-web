@@ -272,6 +272,42 @@ móvil a 1, sin desplazamiento.
 
 Toda la tienda se administra desde este archivo; no hay que tocar componentes para agregar piezas.
 
+### 5.1 Arquitectura comercial
+
+Urban Buho Prints no se presenta únicamente como un servicio de impresión 3D. La oferta se
+organiza en tres líneas, con públicos y llamadas a la acción diferentes:
+
+1. **Accesorios 3D personalizados** — línea principal: lujos para motocicleta, bolsos 3D,
+   charms, llaveros, pines y objetos personalizados.
+2. **Calcas 3D en resina** — personalización visual para motocicletas, con fotos instaladas,
+   compatibilidad y acabado confirmados antes de fabricar.
+3. **Servicio técnico para mecatrónica** — prototipos, carcasas, soportes, repuestos y partes
+   bajo especificación para estudiantes, makers, técnicos y pequeños proyectos.
+
+Posicionamiento recomendado:
+
+> **Accesorios 3D personalizados, calcas para moto y piezas técnicas hechas bajo pedido.**
+
+La tecnología (`impresión 3D`) explica cómo se fabrica; el mensaje principal debe explicar para
+quién es el producto y qué resuelve. En la comunicación local se pueden usar ambos términos:
+**accesorios personalizados para motocicletas** y **lujos para moto**.
+
+Reglas de experiencia:
+
+- No mezclar la conversión B2C de accesorios con la cotización técnica B2B/maker.
+- Usar WhatsApp con mensajes distintos por línea: accesorio/color, modelo de moto/medida o
+  archivo/material/cantidad.
+- No publicar precios técnicos inventados: las piezas de mecatrónica deben solicitar cotización.
+- El fondo blanco documenta el producto; el fondo oscuro editorial conserva la identidad de marca.
+
+Roadmap de esta arquitectura:
+
+- [x] Presentar las tres líneas en la portada.
+- [x] Separar el CTA de calcas: `Preguntar por mis Calcas`.
+- [ ] Crear `/accesorios/`, `/calcas-resina/` y `/servicio-tecnico/`.
+- [ ] Añadir `linea`, `subcategoria`, `personalizable` y `cotizable` al modelo de producto.
+- [ ] Reemplazar conceptos por productos reales con precio, compatibilidad, medidas y fotos.
+
 ```json
 [
   {
@@ -311,6 +347,20 @@ Toda la tienda se administra desde este archivo; no hay que tocar componentes pa
 - La comprobación de archivos se hace con `process.cwd() + '/public'` en `src/lib/catalogo.ts`.
   **No** la cambies a `import.meta.url`: en build, Astro mueve el módulo y la ruta relativa
   apunta fuera del proyecto, así que las fotos se verían en `dev` pero no en producción.
+
+### Recomendaciones para fotografía de producto
+
+- El fondo blanco se usa para la **foto documental del producto**; el fondo negro editorial se
+  conserva en el hero, el lookbook y el taller para no perder la identidad de Urban Buho Prints.
+- Usa formato vertical **4:5** o cuadrado, con el producto centrado y margen visible alrededor.
+- Mantén un blanco neutro, sin dominante azul, y una sombra de contacto suave que conserve el
+  volumen de la pieza sin distraer.
+- Para cada producto, intenta registrar tres vistas: frontal, detalle/lateral y una foto en uso.
+  La primera funciona como imagen principal; las siguientes alimentan el carrusel.
+- Mantén iluminación, distancia, encuadre y proporciones constantes entre productos.
+- Exporta en **WebP o JPG optimizado**, idealmente por debajo de **200 KB** por imagen.
+- El visor usa `object-fit: contain` sobre una superficie clara para mostrar la pieza completa sin
+  recortarla. Las láminas dummy mantienen el tratamiento oscuro mientras no haya fotos.
 
 ### Categorías
 
