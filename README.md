@@ -223,6 +223,30 @@ Reglas de aplicación:
 - Si cambias el logo: reemplaza `public/logo.png` y vuelve a generar los tamaños (recorte cuadrado
   centrado + `HighQualityBicubic`); no uses el original de 2.4 MB en el header.
 
+### 4.3 Responsive y navegación móvil
+
+| Rango | Comportamiento |
+| --- | --- |
+| ≥ 961 px | navegación horizontal completa |
+| 401–960 px | marca + `MENÚ` (desplegable) + WhatsApp |
+| ≤ 400 px | header de 60 px, marca y botón compactos para caber en 320 px |
+| ≤ 900 px | ficha de producto en una columna, media limitada a 62vh |
+| ≤ 560 px | footer en una columna |
+
+Detalles de la navegación:
+
+- El menú es un `<details>` nativo: funciona sin JavaScript y expone su estado al lector de pantalla.
+  Un script lo cierra al tocar fuera, con `Escape` (devolviendo el foco al `summary`) y al elegir un
+  enlace.
+- Objetivos táctiles de **44 px** como mínimo en botones y enlaces del menú (`@media (pointer: coarse)`
+  y header compacto).
+- El header es sticky, así que todo destino con `id` usa `scroll-margin-top` (~80 px) para no quedar
+  oculto debajo.
+- `viewport-fit=cover` + `env(safe-area-inset-*)` en topbar, header y footer para muescas y esquinas
+  redondeadas.
+- Se respetan `prefers-reduced-motion` y `:focus-visible` (anillo cian) para navegación con teclado.
+- Verificado sin desbordamiento horizontal en 320, 360, 390, 414, 480, 600, 768, 834, 1024 y 1280 px.
+
 ---
 
 ## 5. Catálogo: `src/data/productos.json`
