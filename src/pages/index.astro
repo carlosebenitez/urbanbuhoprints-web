@@ -60,19 +60,61 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Bajo pedido'];
       </div>
 
       <div class="hero-media">
-        <div class="hero-poster">
-          <img src="/logo-512.png" alt="Emblema de Urban Buho Prints" width="512" height="512" />
-          <span class="tag tag--tl">PETG // PLA</span>
-          <span class="tag tag--tr">Medellín</span>
-          <span class="tag tag--bl">Edición 2026</span>
-          <span class="tag tag--br">Hecho a mano</span>
+        <div class="hero-carousel" data-hero-carousel tabindex="0" aria-label="Historias del taller">
+          <div class="hero-track">
+            <article class="hero-slide hero-slide--identity">
+              <div class="hero-poster">
+                <img src="/logo-512.png" alt="Emblema de Urban Buho Prints" width="512" height="512" />
+                <span class="tag tag--tl">PETG // PLA</span>
+                <span class="tag tag--tr">Medellín</span>
+                <span class="tag tag--bl">Edición 2026</span>
+                <span class="tag tag--br">Hecho a mano</span>
+              </div>
+            </article>
+
+            <article class="hero-slide hero-slide--sustainable">
+              <img
+                class="hero-sustainable-image"
+                src="/hero-sostenible.svg"
+                alt="Carrete de filamento y capas de impresión 3D sobre una mesa de taller"
+                width="960"
+                height="960"
+                loading="lazy"
+              />
+              <div class="hero-sustainable-copy">
+                <p class="hero-sustainable-kicker">Materiales <b>//</b> Ciclo</p>
+                <h2>Impreso<br />en 3D.<br /><span>Terminado<br />a mano.</span></h2>
+                <p>
+                  En Urban Buho Prints cuidamos el ambiente: usamos materiales reciclables y
+                  reciclados, e imprimimos bajo pedido para producir solo lo necesario.
+                </p>
+              </div>
+              <span class="tag tag--br">Diseño circular</span>
+            </article>
+          </div>
+
+          <button class="hero-arrow hero-arrow--prev" type="button" data-hero-prev>
+            <span aria-hidden="true">←</span><span class="sr-only">Historia anterior</span>
+          </button>
+          <button class="hero-arrow hero-arrow--next" type="button" data-hero-next>
+            <span aria-hidden="true">→</span><span class="sr-only">Historia siguiente</span>
+          </button>
+
+          <div class="hero-dots" role="tablist" aria-label="Seleccionar historia">
+            <button type="button" role="tab" data-hero-dot="0" aria-label="01 — Ver identidad de marca" aria-selected="true">
+              01
+            </button>
+            <button type="button" role="tab" data-hero-dot="1" aria-label="02 — Ver materiales y proceso" aria-selected="false">
+              02
+            </button>
+          </div>
         </div>
       </div>
     </div>
 
     <div class="container hero-foot">
       <span>3D printed. Hand finished.</span>
-      <span>Desliza // 01</span>
+       <span>Explora // <b data-hero-index>01/02</b></span>
     </div>
   </section>
 
@@ -303,6 +345,34 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Bajo pedido'];
   if (inicial) {
     aplicar(inicial.getAttribute('data-filtro') || 'todos', param);
   }
+
+  const heroCarousel = document.querySelector<HTMLElement>('[data-hero-carousel]');
+  const heroTrack = heroCarousel?.querySelector<HTMLElement>('.hero-track');
+  const heroSlides = heroCarousel ? Array.from(heroCarousel.querySelectorAll<HTMLElement>('.hero-slide')) : [];
+  const heroDots = heroCarousel ? Array.from(heroCarousel.querySelectorAll<HTMLButtonElement>('[data-hero-dot]')) : [];
+  const heroIndex = document.querySelector<HTMLElement>('[data-hero-index]');
+  let heroCurrent = 0;
+
+  if (heroCarousel && heroTrack && heroSlides.length > 1) {
+    const showHeroSlide = (index: number) => {
+      heroCurrent = (index + heroSlides.length) % heroSlides.length;
+      heroTrack.style.transform = `translateX(-${heroCurrent * 100}%)`;
+      heroSlides.forEach((slide, i) => slide.setAttribute('aria-hidden', String(i !== heroCurrent)));
+      heroDots.forEach((dot, i) => dot.setAttribute('aria-selected', String(i === heroCurrent)));
+      if (heroIndex) heroIndex.textContent = `${String(heroCurrent + 1).padStart(2, '0')}/${String(heroSlides.length).padStart(2, '0')}`;
+    };
+
+    heroCarousel.querySelector('[data-hero-prev]')?.addEventListener('click', () => showHeroSlide(heroCurrent - 1));
+    heroCarousel.querySelector('[data-hero-next]')?.addEventListener('click', () => showHeroSlide(heroCurrent + 1));
+    heroDots.forEach((dot) => {
+      dot.addEventListener('click', () => showHeroSlide(Number(dot.dataset.heroDot ?? 0)));
+    });
+    heroCarousel.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') showHeroSlide(heroCurrent - 1);
+      if (event.key === 'ArrowRight') showHeroSlide(heroCurrent + 1);
+    });
+    showHeroSlide(0);
+  }
 </script>
 
 <style>
@@ -350,14 +420,37 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Bajo pedido'];
     justify-content: flex-end;
   }
 
-  .hero-poster {
+  .hero-carousel {
     position: relative;
     width: min(100%, 480px);
     aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #101010;
+    outline: none;
+  }
+
+  .hero-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.4s cubic-bezier(0.33, 1, 0.68, 1);
+  }
+
+  .hero-slide {
+    position: relative;
+    flex: 0 0 100%;
+    min-width: 0;
+    height: 100%;
+  }
+
+  .hero-poster {
+    position: relative;
+    width: 100%;
+    height: 100%;
     display: grid;
     place-items: center;
     padding: clamp(2rem, 6vw, 3.4rem);
-    border: 1px solid var(--line);
     background-color: #101010;
     background-image:
       repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 25%),
@@ -386,6 +479,141 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Bajo pedido'];
   .tag--tr { top: 0.9rem; right: 0.9rem; }
   .tag--bl { bottom: 0.9rem; left: 0.9rem; }
   .tag--br { bottom: 0.9rem; right: 0.9rem; color: var(--magenta); }
+
+  .hero-slide--sustainable {
+    background: #111;
+  }
+
+  .hero-sustainable-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.72;
+  }
+
+  .hero-slide--sustainable::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(10, 10, 10, 0.94) 0%, rgba(10, 10, 10, 0.65) 48%, rgba(10, 10, 10, 0.08) 100%);
+  }
+
+  .hero-sustainable-copy {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 70%;
+    height: 100%;
+    padding: clamp(1.2rem, 4vw, 2.2rem) 1.4rem clamp(1.2rem, 4vw, 2.2rem) 3.6rem;
+  }
+
+  .hero-sustainable-kicker {
+    margin: 0 0 0.7rem;
+    font-family: var(--font-display);
+    font-size: clamp(0.58rem, 1.5vw, 0.72rem);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hero-sustainable-kicker b {
+    color: var(--magenta);
+  }
+
+  .hero-sustainable-copy h2 {
+    margin: 0;
+    font-size: clamp(2.2rem, 5.4vw, 3.6rem);
+    font-weight: 700;
+    line-height: 0.82;
+    letter-spacing: -0.015em;
+  }
+
+  .hero-sustainable-copy h2 span {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--text);
+  }
+
+  .hero-sustainable-copy > p:last-child {
+    max-width: 30ch;
+    margin: 1.2rem 0 0;
+    font-size: clamp(0.68rem, 1.5vw, 0.84rem);
+    line-height: 1.35;
+    color: var(--muted);
+  }
+
+  .hero-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 0;
+    background: rgba(10, 10, 10, 0.72);
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    line-height: 1;
+    transform: translateY(-50%);
+    cursor: pointer;
+  }
+
+  .hero-arrow:hover,
+  .hero-arrow:focus-visible {
+    border-color: var(--magenta);
+    color: var(--magenta);
+  }
+
+  .hero-arrow--prev { left: 0.7rem; }
+  .hero-arrow--next { right: 0.7rem; }
+
+  .hero-dots {
+    position: absolute;
+    right: 50%;
+    bottom: 0.8rem;
+    z-index: 3;
+    display: flex;
+    gap: 0.35rem;
+    transform: translateX(50%);
+  }
+
+  .hero-dots button {
+    min-width: 40px;
+    min-height: 34px;
+    padding: 0.35rem 0.5rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 0;
+    background: rgba(10, 10, 10, 0.72);
+    color: var(--muted);
+    font-family: var(--font-display);
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    cursor: pointer;
+  }
+
+  .hero-dots button[aria-selected='true'] {
+    border-color: var(--magenta);
+    color: var(--magenta);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
 
   .hero-foot {
     display: flex;

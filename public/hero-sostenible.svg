@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960" role="img" aria-labelledby="title desc">
+  <title id="title">Materiales para impresión 3D</title>
+  <desc id="desc">Composición abstracta con un carrete de filamento, capas impresas y materiales reciclables.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111111"/>
+      <stop offset=".58" stop-color="#171018"/>
+      <stop offset="1" stop-color="#07191a"/>
+    </linearGradient>
+    <radialGradient id="pink" cx=".82" cy=".12" r=".7">
+      <stop offset="0" stop-color="#ff2e9a" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#ff2e9a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyan" cx=".12" cy=".88" r=".7">
+      <stop offset="0" stop-color="#35e7f2" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#35e7f2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="reel" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#35e7f2"/>
+      <stop offset=".45" stop-color="#7d8790"/>
+      <stop offset="1" stop-color="#ff2e9a"/>
+    </linearGradient>
+    <pattern id="grid" width="120" height="120" patternUnits="userSpaceOnUse">
+      <path d="M120 0H0V120" fill="none" stroke="#f2f0ea" stroke-opacity=".12"/>
+    </pattern>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="960" height="960" fill="url(#bg)"/>
+  <rect width="960" height="960" fill="url(#pink)"/>
+  <rect width="960" height="960" fill="url(#cyan)"/>
+  <rect width="960" height="960" fill="url(#grid)"/>
+
+  <g opacity=".65" fill="none" stroke="#35e7f2">
+    <circle cx="710" cy="310" r="250"/>
+    <circle cx="710" cy="310" r="218" stroke="#ff2e9a" stroke-opacity=".55"/>
+    <circle cx="710" cy="310" r="185" stroke="#f2f0ea" stroke-opacity=".28"/>
+  </g>
+
+  <g transform="translate(505 110) rotate(-12 205 250)" filter="url(#glow)">
+    <ellipse cx="205" cy="170" rx="190" ry="88" fill="#0b1112" stroke="#f2f0ea" stroke-opacity=".6" stroke-width="4"/>
+    <path d="M15 170v230c0 50 85 90 190 90s190-40 190-90V170" fill="#161b1c" stroke="#f2f0ea" stroke-opacity=".55" stroke-width="4"/>
+    <ellipse cx="205" cy="400" rx="190" ry="90" fill="#0b1112" stroke="#35e7f2" stroke-opacity=".75" stroke-width="4"/>
+    <ellipse cx="205" cy="170" rx="102" ry="45" fill="#24262a" stroke="#ff2e9a" stroke-width="4"/>
+    <ellipse cx="205" cy="170" rx="42" ry="19" fill="#090909" stroke="#35e7f2" stroke-width="4"/>
+    <path d="M110 200c50 20 140 20 190 0M60 250c85 42 205 42 290 0M38 310c100 50 234 50 334 0M25 365c110 54 250 54 360 0" fill="none" stroke="url(#reel)" stroke-opacity=".75" stroke-width="5"/>
+  </g>
+
+  <g transform="translate(85 660)">
+    <path d="M0 135h330l-34 62H34z" fill="#0b1112" stroke="#35e7f2" stroke-opacity=".65" stroke-width="3"/>
+    <path d="M36 135l55-100h160l55 100" fill="#1b1c1d" stroke="#f2f0ea" stroke-opacity=".45" stroke-width="3"/>
+    <path d="M72 119h198M87 92h168M102 65h138" stroke="#ff2e9a" stroke-opacity=".7" stroke-width="5"/>
+    <path d="M30 155h275" stroke="#35e7f2" stroke-width="3"/>
+  </g>
+
+  <g fill="#f2f0ea" opacity=".8">
+    <circle cx="120" cy="170" r="4"/>
+    <circle cx="170" cy="230" r="3"/>
+    <circle cx="245" cy="130" r="5"/>
+    <circle cx="380" cy="240" r="3"/>
+    <circle cx="430" cy="180" r="4"/>
+  </g>
+</svg>
