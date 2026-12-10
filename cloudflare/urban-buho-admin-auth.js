@@ -108,7 +108,7 @@ export default {
     <script>
       window.opener.postMessage(
         ${JSON.stringify(message)},
-        ${JSON.stringify(allowedOrigin)}
+        ${JSON.stringify(url.origin)}
       );
       window.close();
     </script>
