@@ -307,8 +307,11 @@ const slides = Array.from({ length: cantidad }, (_, i) => i);
   }
 
   @media (max-width: 900px) {
+    /* Mantiene el marco en 4:5: 62vh de alto y 520px como máximo, expresados en ancho. */
     .galeria-viewport {
-      max-height: min(62vh, 520px);
+      max-height: none;
+      max-width: min(100%, 49.6vh, 416px);
+      margin-inline: auto;
     }
   }
 

@@ -35,9 +35,32 @@ function aplanarMedios(valor: unknown, salida: string[] = []): string[] {
   return salida;
 }
 
+/**
+ * Transformación de Cloudinary para recortar a 4:5 sin bandas.
+ * - Imágenes: plantilla creada en Cloudinary (`recorte_4_5_cb1cf8`).
+ * - Videos: `c_fill` a 4:5 (la plantilla con nombre es solo para imágenes).
+ */
+const PLANTILLA_IMAGEN = 't_recorte_4_5_cb1cf8,f_auto,q_auto';
+const PLANTILLA_VIDEO = 'c_fill,ar_4:5,w_1080,f_auto,q_auto';
+const CLOUDINARY_URL =
+  /^(https?:\/\/res\.cloudinary\.com\/[^/]+\/(image|video)\/upload\/)(?:[^/]+\/)?(v\d+\/.+)$/i;
+
+/** Reemplaza la transformación guardada por el recorte 4:5 de Cloudinary. */
+export function medioOptimizado(medio: string): string {
+  const partes = medio.match(CLOUDINARY_URL);
+  if (!partes) return medio;
+
+  const [, base, tipo, ruta] = partes;
+  const plantilla = tipo?.toLowerCase() === 'video' ? PLANTILLA_VIDEO : PLANTILLA_IMAGEN;
+
+  return `${base}${plantilla}/${ruta}`;
+}
+
 function normalizarProducto(entrada: ProductoCrudo): Producto {
-  const imagenes = aplanarMedios(entrada.imagen);
-  const galeria = aplanarMedios(entrada.galeria).filter((medio) => medio !== imagenes[0]);
+  const imagenes = aplanarMedios(entrada.imagen).map(medioOptimizado);
+  const galeria = aplanarMedios(entrada.galeria)
+    .map(medioOptimizado)
+    .filter((medio) => medio !== imagenes[0]);
 
   return {
     ...entrada,

@@ -177,6 +177,18 @@ la imagen principal como `["url"]` y el build falla con
 `src/lib/catalogo.ts` normaliza arrays y arrays anidados, pero la configuración correcta evita el
 problema desde el origen.
 
+#### Tamaños y recorte 4:5
+
+El sitio sirve las imágenes con la plantilla de Cloudinary `recorte_4_5_cb1cf8`
+(`t_recorte_4_5_cb1cf8,f_auto,q_auto`), que entrega todo en **4:5** y elimina las bandas. Los videos
+se sirven con `c_fill,ar_4:5,w_1080,f_auto,q_auto`. Si se cambia la plantilla en Cloudinary, hay que
+actualizar `PLANTILLA_IMAGEN` en `src/lib/catalogo.ts`.
+
+| Medio | Proporción | Tamaño recomendado |
+| --- | --- | --- |
+| Fotos | 4:5 | 1600 × 2000 px (mínimo 1000 × 1250) |
+| Videos | 4:5 | 1080 × 1350 px, MP4 H.264, 5–15 s, ≤ 30 MB |
+
 ### 0.2 Base de conocimiento: errores frecuentes
 
 > [!CAUTION]
