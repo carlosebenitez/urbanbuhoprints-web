@@ -1,0 +1,14 @@
+{
+  "nombre": "Bolso Buho One",
+  "categorias": [
+    "Bolsos PETG"
+  ],
+  "orden": 1,
+  "material": "PETG",
+  "precioCop": 145000,
+  "imagen": "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1796940974/buhobagOne.jpg",
+  "galeria": [
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1796941159/BuhoOne.webp"
+  ],
+  "descripcion": "Estructura rígida impresa en PETG con acabado texturizado, cierre magnético oculto y herrajes reforzados."
+}

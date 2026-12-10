@@ -1,0 +1,11 @@
+{
+  "nombre": "Miss Bubbies",
+  "categorias": [
+    "Aesthetic Fidgets"
+  ],
+  "orden": 14,
+  "material": "PLA",
+  "precioCop": 30000,
+  "imagen": "/productos/miss-bubbies.webp",
+  "descripcion": "Objeto fidget impreso en 3D para sumar movimiento y estilo a tu espacio. Precio provisional."
+}

@@ -1,0 +1,11 @@
+{
+  "nombre": "Brazo Robot",
+  "categorias": [
+    "Mecatrónica"
+  ],
+  "orden": 11,
+  "material": "PLA / PETG",
+  "precioCop": 65000,
+  "imagen": "/productos/brazo-robot.webp",
+  "descripcion": "Pieza de producción 3D para proyectos de brazo robótico. Precio provisional, sujeto a medidas y especificaciones."
+}

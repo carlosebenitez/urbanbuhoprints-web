@@ -1,13 +1,14 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import categoriasJson from '../data/categorias.json';
-import productosJson from '../data/productos.json';
 
 export interface Producto {
   slug: string;
   nombre: string;
   /** Un producto puede pertenecer a una o varias categorías administradas. */
   categorias: string[];
+  /** Posición en el catálogo; menor aparece primero. */
+  orden?: number;
   material: string;
   precioCop: number;
   imagen: string;
@@ -24,6 +25,21 @@ type ProductoCrudo = Omit<Producto, 'imagen' | 'galeria' | 'categorias'> & {
   /** Compatibilidad con datos antiguos guardados con una sola categoría. */
   categoria?: unknown;
 };
+
+/**
+ * Cada producto vive en su propio archivo (`src/data/productos/<slug>.json`) para que el
+ * panel de Decap lo edite como una ficha independiente. El nombre del archivo es el slug
+ * público de la página.
+ */
+const modulosProductos = import.meta.glob<Record<string, unknown>>('../data/productos/*.json', {
+  eager: true,
+  import: 'default',
+});
+
+const productosCrudos: ProductoCrudo[] = Object.entries(modulosProductos).map(([ruta, datos]) => ({
+  ...datos,
+  slug: ruta.split('/').pop()?.replace(/\.json$/i, '') ?? '',
+})) as ProductoCrudo[];
 
 /**
  * Decap + Cloudinary a veces guarda un solo archivo como array (`["url"]`) o incluso
@@ -79,9 +95,12 @@ export const WHATSAPP = '573162421063';
 export const SITIO = 'https://urbanbuhoprints.com';
 export const MARCA = 'Urban Buho Prints';
 
-export const productos: Producto[] = (productosJson.productos as unknown as ProductoCrudo[]).map(
-  normalizarProducto,
-);
+export const productos: Producto[] = productosCrudos
+  .map(normalizarProducto)
+  .sort(
+    (a, b) => (a.orden ?? Number.MAX_SAFE_INTEGER) - (b.orden ?? Number.MAX_SAFE_INTEGER) ||
+      a.nombre.localeCompare(b.nombre, 'es'),
+  );
 
 interface Categoria {
   nombre: string;

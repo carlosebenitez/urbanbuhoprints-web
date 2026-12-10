@@ -44,8 +44,10 @@ La aplicación OAuth de GitHub debe usar como callback:
 https://urban-buho-admin-auth.carlosebenitez.workers.dev/callback
 ```
 
-El archivo `src/data/productos.json` usa una raíz `productos` para que Decap CMS pueda editar la
-lista desde el panel. Las categorías editables viven en `src/data/categorias.json`.
+El catálogo vive en `src/data/productos/`, con **un archivo JSON por producto**: el nombre del
+archivo es el slug de la URL. Decap CMS lo administra como colección de carpeta, así que la lista
+del panel se puede buscar y filtrar por categoría, y al abrir una ficha solo se edita ese producto.
+Las categorías editables viven en `src/data/categorias.json`.
 
 ### 0.1 Configuración completa del panel administrativo
 
@@ -158,24 +160,35 @@ No abras manualmente `/callback` ni reutilices un código OAuth: cada código es
 3. Autoriza una sola vez en la ventana emergente.
 4. Espera a que la ventana se cierre y aparezca Decap CMS.
 5. Edita productos o categorías.
-6. Selecciona **Save** y confirma el commit en la rama `main`.
+6. Selecciona **Publish** y confirma el commit en la rama `main`.
 7. Espera a que GitHub Actions publique el sitio.
 
-Los productos se guardan en `src/data/productos.json` y las categorías en
+Cada producto se guarda en su propio archivo dentro de `src/data/productos/` y las categorías en
 `src/data/categorias.json`. Las imágenes y videos se gestionan con Cloudinary; no se deben subir
 secretos ni archivos multimedia pesados al repositorio.
 
+En **Productos**, la vista de la colección funciona como un administrador de fichas:
+
+- **Buscar** por nombre, categoría, material o cualquier texto guardado en la ficha.
+- **Filtrar** con los botones de categoría (Bolsos PETG, Charms, Figuras, Calcas, Mecatrónica,
+  Aesthetic Fidgets).
+- **Ordenar** por orden del catálogo, nombre o precio.
+- Abrir una ficha: el editor de la derecha muestra **solo ese producto**.
+
+El campo **Orden en el catálogo** define la posición en la web (menor primero). El `slug` de la URL
+es el nombre del archivo: se genera al crear el producto y no cambia al renombrarlo. Si agregas una
+categoría nueva y quieres su botón de filtro en el panel, añade una línea en `view_filters` de
+`public/admin/config.yml`; la búsqueda ya encuentra las fichas aunque la categoría no tenga botón.
+
 > [!IMPORTANT]
 > **Subir foto o video en `/admin/` no edita el código del sitio.** Decap crea un commit con la URL
-> de Cloudinary y GitHub Actions reconstruye la página. Si el panel dice **Saved** pero la web sigue
+> de Cloudinary y GitHub Actions reconstruye la página. Si el panel confirma el guardado pero la web sigue
 > igual, abre la pestaña **Actions** del repositorio: casi siempre el job **Build** falló y la página
 > que ves sigue siendo la última versión publicada correctamente.
 
-La configuración de Cloudinary debe mantener `multiple: false`. Con `multiple: true`, Decap guarda
-la imagen principal como `["url"]` y el build falla con
-`TypeError [ERR_INVALID_ARG_TYPE]: The "path" argument must be of type string`. El cargador
-`src/lib/catalogo.ts` normaliza arrays y arrays anidados, pero la configuración correcta evita el
-problema desde el origen.
+La configuración de Cloudinary debe mantener `multiple: false`: la imagen principal acepta un solo
+archivo. Con `multiple: true`, Decap puede guardar `["url"]`; `src/lib/catalogo.ts` normaliza arrays
+y arrays anidados, pero la configuración correcta evita selecciones múltiples accidentales.
 
 #### Tamaños y recorte 4:5
 
@@ -231,7 +244,7 @@ también los productos que la usaban. `src/lib/catalogo.ts` sigue aceptando el f
 | `Respuesta no JSON de GitHub` | Endpoint, Client ID o solicitud OAuth incorrectos | Confirmar el Client ID, el secreto de la misma OAuth App y la callback exacta. |
 | Callback no cierra la ventana | `ALLOWED_ORIGIN` no coincide | Debe ser exactamente `https://urbanbuhoprints.com`, sin `/` final. |
 | El panel guarda pero el sitio no cambia | GitHub Actions todavía está compilando | Revisar la acción de deploy y esperar a que termine; después limpiar caché con `Ctrl + F5`. |
-| El panel dice **Saved** con foto/video nuevo pero la web no cambia y Actions muestra rojo | Build fallido por una forma de datos inesperada (por ejemplo `imagen: ["url"]` o `galeria` con arrays anidados) | Abrir el job fallido, corregir `src/data/productos.json` a `imagen: "url"` y `galeria: ["url"]`, y mantener `multiple: false` en `config.yml`. |
+| El panel confirma el guardado con foto/video nuevo pero la web no cambia y Actions muestra rojo | Build fallido por una forma de datos inesperada (por ejemplo `imagen: ["url"]` o `galeria` con arrays anidados) | Abrir el job fallido, corregir el archivo del producto en `src/data/productos/` a `imagen: "url"` y `galeria: ["url"]`, y mantener `multiple: false` en `config.yml`. |
 | `The "path" argument must be of type string. Received an instance of Array` | Decap guardó la imagen principal como array | Es el error anterior: revisar `media_library.config.multiple` y normalizar el producto afectado. |
 | Cloudinary no aparece | Configuración incorrecta en `public/admin/config.yml` | Verificar `cloud_name: dgfmwanp`, `api_key` y que el preset/biblioteca estén habilitados en Cloudinary. |
 
@@ -355,7 +368,8 @@ tsconfig.json                     TypeScript en modo strictest
 README.md                         este archivo
 
 src/
-  data/productos.json             FUENTE DE VERDAD del catálogo
+  data/productos/*.json           una ficha por producto (FUENTE DE VERDAD)
+  data/categorias.json            nombres y descripciones de las categorías editables
   lib/catalogo.ts                 tipos, precios COP, WhatsApp, rutas
   layouts/BaseLayout.astro        head, SEO, Open Graph, header y footer
   components/ProductCard.astro    tarjeta reutilizable de producto
@@ -505,9 +519,11 @@ móvil a 1, sin desplazamiento.
 
 ---
 
-## 5. Catálogo: `src/data/productos.json`
+## 5. Catálogo: `src/data/productos/`
 
-Toda la tienda se administra desde este archivo; no hay que tocar componentes para agregar piezas.
+Cada producto es un archivo independiente: `src/data/productos/<slug>.json`. El nombre del archivo
+define la URL `/productos/<slug>/`. Toda la tienda se administra desde el panel; no hay que tocar
+componentes para agregar piezas.
 
 ### 5.1 Arquitectura comercial
 
@@ -546,33 +562,34 @@ Roadmap de esta arquitectura:
 - [ ] Reemplazar conceptos por productos reales con precio, compatibilidad, medidas y fotos.
 
 ```json
-[
-  {
-    "slug": "bolso-rigido-petg-01",
-    "nombre": "Bolso Rígido Biomecánico v1",
-    "categoria": "Bolsos PETG",
-    "material": "PETG",
-    "precioCop": 145000,
-    "imagen": "/productos/bolso-01.webp",
-    "descripcion": "Estructura rígida impresa en PETG con acabado texturizado y herrajes reforzados."
-  }
-]
+{
+  "nombre": "Bolso Buho One",
+  "categorias": ["Bolsos PETG", "Charms"],
+  "orden": 1,
+  "material": "PETG",
+  "precioCop": 145000,
+  "imagen": "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1796940974/buhobagOne.jpg",
+  "galeria": ["https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1796941159/BuhoOne.webp"],
+  "descripcion": "Estructura rígida impresa en PETG con acabado texturizado y herrajes reforzados."
+}
 ```
 
 | Campo | Tipo | Reglas |
 | --- | --- | --- |
-| `slug` | string | define la URL `/productos/<slug>/`. Único y sin espacios ni tildes. No cambiarlo después de compartir el enlace. |
+| `slug` | nombre del archivo | define la URL `/productos/<slug>/`. Único, sin espacios ni tildes. Se genera al crear el producto; no se edita en el panel. |
 | `nombre` | string | título visible y usado en el mensaje de WhatsApp. |
-| `categoria` | string | crea automáticamente el botón de filtro y la sección en `/productos/`. |
+| `categorias` | string[] | una o varias categorías administradas. Cada una crea su botón de filtro y su bloque en `/productos/`. |
+| `orden` | number *(opcional)* | posición en el catálogo; menor aparece primero. Sin valor, va al final ordenado por nombre. |
 | `material` | string | texto libre (`PETG`, `PLA`, `PLA / PETG`...). |
 | `precioCop` | number | entero sin puntos ni símbolos; se formatea a COP en pantalla. |
-| `imagen` | string | ruta absoluta en `public/`, por ejemplo `/productos/bolso-01.webp`. |
-| `galeria` | string[] *(opcional)* | fotos o videos adicionales de la ficha, en orden. Solo se muestran los archivos que existan en `public/`. |
+| `imagen` | string | URL de Cloudinary o ruta absoluta en `public/`, por ejemplo `/productos/bolso-01.webp`. |
+| `galeria` | string[] *(opcional)* | fotos o videos adicionales de la ficha, en orden. Solo se muestran los medios disponibles. |
 | `descripcion` | string | se usa en la tarjeta y en la ficha; también alimenta el JSON-LD. |
 
 ### Imágenes
 
-- Van en `public/productos/` y se referencian como `/productos/archivo.webp`.
+- En el panel se suben a Cloudinary. También se pueden usar URLs remotas o archivos en
+  `public/productos/` referenciados como `/productos/archivo.webp`.
 - Formatos recomendados: **WebP** o JPG, verticales (4:5), ~1000×1250 px, < 200 KB.
 - Si no hay fotos disponibles, la ficha muestra automáticamente **tres láminas tipográficas
   dummy** navegables (CSS puro, sin imágenes reales); el catálogo nunca queda con huecos rotos.
@@ -582,8 +599,8 @@ Roadmap de esta arquitectura:
 - También puedes agregar videos `.mp4`, `.webm` u `.ogg` en la misma galería:
   `"galeria": ["/productos/charm-buho-detalle.mp4"]`. El slider muestra controles de
   reproducción, una miniatura identificada como video y pausa los videos que quedan fuera de vista.
-- Con una sola foto real se muestra una imagen fija, sin controles de carrusel. Las fotos que no
-  existan en `public/` se ignoran automáticamente.
+- Con una sola foto real se muestra una imagen fija, sin controles de carrusel. Las rutas locales
+  que no existan en `public/` se ignoran automáticamente; las URLs remotas se muestran.
 - La comprobación de archivos se hace con `process.cwd() + '/public'` en `src/lib/catalogo.ts`.
   **No** la cambies a `import.meta.url`: en build, Astro mueve el módulo y la ruta relativa
   apunta fuera del proyecto, así que las fotos se verían en `dev` pero no en producción.
@@ -604,8 +621,11 @@ Roadmap de esta arquitectura:
 
 ### Categorías
 
-No hay lista aparte: se derivan con `new Set(...)` en `src/lib/catalogo.ts`. Al escribir una
-categoría nueva en el JSON aparece su botón de filtro y su bloque en `/productos/`.
+La lista se administra en **Categorías → Descripciones de categorías**
+(`src/data/categorias.json`). En cada producto, `categorias` guarda los nombres elegidos con el
+selector múltiple del panel: no se escribe texto libre y un producto puede estar en varias
+categorías a la vez. Si falta una categoría, créala primero en la colección **Categorías** y luego
+márcala en los productos.
 
 ### WhatsApp
 
@@ -630,8 +650,8 @@ Cada tarjeta y ficha genera un enlace `wa.me` con el nombre y el precio ya escri
 | `/404.html` | `src/pages/404.astro` | página no encontrada |
 | `/sitemap-index.xml` | integración sitemap | mapa del sitio |
 
-`[slug].astro` genera una página estática por cada elemento de `productos.json`; al agregar un
-producto y hacer push, su URL existe sin configuración adicional.
+`[slug].astro` genera una página estática por cada archivo de `src/data/productos/`; al guardar un
+producto desde el panel, su URL se publica sin configuración adicional.
 
 ---
 
@@ -766,16 +786,20 @@ En el proveedor de `urbanbuhoprints.com`:
 
 ## 10. Flujo diario (agregar un producto)
 
-1. Agrega el objeto en `src/data/productos.json` con un `slug` nuevo.
-2. Copia la foto a `public/productos/` con el nombre exacto del campo `imagen`.
-3. Prueba en local:
+1. En `/admin/`, abre **Productos** y pulsa **+ Producto**. El archivo se crea como
+   `src/data/productos/<slug>.json` a partir del nombre.
+2. Completa categorías, orden, material, precio y descripción; sube la imagen principal y la galería
+   desde Cloudinary. Guarda con **Publish**.
+3. Alternativa manual: crea el archivo JSON con la misma forma. `imagen` debe contener una URL
+   de Cloudinary o una ruta `/productos/<archivo>`; si es local, copia el medio a `public/productos/`.
+4. Prueba en local:
 
    ```powershell
    npm run dev
    ```
 
-4. Revisa la tarjeta en `/`, la ficha en `/productos/<slug>/` y el botón de WhatsApp.
-5. Commit y push:
+5. Revisa la tarjeta en `/`, la ficha en `/productos/<slug>/` y el botón de WhatsApp.
+6. Si editaste a mano, haz commit y push:
 
    ```powershell
    git add .
@@ -783,7 +807,7 @@ En el proveedor de `urbanbuhoprints.com`:
    git push origin main
    ```
 
-6. Sigue el deploy en la pestaña **Actions** y valida en producción.
+7. Sigue el deploy en la pestaña **Actions** y valida en producción.
 
 ---
 
@@ -797,7 +821,7 @@ En el proveedor de `urbanbuhoprints.com`:
 | `npm install` pasa pero `astro build` falla con error de versión de Node | Astro 7 exige Node ≥ 22.23.4 y el runner usa Node 20 | en el workflow poner `node-version: "24"` (o ≥ 22.23.4) |
 | Deploy falla en `Verify custom domain file` | falta `public/CNAME` en el build | restaurar `public/CNAME` con `urbanbuhoprints.com` |
 | El sitio abre en `carlosebenitez.github.io/...` en vez del dominio | Pages sin Custom domain o CNAME ausente del artefacto | revisar Settings → Pages y `public/CNAME` |
-| Imágenes rotas | archivo no está en `public/productos/` o el nombre no coincide | subir la imagen con el nombre exacto del JSON (o dejar que use `placeholder.svg`) |
+| Imágenes rotas | `imagen` no contiene una URL remota ni una ruta local existente en `public/`; las imágenes `imagen: ["url"]` se normalizan | corregir la URL o la ruta y verificar que una ruta local exista con el mismo nombre |
 | 404 al entrar directo a `/productos/<slug>/` | se publicó con otro `base` o desde una rama | confirmar `site` sin `base`, Source = GitHub Actions y rama `main` |
 | CSS no carga tras el deploy | rutas absolutas con `base` mal configurado | dejar `base` sin definir para dominio propio en la raíz |
 | El certificado HTTPS no aparece | DNS aún propagando | esperar y volver a **Enforce HTTPS** en Settings → Pages |

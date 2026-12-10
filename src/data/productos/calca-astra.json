@@ -1,0 +1,11 @@
+{
+  "nombre": "Calca 3D Astra",
+  "categorias": [
+    "Calcas"
+  ],
+  "orden": 9,
+  "material": "Resina",
+  "precioCop": 35000,
+  "imagen": "/productos/calca-astra.webp",
+  "descripcion": "Calca 3D en resina para personalizar tu motocicleta Astra. Precio provisional, sujeto a diseño y medida."
+}

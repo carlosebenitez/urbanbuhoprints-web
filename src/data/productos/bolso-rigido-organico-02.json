@@ -1,0 +1,11 @@
+{
+  "nombre": "Bolso Rígido Orgánico v2",
+  "categorias": [
+    "Bolsos PETG"
+  ],
+  "orden": 2,
+  "material": "PETG",
+  "precioCop": 165000,
+  "imagen": "/productos/bolso-02.webp",
+  "descripcion": "Volumen orgánico de una sola pieza, bisagra impresa y espacio interior para smartphones de gran formato."
+}

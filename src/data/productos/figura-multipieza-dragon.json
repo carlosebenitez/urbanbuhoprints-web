@@ -1,0 +1,11 @@
+{
+  "nombre": "Figura Multi-pieza Dragón",
+  "categorias": [
+    "Figuras"
+  ],
+  "orden": 6,
+  "material": "PLA / PETG",
+  "precioCop": 95000,
+  "imagen": "/productos/figura-dragon.webp",
+  "descripcion": "Modelo de varios ensambles con encajes a presión, pensado para exhibición y colección."
+}

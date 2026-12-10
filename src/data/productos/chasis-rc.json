@@ -1,0 +1,11 @@
+{
+  "nombre": "Chasis RC",
+  "categorias": [
+    "Mecatrónica"
+  ],
+  "orden": 10,
+  "material": "PLA / PETG",
+  "precioCop": 65000,
+  "imagen": "/productos/chasis-rc.webp",
+  "descripcion": "Pieza de producción 3D para proyectos de vehículos RC. Precio provisional, sujeto a medidas y especificaciones."
+}

@@ -1,0 +1,11 @@
+{
+  "nombre": "Calca 3D Yamaha",
+  "categorias": [
+    "Calcas"
+  ],
+  "orden": 7,
+  "material": "Resina",
+  "precioCop": 35000,
+  "imagen": "/productos/calca-yamaha.webp",
+  "descripcion": "Calca 3D en resina para personalizar tu motocicleta Yamaha. Precio provisional, sujeto a diseño y medida."
+}

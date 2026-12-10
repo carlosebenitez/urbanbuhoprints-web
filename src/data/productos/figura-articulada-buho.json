@@ -1,0 +1,11 @@
+{
+  "nombre": "Figura Articulada Búho",
+  "categorias": [
+    "Figuras"
+  ],
+  "orden": 5,
+  "material": "PLA",
+  "precioCop": 48000,
+  "imagen": "/productos/figura-buho.webp",
+  "descripcion": "Pieza articulada impresa en ensamble, con movimiento fluido y acabado limpio sin soportes visibles."
+}

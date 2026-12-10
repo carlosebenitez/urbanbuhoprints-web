@@ -10,7 +10,7 @@ media_library:
   config:
     cloud_name: dgfmwanp
     api_key: 617533281286148
-    # Debe quedar en false: con true, Decap guarda la imagen como ["url"] y rompe el build.
+    # Debe quedar en false: la imagen principal acepta un solo archivo.
     multiple: false
     default_transformations:
       - - fetch_format: auto
@@ -21,51 +21,68 @@ media_library:
 collections:
   - name: productos
     label: Productos
-    description: Productos, precios y multimedia del catálogo.
-    files:
-      - file: src/data/productos.json
-        label: Catálogo de productos
-        name: productos
-        fields:
-          - label: Productos
-            name: productos
-            widget: list
-            summary: '{{nombre}} // {{categoria}}'
-            fields:
-              - { label: Slug, name: slug, widget: string }
-              - { label: Nombre, name: nombre, widget: string }
-              - label: Categorías
-                name: categorias
-                widget: relation
-                collection: categorias
-                file: categorias
-                value_field: categorias.*.nombre
-                display_fields: [categorias.*.nombre]
-                search_fields: [categorias.*.nombre]
-                multiple: true
-                hint: Selecciona una o varias. La lista se administra en la colección Categorías.
-              - { label: Material, name: material, widget: string }
-              - { label: Precio COP, name: precioCop, widget: number, value_type: int, min: 0 }
-              - label: Imagen principal
-                name: imagen
-                widget: image
-                media_library:
-                  config:
-                    multiple: false
-                    default_transformations:
-                      - - fetch_format: auto
-                          quality: auto
-                          width: 1600
-                          crop: limit
-              - label: Galería multimedia
-                name: galeria
-                widget: list
-                required: false
-                field:
-                  label: Archivo multimedia
-                  name: media
-                  widget: file
-              - { label: Descripción, name: descripcion, widget: text }
+    label_singular: Producto
+    description: Una ficha por producto. Busca por nombre o filtra por categoría.
+    folder: src/data/productos
+    create: true
+    extension: json
+    format: json
+    identifier_field: nombre
+    summary: '{{nombre}}'
+    sortable_fields:
+      - field: orden
+        label: Orden del catálogo
+        default_sort: asc
+      - nombre
+      - precioCop
+    view_filters:
+      - { label: Bolsos PETG, field: categorias, pattern: 'Bolsos PETG' }
+      - { label: Charms, field: categorias, pattern: Charms }
+      - { label: Figuras, field: categorias, pattern: Figuras }
+      - { label: Calcas, field: categorias, pattern: Calcas }
+      - { label: Mecatrónica, field: categorias, pattern: Mecatrónica }
+      - { label: Aesthetic Fidgets, field: categorias, pattern: 'Aesthetic Fidgets' }
+    fields:
+      - { label: Nombre, name: nombre, widget: string }
+      - label: Categorías
+        name: categorias
+        widget: relation
+        collection: categorias
+        file: categorias
+        value_field: categorias.*.nombre
+        display_fields: [categorias.*.nombre]
+        search_fields: [categorias.*.nombre]
+        multiple: true
+        hint: Selecciona una o varias. La lista se administra en la colección Categorías.
+      - label: Orden en el catálogo
+        name: orden
+        widget: number
+        value_type: int
+        min: 1
+        default: 99
+        hint: Menor número aparece primero en la web.
+      - { label: Material, name: material, widget: string }
+      - { label: Precio COP, name: precioCop, widget: number, value_type: int, min: 0 }
+      - label: Imagen principal
+        name: imagen
+        widget: image
+        media_library:
+          config:
+            multiple: false
+            default_transformations:
+              - - fetch_format: auto
+                  quality: auto
+                  width: 1600
+                  crop: limit
+      - label: Galería multimedia
+        name: galeria
+        widget: list
+        required: false
+        field:
+          label: Archivo multimedia
+          name: media
+          widget: file
+      - { label: Descripción, name: descripcion, widget: text }
 
   - name: categorias
     label: Categorías

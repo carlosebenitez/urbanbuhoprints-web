@@ -1,0 +1,14 @@
+{
+  "nombre": "Rana Crazzy",
+  "categorias": [
+    "Aesthetic Fidgets"
+  ],
+  "orden": 13,
+  "material": "PLA",
+  "precioCop": 30000,
+  "imagen": "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1796940512/e2f9b7ccb1f9ebc2.webp",
+  "galeria": [
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1796940512/e2f9b7ccb1f9ebc2.webp"
+  ],
+  "descripcion": "Pieza fidget articulada con movimiento real y presencia propia. Precio provisional."
+}
