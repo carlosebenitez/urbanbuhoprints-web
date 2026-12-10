@@ -45,7 +45,7 @@ export default {
 
       window.addEventListener('message', (event) => {
         if (
-          event.origin === allowedOrigin &&
+          event.origin === workerOrigin &&
           event.data === 'authorizing:github'
         ) {
           handshakeReceived = true;
@@ -55,7 +55,7 @@ export default {
 
       const sendHandshake = () => {
         if (!handshakeReceived && window.opener) {
-          window.opener.postMessage('authorizing:github', workerOrigin);
+          window.opener.postMessage('authorizing:github', allowedOrigin);
         }
       };
 
@@ -149,7 +149,7 @@ export default {
     <script>
       window.opener.postMessage(
         ${JSON.stringify(message)},
-        ${JSON.stringify(url.origin)}
+        ${JSON.stringify(allowedOrigin)}
       );
       window.close();
     </script>
