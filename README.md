@@ -200,6 +200,12 @@ Las categorías se editan en la colección **Categorías** del panel (archivo
 una selección múltiple que toma los nombres de esa lista: no permite escribir texto libre y una
 misma pieza puede pertenecer a varias categorías.
 
+> [!IMPORTANT]
+> El archivo `categorias.json` debe tener raíz de objeto: `{ "categorias": [...] }`. Si queda como
+> array plano (`[...]`), Decap muestra la colección vacía y el selector de categorías del producto no
+> encuentra opciones. `src/lib/catalogo.ts` tolera ambos formatos para no romper el build, pero el
+> panel necesita el objeto.
+
 Los productos guardan `categorias: ["Bolsos PETG", "Charms"]`. Si renombras una categoría, actualiza
 también los productos que la usaban. `src/lib/catalogo.ts` sigue aceptando el formato antiguo
 `categoria: "..."` para no romper datos previos.

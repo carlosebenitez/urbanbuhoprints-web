@@ -1,26 +1,28 @@
-[
-  {
-    "nombre": "Bolsos PETG",
-    "descripcion": "Volúmenes rígidos y funcionales para llevar tu estilo todos los días."
-  },
-  {
-    "nombre": "Charms",
-    "descripcion": "Detalles pequeños para personalizar bolsos, llaves y objetos cotidianos."
-  },
-  {
-    "nombre": "Figuras",
-    "descripcion": "Piezas articuladas y objetos de colección para exhibir, regalar o guardar."
-  },
-  {
-    "nombre": "Calcas",
-    "descripcion": "Relieve, color y carácter para darle identidad a tu vehículo."
-  },
-  {
-    "nombre": "Mecatrónica",
-    "descripcion": "Partes y prototipos hechos a medida para proyectos técnicos y makers."
-  },
-  {
-    "nombre": "Aesthetic Fidgets",
-    "descripcion": "Detalles pequeños que cambian toda la vibra de tu espacio. 🖤🌿\nAsí se ven nuestros Aesthetic Fidgets impresos en 3D: diseños limpios, funcionales y listos para acompañarte en el trabajo, el estudio o el camino.\n\nMovimiento real: articulaciones y resortes entretenidos.\n\nEstilo único: piezas pensadas para destacar sin saturar.\n\n¿Dónde pondrías el primero: en tu escritorio, en el carro o en la moto?"
-  }
-]
+{
+  "categorias": [
+    {
+      "nombre": "Bolsos PETG",
+      "descripcion": "Volúmenes rígidos y funcionales para llevar tu estilo todos los días."
+    },
+    {
+      "nombre": "Charms",
+      "descripcion": "Detalles pequeños para personalizar bolsos, llaves y objetos cotidianos."
+    },
+    {
+      "nombre": "Figuras",
+      "descripcion": "Piezas articuladas y objetos de colección para exhibir, regalar o guardar."
+    },
+    {
+      "nombre": "Calcas",
+      "descripcion": "Relieve, color y carácter para darle identidad a tu vehículo."
+    },
+    {
+      "nombre": "Mecatrónica",
+      "descripcion": "Partes y prototipos hechos a medida para proyectos técnicos y makers."
+    },
+    {
+      "nombre": "Aesthetic Fidgets",
+      "descripcion": "Detalles pequeños que cambian toda la vibra de tu espacio. 🖤🌿\nAsí se ven nuestros Aesthetic Fidgets impresos en 3D: diseños limpios, funcionales y listos para acompañarte en el trabajo, el estudio o el camino.\n\nMovimiento real: articulaciones y resortes entretenidos.\n\nEstilo único: piezas pensadas para destacar sin saturar.\n\n¿Dónde pondrías el primero: en tu escritorio, en el carro o en la moto?"
+    }
+  ]
+}

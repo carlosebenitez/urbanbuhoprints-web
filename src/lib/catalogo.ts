@@ -83,11 +83,25 @@ export const productos: Producto[] = (productosJson.productos as unknown as Prod
   normalizarProducto,
 );
 
+interface Categoria {
+  nombre: string;
+  descripcion: string;
+}
+
+/**
+ * Decap CMS necesita que la raíz sea `{ "categorias": [...] }`. Se tolera el formato
+ * antiguo de array plano para no romper builds con datos previos.
+ */
+const datosCategorias: unknown = categoriasJson;
+const listaCategorias: Categoria[] = Array.isArray(datosCategorias)
+  ? (datosCategorias as Categoria[])
+  : ((datosCategorias as { categorias?: Categoria[] }).categorias ?? []);
+
 /** Categorías administradas, en el orden en que aparecen en categorias.json. */
-export const categorias: string[] = categoriasJson.map((categoria) => categoria.nombre);
+export const categorias: string[] = listaCategorias.map((categoria) => categoria.nombre);
 
 export const descripcionesCategorias: Record<string, string> = Object.fromEntries(
-  categoriasJson.map((categoria) => [categoria.nombre, categoria.descripcion]),
+  listaCategorias.map((categoria) => [categoria.nombre, categoria.descripcion]),
 );
 
 export function descripcionCategoria(categoria: string): string {
