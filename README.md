@@ -189,6 +189,10 @@ actualizar `PLANTILLA_IMAGEN` en `src/lib/catalogo.ts`.
 | Fotos | 4:5 | 1600 × 2000 px (mínimo 1000 × 1250) |
 | Videos | 4:5 | 1080 × 1350 px, MP4 H.264, 5–15 s, ≤ 30 MB |
 
+Las tarjetas del catálogo y del lookbook conservan la lámina editorial sobre la foto: franjas,
+número de pieza, categoría, material y precio. Ese tratamiento vive en
+`src/components/ProductMedia.astro` y se aplica también a las fotos reales.
+
 ### 0.2 Base de conocimiento: errores frecuentes
 
 > [!CAUTION]
