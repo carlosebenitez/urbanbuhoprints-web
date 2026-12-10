@@ -45,7 +45,7 @@ export default {
 
       window.addEventListener('message', (event) => {
         if (
-          event.origin === workerOrigin &&
+          event.origin === allowedOrigin &&
           event.data === 'authorizing:github'
         ) {
           handshakeReceived = true;
