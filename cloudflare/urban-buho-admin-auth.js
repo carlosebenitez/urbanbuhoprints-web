@@ -41,20 +41,27 @@ export default {
       const githubUrl = ${JSON.stringify(authorize.toString())};
       const workerOrigin = ${JSON.stringify(url.origin)};
       const allowedOrigin = ${JSON.stringify(allowedOrigin)};
+      let handshakeReceived = false;
 
       window.addEventListener('message', (event) => {
         if (
           event.origin === allowedOrigin &&
           event.data === 'authorizing:github'
         ) {
+          handshakeReceived = true;
           window.location.replace(githubUrl);
         }
       });
 
-      window.opener?.postMessage(
-        'authorizing:github',
-        workerOrigin
-      );
+      const sendHandshake = () => {
+        if (!handshakeReceived && window.opener) {
+          window.opener.postMessage('authorizing:github', workerOrigin);
+        }
+      };
+
+      sendHandshake();
+      const handshakeTimer = setInterval(sendHandshake, 250);
+      setTimeout(() => clearInterval(handshakeTimer), 10000);
     </script>
   </body>
 </html>`;
