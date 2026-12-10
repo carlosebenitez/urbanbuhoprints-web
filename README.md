@@ -86,9 +86,12 @@ El código fuente está en `cloudflare/urban-buho-admin-auth.js`. Si se edita de
 4. Confirma el despliegue si Cloudflare lo solicita.
 5. Comprueba que el selector de Cloudflare muestre una nueva versión **Production / Active / Latest**.
 
-Importante: actualizar el archivo en GitHub **no publica automáticamente el Worker**. El código del
-repositorio y el código activo de Cloudflare son despliegues independientes. Si `/auth` todavía
-responde con una redirección `302` directa a GitHub, Cloudflare sigue ejecutando una versión antigua.
+> [!IMPORTANT]
+> **GitHub y Cloudflare se despliegan por separado.** Actualizar o hacer `push` del archivo
+> `cloudflare/urban-buho-admin-auth.js` en GitHub **NO actualiza automáticamente el Worker activo**.
+> Después de cada cambio hay que abrir Cloudflare, entrar en **Edit code** y pulsar
+> **Deploy / Save and deploy** en **Production**. Si `/auth` todavía responde con una
+> redirección `302` directa a GitHub, Cloudflare sigue ejecutando una versión antigua.
 
 La versión activa debe contener el handshake de Decap:
 
