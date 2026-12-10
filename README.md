@@ -82,8 +82,25 @@ El código fuente está en `cloudflare/urban-buho-admin-auth.js`. Si se edita de
 
 1. Abre **Edit code**.
 2. Reemplaza todo el contenido por la versión de ese archivo.
-3. Pulsa **Save and deploy**.
-4. Comprueba que el selector de Cloudflare muestre **Production / Latest**.
+3. Pulsa **Deploy** o **Save and deploy**, según la interfaz.
+4. Confirma el despliegue si Cloudflare lo solicita.
+5. Comprueba que el selector de Cloudflare muestre una nueva versión **Production / Active / Latest**.
+
+Importante: actualizar el archivo en GitHub **no publica automáticamente el Worker**. El código del
+repositorio y el código activo de Cloudflare son despliegues independientes. Si `/auth` todavía
+responde con una redirección `302` directa a GitHub, Cloudflare sigue ejecutando una versión antigua.
+
+La versión activa debe contener el handshake de Decap:
+
+```js
+const handshakeTimer = setInterval(sendHandshake, 250);
+```
+
+También debe usar `allowedOrigin` como destino del mensaje inicial y del mensaje final:
+
+```js
+window.opener.postMessage('authorizing:github', allowedOrigin);
+```
 
 El Worker debe leer las variables directamente desde `env`:
 
@@ -101,8 +118,9 @@ Primero abre esta URL en una pestaña nueva:
 https://urban-buho-admin-auth.carlosebenitez.workers.dev/auth
 ```
 
-Debe redirigir a GitHub y la URL debe contener `client_id=`, `redirect_uri=` y `state=`. GitHub
-debe mostrar autorización para **urban-buho-prints**.
+Primero debe mostrar brevemente `Conectando con GitHub...` cuando se abre desde Decap. Luego debe
+redirigir a GitHub y la URL debe contener `client_id=`, `redirect_uri=` y `state=`. GitHub debe
+mostrar autorización para **urban-buho-prints**.
 
 Tras autorizar, el callback debe mostrar:
 
@@ -132,6 +150,8 @@ secretos ni archivos multimedia pesados al repositorio.
 | --- | --- | --- |
 | Pantalla blanca en `/admin/` | CDN incorrecto o fallo de carga de Decap | Revisar `public/admin/index.html`, usar el CDN publicado de Decap y hacer recarga fuerte (`Ctrl + F5`). |
 | GitHub vuelve a pedir login | El Worker no envía `postMessage` al popup | Publicar la versión actual de `cloudflare/urban-buho-admin-auth.js`. |
+| El popup queda en `Conectando con GitHub...` | El Worker activo no tiene el handshake de Decap o usa destinos `postMessage` incorrectos | Verificar `handshakeTimer`, `event.origin === allowedOrigin` y `postMessage(..., allowedOrigin)`. Después hacer **Deploy** en Production. |
+| El código de GitHub está actualizado pero la web no cambia | GitHub y Cloudflare tienen versiones independientes | Actualizar y desplegar manualmente el Worker en Cloudflare; comprobar la versión **Active / Latest**. |
 | `Faltan variables GITHUB_CLIENT_ID...` | Las variables no están en Production o no se desplegaron | Revisar **Variables and Secrets → Production** y pulsar **Save and deploy**. |
 | `No fue posible autenticar... bad_verification_code` | Código OAuth expirado o reutilizado | Cerrar ventanas, volver a `/admin/` y comenzar un login nuevo. |
 | `respuesta inválida` | El Worker está ejecutando una versión antigua o GitHub respondió algo inesperado | Volver a publicar el Worker y revisar el mensaje HTTP completo. |
@@ -147,6 +167,8 @@ secretos ni archivos multimedia pesados al repositorio.
 - No compartir nunca `GITHUB_CLIENT_SECRET`.
 - No probar repetidamente el mismo callback: los códigos expiran y son de un solo uso.
 - Antes de cambiar código, comprobar si el Worker está en **Production / Latest**.
+- Para verificar el despliegue real, abrir `/auth`: la respuesta activa debe mostrar `Conectando con
+  GitHub...`; una respuesta `302` directa indica código antiguo.
 - Si GitHub muestra un error, copiar solo la URL y el mensaje visible; no publicar tokens ni secretos.
 - Los cambios en el repositorio no se deben publicar con `git push` sin confirmación explícita del
   propietario.
