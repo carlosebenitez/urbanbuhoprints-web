@@ -5,6 +5,7 @@ import ProductMedia from '../components/ProductMedia.astro';
 import {
   categorias,
   contarCategoria,
+  descripcionCategoria,
   formatearPrecio,
   productos,
   rutaProducto,
@@ -317,7 +318,7 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
         </p>
         <dl class="stats">
           <div>
-            <dt>0.12<span>mm</span></dt>
+            <dt>0.16<span>mm</span></dt>
             <dd>Altura de capa</dd>
           </div>
           <div>
@@ -343,22 +344,24 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
           <p class="eyebrow">Explora <b>//</b> Por categoría</p>
           <h2>Encuentra<br />la que va contigo</h2>
         </div>
-        <p>Tres líneas, un mismo taller. Toca una categoría para filtrar el catálogo.</p>
+        <p>Categorías, un mismo taller. Toca una categoría para filtrar el catálogo.</p>
       </div>
 
       <div class="tiles">
-        {categorias.map((categoria, indice) => (
+        {categorias.filter((categoria) => categoria !== 'Calcas').map((categoria, indice) => (
           <a class="tile" href={`/?categoria=${slugCategoria(categoria)}#catalogo`} data-categoria-link={slugCategoria(categoria)}>
             <span class="tile-index">0{indice + 1}</span>
             <span class="tile-name">{categoria}</span>
             <span class="tile-count">{contarCategoria(categoria)} piezas</span>
+            <span class="tile-description">{descripcionCategoria(categoria)}</span>
             <span class="tile-arrow" aria-hidden="true">→</span>
           </a>
         ))}
         <a class="tile tile--moto" href="#moto-resina">
           <span class="tile-index">M-01</span>
           <span class="tile-name">Moto<br />// Resina</span>
-          <span class="tile-count">Calcomanías 3D</span>
+          <span class="tile-count">Calcas 3D · {contarCategoria('Calcas')} piezas</span>
+          <span class="tile-description">{descripcionCategoria('Calcas')}</span>
           <span class="tile-arrow" aria-hidden="true">→</span>
         </a>
       </div>
@@ -391,8 +394,14 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
           <h3>Color y textura<br />a tu medida.</h3>
           <p>Define color, acabado y tamaño antes de producir.</p>
         </article>
+        <a class="moto-card moto-card--calcas" href="/?categoria=calcas#catalogo">
+          <span class="moto-code">M-03 <i>//</i> CALCAS</span>
+          <div class="moto-fit" aria-hidden="true">CALCAS</div>
+          <h3>Calcas<br />para rodar.</h3>
+          <p>Yamaha, Okley y Astra bajo pedido.</p>
+        </a>
         <article class="moto-card">
-          <span class="moto-code">M-03 <i>//</i> COMPATIBILIDAD</span>
+          <span class="moto-code">M-04 <i>//</i> COMPATIBILIDAD</span>
           <div class="moto-fit" aria-hidden="true">FIT?</div>
           <h3>Primero<br />preguntamos.</h3>
           <p>Confirma modelo, superficie y medida por WhatsApp.</p>
@@ -460,7 +469,7 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
   <section class="cta">
     <div class="container cta-inner">
       <p class="eyebrow">Pedidos <b>//</b> WhatsApp</p>
-      <h2>¿Listo para<br /><span class="hollow">hacerla tuya?</span></h2>
+      <h2>¿Listo para<br /><span class="hollow">hacer la tuya?</span></h2>
       <a class="btn" href={pedidoGeneral} target="_blank" rel="noopener">Escribir al taller</a>
       <p class="muted small">Respondemos el mismo día hábil · Lun a sáb, 9:00 a 18:00</p>
     </div>
@@ -1425,7 +1434,25 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
     color: var(--muted);
   }
 
+  .tile-description {
+    position: relative;
+    z-index: 1;
+    display: -webkit-box;
+    max-width: 34ch;
+    margin-top: 0.7rem;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 0.76rem;
+    line-height: 1.35;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
   .tile:hover .tile-count {
+    color: #6b675f;
+  }
+
+  .tile:hover .tile-description {
     color: #6b675f;
   }
 
@@ -1486,7 +1513,7 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
 
   .moto-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1rem;
   }
 
@@ -1517,6 +1544,19 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
     background:
       linear-gradient(145deg, rgba(255, 46, 154, 0.16), transparent 55%),
       #111110;
+  }
+
+  .moto-card--calcas {
+    color: inherit;
+    text-decoration: none;
+    border-color: rgba(53, 231, 242, 0.45);
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .moto-card--calcas:hover,
+  .moto-card--calcas:focus-visible {
+    border-color: var(--cyan);
+    background: #151515;
   }
 
   .moto-code {
@@ -1762,10 +1802,6 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
 
     .moto-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .moto-card:last-child {
-      grid-column: 1 / -1;
     }
   }
 

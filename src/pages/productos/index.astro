@@ -1,7 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
-import { categorias, contarCategoria, porCategoria, productos, slugCategoria } from '../../lib/catalogo';
+import {
+  categorias,
+  contarCategoria,
+  descripcionCategoria,
+  porCategoria,
+  productos,
+  slugCategoria,
+} from '../../lib/catalogo';
 ---
 
 <BaseLayout
@@ -30,6 +37,7 @@ import { categorias, contarCategoria, porCategoria, productos, slugCategoria } f
           <h2>{categoria}</h2>
           <span class="bloque-count">{contarCategoria(categoria)} piezas</span>
         </header>
+        <p class="bloque-description">{descripcionCategoria(categoria)}</p>
         <div class="grid">
           {porCategoria(categoria).map((producto) => <ProductCard producto={producto} />)}
         </div>
@@ -107,6 +115,13 @@ import { categorias, contarCategoria, porCategoria, productos, slugCategoria } f
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--muted);
+  }
+
+  .bloque-description {
+    max-width: 70ch;
+    margin: -0.5rem 0 1.6rem;
+    color: var(--muted);
+    white-space: pre-line;
   }
 
   .grid {

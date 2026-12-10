@@ -97,5 +97,32 @@
     "precioCop": 65000,
     "imagen": "/productos/brazo-robot.webp",
     "descripcion": "Pieza de producción 3D para proyectos de brazo robótico. Precio provisional, sujeto a medidas y especificaciones."
+  },
+  {
+    "slug": "lagartija-tom",
+    "nombre": "Lagartija Tom",
+    "categoria": "Aesthetic Fidgets",
+    "material": "PLA",
+    "precioCop": 30000,
+    "imagen": "/productos/lagartija-tom.webp",
+    "descripcion": "Fidget articulado impreso en 3D, pensado para acompañar tu escritorio, estudio o camino. Precio provisional."
+  },
+  {
+    "slug": "rana-crazzy",
+    "nombre": "Rana Crazzy",
+    "categoria": "Aesthetic Fidgets",
+    "material": "PLA",
+    "precioCop": 30000,
+    "imagen": "/productos/rana-crazzy.webp",
+    "descripcion": "Pieza fidget articulada con movimiento real y presencia propia. Precio provisional."
+  },
+  {
+    "slug": "miss-bubbies",
+    "nombre": "Miss Bubbies",
+    "categoria": "Aesthetic Fidgets",
+    "material": "PLA",
+    "precioCop": 30000,
+    "imagen": "/productos/miss-bubbies.webp",
+    "descripcion": "Objeto fidget impreso en 3D para sumar movimiento y estilo a tu espacio. Precio provisional."
   }
 ]

@@ -1,6 +1,6 @@
 ---
 import ProductMedia from './ProductMedia.astro';
-import { fotosProducto, type Producto } from '../lib/catalogo';
+import { esVideo, mediosProducto, type Producto } from '../lib/catalogo';
 
 interface Props {
   producto: Producto;
@@ -8,9 +8,9 @@ interface Props {
 }
 
 const { producto, indice } = Astro.props;
-const fotos = fotosProducto(producto);
-const esDummy = fotos.length === 0;
-const cantidad = esDummy ? 3 : fotos.length;
+const medios = mediosProducto(producto);
+const esDummy = medios.length === 0;
+const cantidad = esDummy ? 3 : medios.length;
 const esCarrusel = cantidad > 1;
 const slides = Array.from({ length: cantidad }, (_, i) => i);
 ---
@@ -33,9 +33,19 @@ const slides = Array.from({ length: cantidad }, (_, i) => i);
               indice={indice}
               dummyNumber={String(slide + 1).padStart(2, '0')}
             />
+          ) : esVideo(medios[slide]) ? (
+            <video
+              controls
+              playsinline
+              preload={slide === 0 ? 'metadata' : 'none'}
+              aria-label={`${producto.nombre}, video ${slide + 1}`}
+            >
+              <source src={medios[slide]} />
+              Tu navegador no puede reproducir este video.
+            </video>
           ) : (
             <img
-              src={fotos[slide]}
+              src={medios[slide]}
               alt={`${producto.nombre}, vista ${slide + 1}`}
               width="1000"
               height="1250"
@@ -68,15 +78,17 @@ const slides = Array.from({ length: cantidad }, (_, i) => i);
           type="button"
           class="thumb"
           data-thumb={slide}
-          aria-label={esDummy
-            ? `${String(slide + 1).padStart(2, '0')} — Ver foto ${slide + 1} de ${cantidad}`
-            : `Ver foto ${slide + 1} de ${cantidad}`}
+           aria-label={esDummy
+             ? `${String(slide + 1).padStart(2, '0')} — Ver foto ${slide + 1} de ${cantidad}`
+             : `Ver ${esVideo(medios[slide]) ? 'video' : 'foto'} ${slide + 1} de ${cantidad}`}
           aria-pressed={slide === 0 ? 'true' : 'false'}
         >
           {esDummy ? (
             <span class="thumb-dummy" aria-hidden="true">{String(slide + 1).padStart(2, '0')}</span>
+          ) : esVideo(medios[slide]) ? (
+            <span class="thumb-video" aria-hidden="true">▶</span>
           ) : (
-            <img src={fotos[slide]} alt="" width="160" height="200" loading="lazy" decoding="async" />
+            <img src={medios[slide]} alt="" width="160" height="200" loading="lazy" decoding="async" />
           )}
         </button>
       ))}
@@ -102,6 +114,9 @@ const slides = Array.from({ length: cantidad }, (_, i) => i);
       track.style.transform = `translateX(-${current * 100}%)`;
       if (counter) counter.textContent = `${current + 1} / ${count}`;
       thumbs.forEach((thumb, i) => thumb.setAttribute('aria-pressed', String(i === current)));
+      galeria.querySelectorAll<HTMLVideoElement>('video').forEach((video) => {
+        if (!video.closest(`[data-slide="${current}"]`)) video.pause();
+      });
     };
 
     previous?.addEventListener('click', () => show(current - 1));
@@ -160,6 +175,7 @@ const slides = Array.from({ length: cantidad }, (_, i) => i);
   }
 
   .galeria-slide > img,
+  .galeria-slide > video,
   .galeria-slide > :global(.poster) {
     display: block;
     width: 100%;
@@ -169,6 +185,10 @@ const slides = Array.from({ length: cantidad }, (_, i) => i);
 
   .galeria-slide > img {
     background: #f7f7f4;
+  }
+
+  .galeria-slide > video {
+    background: #111;
   }
 
   .galeria-arrow {
@@ -248,7 +268,8 @@ const slides = Array.from({ length: cantidad }, (_, i) => i);
   }
 
   .thumb img,
-  .thumb-dummy {
+  .thumb-dummy,
+  .thumb-video {
     display: block;
     width: 100%;
     height: 100%;
@@ -265,6 +286,16 @@ const slides = Array.from({ length: cantidad }, (_, i) => i);
     font-size: 1.5rem;
     color: transparent;
     -webkit-text-stroke: 1px rgba(242, 240, 234, 0.5);
+  }
+
+  .thumb-video {
+    display: grid;
+    place-items: center;
+    background:
+      linear-gradient(135deg, rgba(53, 231, 242, 0.18), transparent 60%),
+      #121212;
+    color: var(--magenta);
+    font-size: 1.25rem;
   }
 
   .thumb[aria-pressed='true'] {

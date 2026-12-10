@@ -330,7 +330,7 @@ Roadmap de esta arquitectura:
 | `material` | string | texto libre (`PETG`, `PLA`, `PLA / PETG`...). |
 | `precioCop` | number | entero sin puntos ni símbolos; se formatea a COP en pantalla. |
 | `imagen` | string | ruta absoluta en `public/`, por ejemplo `/productos/bolso-01.webp`. |
-| `galeria` | string[] *(opcional)* | fotos adicionales de la ficha, en orden. Solo se muestran las que existan en `public/`. |
+| `galeria` | string[] *(opcional)* | fotos o videos adicionales de la ficha, en orden. Solo se muestran los archivos que existan en `public/`. |
 | `descripcion` | string | se usa en la tarjeta y en la ficha; también alimenta el JSON-LD. |
 
 ### Imágenes
@@ -342,6 +342,9 @@ Roadmap de esta arquitectura:
 - `imagen` cuenta como la primera foto. Para agregar una segunda o tercera agrega
   `"galeria": ["/productos/bolso-01-b.webp", "/productos/bolso-01-c.webp"]`.
   La ficha muestra un carrusel con flechas, contador, miniaturas, teclado y swipe táctil.
+- También puedes agregar videos `.mp4`, `.webm` u `.ogg` en la misma galería:
+  `"galeria": ["/productos/charm-buho-detalle.mp4"]`. El slider muestra controles de
+  reproducción, una miniatura identificada como video y pausa los videos que quedan fuera de vista.
 - Con una sola foto real se muestra una imagen fija, sin controles de carrusel. Las fotos que no
   existan en `public/` se ignoran automáticamente.
 - La comprobación de archivos se hace con `process.cwd() + '/public'` en `src/lib/catalogo.ts`.
