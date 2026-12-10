@@ -40,6 +40,117 @@ https://urban-buho-admin-auth.carlosebenitez.workers.dev/callback
 El archivo `src/data/productos.json` usa una raíz `productos` para que Decap CMS pueda editar la
 lista desde el panel. Las categorías editables viven en `src/data/categorias.json`.
 
+### 0.1 Configuración completa del panel administrativo
+
+#### Paso 1: crear la OAuth App en GitHub
+
+En GitHub ve a **Settings → Developer settings → OAuth Apps → New OAuth App** y usa:
+
+```text
+Application name: urban-buho-prints
+Homepage URL: https://urbanbuhoprints.com
+Authorization callback URL:
+https://urban-buho-admin-auth.carlosebenitez.workers.dev/callback
+```
+
+No uses una GitHub App ni cambies la callback por la URL de `/admin/`. La callback debe coincidir
+exactamente, incluyendo `https` y `/callback`.
+
+Después de crearla:
+
+1. Copia el **Client ID**.
+2. Genera un **Client Secret** nuevo.
+3. No guardes el secreto en Git ni lo compartas en capturas o mensajes.
+
+#### Paso 2: configurar el Worker en Cloudflare
+
+Abre **Workers & Pages → urban-buho-admin-auth → Settings → Variables and Secrets**. En el
+entorno **Production**, crea:
+
+| Nombre | Valor | Tipo |
+| --- | --- | --- |
+| `GITHUB_CLIENT_ID` | Client ID de GitHub | Text |
+| `GITHUB_CLIENT_SECRET` | Client Secret de GitHub | Secret/Encrypted |
+| `ALLOWED_ORIGIN` | `https://urbanbuhoprints.com` | Text |
+
+No escribas comillas, espacios ni `=` en los nombres. Guarda las variables y pulsa **Save and
+deploy**.
+
+#### Paso 3: publicar el código del Worker
+
+El código fuente está en `cloudflare/urban-buho-admin-auth.js`. Si se edita desde Cloudflare:
+
+1. Abre **Edit code**.
+2. Reemplaza todo el contenido por la versión de ese archivo.
+3. Pulsa **Save and deploy**.
+4. Comprueba que el selector de Cloudflare muestre **Production / Latest**.
+
+El Worker debe leer las variables directamente desde `env`:
+
+```js
+const clientId = env.GITHUB_CLIENT_ID;
+const clientSecret = env.GITHUB_CLIENT_SECRET;
+const allowedOrigin = env.ALLOWED_ORIGIN;
+```
+
+#### Paso 4: comprobar el flujo OAuth
+
+Primero abre esta URL en una pestaña nueva:
+
+```text
+https://urban-buho-admin-auth.carlosebenitez.workers.dev/auth
+```
+
+Debe redirigir a GitHub y la URL debe contener `client_id=`, `redirect_uri=` y `state=`. GitHub
+debe mostrar autorización para **urban-buho-prints**.
+
+Tras autorizar, el callback debe mostrar:
+
+```text
+Autorización completada. Esta ventana se cerrará.
+```
+
+No abras manualmente `/callback` ni reutilices un código OAuth: cada código es de un solo uso.
+
+#### Paso 5: entrar y editar el catálogo
+
+1. Abre `https://urbanbuhoprints.com/admin/`.
+2. Pulsa **Login with GitHub**.
+3. Autoriza una sola vez en la ventana emergente.
+4. Espera a que la ventana se cierre y aparezca Decap CMS.
+5. Edita productos o categorías.
+6. Selecciona **Save** y confirma el commit en la rama `main`.
+7. Espera a que GitHub Actions publique el sitio.
+
+Los productos se guardan en `src/data/productos.json` y las categorías en
+`src/data/categorias.json`. Las imágenes y videos se gestionan con Cloudinary; no se deben subir
+secretos ni archivos multimedia pesados al repositorio.
+
+### 0.2 Base de conocimiento: errores frecuentes
+
+| Mensaje o síntoma | Causa probable | Solución |
+| --- | --- | --- |
+| Pantalla blanca en `/admin/` | CDN incorrecto o fallo de carga de Decap | Revisar `public/admin/index.html`, usar el CDN publicado de Decap y hacer recarga fuerte (`Ctrl + F5`). |
+| GitHub vuelve a pedir login | El Worker no envía `postMessage` al popup | Publicar la versión actual de `cloudflare/urban-buho-admin-auth.js`. |
+| `Faltan variables GITHUB_CLIENT_ID...` | Las variables no están en Production o no se desplegaron | Revisar **Variables and Secrets → Production** y pulsar **Save and deploy**. |
+| `No fue posible autenticar... bad_verification_code` | Código OAuth expirado o reutilizado | Cerrar ventanas, volver a `/admin/` y comenzar un login nuevo. |
+| `respuesta inválida` | El Worker está ejecutando una versión antigua o GitHub respondió algo inesperado | Volver a publicar el Worker y revisar el mensaje HTTP completo. |
+| `HTTP 429` / `Access to this site has been restricted` | GitHub limitó temporalmente los intentos | Esperar 10–15 minutos sin reintentar y luego hacer un único login nuevo. |
+| GitHub muestra `Oops` o 404 en `/login/oauth/authorize` | La autorización se abrió sin parámetros | Probar directamente `/auth`; la redirección debe incluir `client_id`, `redirect_uri` y `state`. |
+| `Respuesta no JSON de GitHub` | Endpoint, Client ID o solicitud OAuth incorrectos | Confirmar el Client ID, el secreto de la misma OAuth App y la callback exacta. |
+| Callback no cierra la ventana | `ALLOWED_ORIGIN` no coincide | Debe ser exactamente `https://urbanbuhoprints.com`, sin `/` final. |
+| El panel guarda pero el sitio no cambia | GitHub Actions todavía está compilando | Revisar la acción de deploy y esperar a que termine; después limpiar caché con `Ctrl + F5`. |
+| Cloudinary no aparece | Configuración incorrecta en `public/admin/config.yml` | Verificar `cloud_name: dgfmwanp`, `api_key` y que el preset/biblioteca estén habilitados en Cloudinary. |
+
+#### Reglas de diagnóstico
+
+- No compartir nunca `GITHUB_CLIENT_SECRET`.
+- No probar repetidamente el mismo callback: los códigos expiran y son de un solo uso.
+- Antes de cambiar código, comprobar si el Worker está en **Production / Latest**.
+- Si GitHub muestra un error, copiar solo la URL y el mensaje visible; no publicar tokens ni secretos.
+- Los cambios en el repositorio no se deben publicar con `git push` sin confirmación explícita del
+  propietario.
+
 ## 1. Requisitos
 
 | Herramienta | Versión mínima | Para qué |
