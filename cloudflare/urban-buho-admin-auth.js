@@ -40,10 +40,11 @@ export default {
     <script>
       const githubUrl = ${JSON.stringify(authorize.toString())};
       const workerOrigin = ${JSON.stringify(url.origin)};
+      const allowedOrigin = ${JSON.stringify(allowedOrigin)};
 
       window.addEventListener('message', (event) => {
         if (
-          event.origin === workerOrigin &&
+          event.origin === allowedOrigin &&
           event.data === 'authorizing:github'
         ) {
           window.location.replace(githubUrl);
