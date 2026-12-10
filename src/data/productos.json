@@ -2,11 +2,11 @@
   "productos": [
     {
       "slug": "bolso-rigido-petg-01",
-      "nombre": "Bolso Rígido Biomecánico v1",
+      "nombre": "Bolso Buho One",
       "categoria": "Bolsos PETG",
       "material": "PETG",
       "precioCop": 145000,
-      "imagen": "/productos/bolso-01.webp",
+      "imagen": "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1796940974/buhobagOne.jpg",
       "descripcion": "Estructura rígida impresa en PETG con acabado texturizado, cierre magnético oculto y herrajes reforzados."
     },
     {
