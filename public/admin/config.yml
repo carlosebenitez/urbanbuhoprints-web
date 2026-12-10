@@ -34,7 +34,16 @@ collections:
             fields:
               - { label: Slug, name: slug, widget: string }
               - { label: Nombre, name: nombre, widget: string }
-              - { label: Categoría, name: categoria, widget: string }
+              - label: Categorías
+                name: categorias
+                widget: relation
+                collection: categorias
+                file: categorias
+                value_field: categorias.*.nombre
+                display_fields: [categorias.*.nombre]
+                search_fields: [categorias.*.nombre]
+                multiple: true
+                hint: Selecciona una o varias. La lista se administra en la colección Categorías.
               - { label: Material, name: material, widget: string }
               - { label: Precio COP, name: precioCop, widget: number, value_type: int, min: 0 }
               - label: Imagen principal
@@ -69,6 +78,7 @@ collections:
           - label: Categorías
             name: categorias
             widget: list
+            label_singular: Categoría
             summary: '{{nombre}}'
             fields:
               - { label: Nombre, name: nombre, widget: string }

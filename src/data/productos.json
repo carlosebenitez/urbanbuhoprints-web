@@ -3,7 +3,9 @@
     {
       "slug": "bolso-rigido-petg-01",
       "nombre": "Bolso Buho One",
-      "categoria": "Bolsos PETG",
+      "categorias": [
+        "Bolsos PETG"
+      ],
       "material": "PETG",
       "precioCop": 145000,
       "imagen": "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1796940974/buhobagOne.jpg",
@@ -15,7 +17,9 @@
     {
       "slug": "bolso-rigido-organico-02",
       "nombre": "Bolso Rígido Orgánico v2",
-      "categoria": "Bolsos PETG",
+      "categorias": [
+        "Bolsos PETG"
+      ],
       "material": "PETG",
       "precioCop": 165000,
       "imagen": "/productos/bolso-02.webp",
@@ -24,7 +28,9 @@
     {
       "slug": "charm-buho-urbano",
       "nombre": "Charm Búho Urbano",
-      "categoria": "Charms",
+      "categorias": [
+        "Charms"
+      ],
       "material": "PLA / PETG",
       "precioCop": 18000,
       "imagen": "/productos/charm-buho.webp",
@@ -33,7 +39,9 @@
     {
       "slug": "pin-buho-nocturno",
       "nombre": "Pin Búho Nocturno",
-      "categoria": "Charms",
+      "categorias": [
+        "Charms"
+      ],
       "material": "PLA",
       "precioCop": 22000,
       "imagen": "/productos/pin-buho.webp",
@@ -42,7 +50,9 @@
     {
       "slug": "figura-articulada-buho",
       "nombre": "Figura Articulada Búho",
-      "categoria": "Figuras",
+      "categorias": [
+        "Figuras"
+      ],
       "material": "PLA",
       "precioCop": 48000,
       "imagen": "/productos/figura-buho.webp",
@@ -51,7 +61,9 @@
     {
       "slug": "figura-multipieza-dragon",
       "nombre": "Figura Multi-pieza Dragón",
-      "categoria": "Figuras",
+      "categorias": [
+        "Figuras"
+      ],
       "material": "PLA / PETG",
       "precioCop": 95000,
       "imagen": "/productos/figura-dragon.webp",
@@ -60,7 +72,9 @@
     {
       "slug": "calca-yamaha",
       "nombre": "Calca 3D Yamaha",
-      "categoria": "Calcas",
+      "categorias": [
+        "Calcas"
+      ],
       "material": "Resina",
       "precioCop": 35000,
       "imagen": "/productos/calca-yamaha.webp",
@@ -69,7 +83,9 @@
     {
       "slug": "calca-okley",
       "nombre": "Calca 3D Okley",
-      "categoria": "Calcas",
+      "categorias": [
+        "Calcas"
+      ],
       "material": "Resina",
       "precioCop": 35000,
       "imagen": "/productos/calca-okley.webp",
@@ -78,7 +94,9 @@
     {
       "slug": "calca-astra",
       "nombre": "Calca 3D Astra",
-      "categoria": "Calcas",
+      "categorias": [
+        "Calcas"
+      ],
       "material": "Resina",
       "precioCop": 35000,
       "imagen": "/productos/calca-astra.webp",
@@ -87,7 +105,9 @@
     {
       "slug": "chasis-rc",
       "nombre": "Chasis RC",
-      "categoria": "Mecatrónica",
+      "categorias": [
+        "Mecatrónica"
+      ],
       "material": "PLA / PETG",
       "precioCop": 65000,
       "imagen": "/productos/chasis-rc.webp",
@@ -96,7 +116,9 @@
     {
       "slug": "brazo-robot",
       "nombre": "Brazo Robot",
-      "categoria": "Mecatrónica",
+      "categorias": [
+        "Mecatrónica"
+      ],
       "material": "PLA / PETG",
       "precioCop": 65000,
       "imagen": "/productos/brazo-robot.webp",
@@ -105,7 +127,9 @@
     {
       "slug": "lagartija-tom",
       "nombre": "Lagartija Tom",
-      "categoria": "Aesthetic Fidgets",
+      "categorias": [
+        "Aesthetic Fidgets"
+      ],
       "material": "PLA",
       "precioCop": 29997,
       "imagen": [
@@ -121,7 +145,9 @@
     {
       "slug": "rana-crazzy",
       "nombre": "Rana Crazzy",
-      "categoria": "Aesthetic Fidgets",
+      "categorias": [
+        "Aesthetic Fidgets"
+      ],
       "material": "PLA",
       "precioCop": 30000,
       "imagen": "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1796940512/e2f9b7ccb1f9ebc2.webp",
@@ -133,7 +159,9 @@
     {
       "slug": "miss-bubbies",
       "nombre": "Miss Bubbies",
-      "categoria": "Aesthetic Fidgets",
+      "categorias": [
+        "Aesthetic Fidgets"
+      ],
       "material": "PLA",
       "precioCop": 30000,
       "imagen": "/productos/miss-bubbies.webp",

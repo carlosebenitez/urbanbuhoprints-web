@@ -29,7 +29,11 @@ const fotos = fotosProducto(producto);
 const portada = fotos[0] ?? '/og-default.jpg';
 const mensaje = `Hola Urban Buho Prints, quiero pedir "${producto.nombre}" (${precio}). ¿Tienen disponible?`;
 const relacionados = productos
-  .filter((item) => item.categoria === producto.categoria && item.slug !== producto.slug)
+  .filter(
+    (item) =>
+      item.categorias.some((categoria) => producto.categorias.includes(categoria)) &&
+      item.slug !== producto.slug,
+  )
   .slice(0, 3);
 const url = new URL(rutaProducto(producto.slug), SITIO).href;
 
@@ -39,7 +43,7 @@ const datosEstructurados = {
   name: producto.nombre,
   description: producto.descripcion,
   image: (fotos.length > 0 ? fotos : ['/og-default.jpg']).map((foto) => new URL(foto, SITIO).href),
-  category: producto.categoria,
+  category: producto.categorias.join(', '),
   material: producto.material,
   brand: { '@type': 'Brand', name: 'Urban Buho Prints' },
   offers: {
@@ -79,7 +83,7 @@ const datosEstructurados = {
 
         <div class="ficha-info">
           <p class="eyebrow">
-            {producto.categoria} <b>//</b> {producto.material}
+            {producto.categorias.join(' · ')} <b>//</b> {producto.material}
           </p>
           <h1>{producto.nombre}</h1>
           <p class="precio">{precio}</p>
@@ -91,8 +95,8 @@ const datosEstructurados = {
               <dd>{producto.material}</dd>
             </div>
             <div>
-              <dt>Categoría</dt>
-              <dd>{producto.categoria}</dd>
+              <dt>Categorías</dt>
+              <dd>{producto.categorias.join(', ')}</dd>
             </div>
             <div>
               <dt>Producción</dt>
@@ -125,7 +129,7 @@ const datosEstructurados = {
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Colección <b>//</b> {producto.categoria}</p>
+            <p class="eyebrow">Colección <b>//</b> {producto.categorias.join(' · ')}</p>
             <h2>Sigue<br />explorando</h2>
           </div>
           <p>Otras piezas de la misma familia, con el mismo proceso.</p>

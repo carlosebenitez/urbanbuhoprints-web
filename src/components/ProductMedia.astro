@@ -1,5 +1,5 @@
 ---
-import { formatearPrecio, tieneImagen, type Producto } from '../lib/catalogo';
+import { categoriaPrincipal, formatearPrecio, tieneImagen, type Producto } from '../lib/catalogo';
 
 interface Props {
   producto: Producto;
@@ -33,7 +33,7 @@ const numeroPoster = dummyNumber ?? lamina;
     )}
 
     <span class="poster-top">
-      Urban Buho <i>//</i> {producto.categoria}
+      Urban Buho <i>//</i> {categoriaPrincipal(producto)}
     </span>
 
     <div class="poster-foot">

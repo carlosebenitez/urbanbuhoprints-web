@@ -193,6 +193,17 @@ Las tarjetas del catálogo y del lookbook conservan la lámina editorial sobre l
 número de pieza, categoría, material y precio. Ese tratamiento vive en
 `src/components/ProductMedia.astro` y se aplica también a las fotos reales.
 
+#### Categorías administrables y múltiples
+
+Las categorías se editan en la colección **Categorías** del panel (archivo
+`src/data/categorias.json`, con nombre y descripción). En cada producto, el campo **Categorías** es
+una selección múltiple que toma los nombres de esa lista: no permite escribir texto libre y una
+misma pieza puede pertenecer a varias categorías.
+
+Los productos guardan `categorias: ["Bolsos PETG", "Charms"]`. Si renombras una categoría, actualiza
+también los productos que la usaban. `src/lib/catalogo.ts` sigue aceptando el formato antiguo
+`categoria: "..."` para no romper datos previos.
+
 ### 0.2 Base de conocimiento: errores frecuentes
 
 > [!CAUTION]

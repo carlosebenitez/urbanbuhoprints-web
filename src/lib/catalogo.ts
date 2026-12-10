@@ -6,7 +6,8 @@ import productosJson from '../data/productos.json';
 export interface Producto {
   slug: string;
   nombre: string;
-  categoria: string;
+  /** Un producto puede pertenecer a una o varias categorías administradas. */
+  categorias: string[];
   material: string;
   precioCop: number;
   imagen: string;
@@ -16,21 +17,24 @@ export interface Producto {
 }
 
 /** Forma cruda que puede dejar Decap CMS al guardar un producto. */
-type ProductoCrudo = Omit<Producto, 'imagen' | 'galeria'> & {
+type ProductoCrudo = Omit<Producto, 'imagen' | 'galeria' | 'categorias'> & {
   imagen?: unknown;
   galeria?: unknown;
+  categorias?: unknown;
+  /** Compatibilidad con datos antiguos guardados con una sola categoría. */
+  categoria?: unknown;
 };
 
 /**
  * Decap + Cloudinary a veces guarda un solo archivo como array (`["url"]`) o incluso
- * arrays anidados (`[["url"]]`). Se aplana todo a una lista de URLs/rutas limpias.
+ * arrays anidados (`[["url"]]`). Se aplana todo a una lista de textos limpios.
  */
-function aplanarMedios(valor: unknown, salida: string[] = []): string[] {
+function aplanarTextos(valor: unknown, salida: string[] = []): string[] {
   if (Array.isArray(valor)) {
-    for (const item of valor) aplanarMedios(item, salida);
+    for (const item of valor) aplanarTextos(item, salida);
   } else if (typeof valor === 'string') {
-    const medio = valor.trim();
-    if (medio) salida.push(medio);
+    const texto = valor.trim();
+    if (texto) salida.push(texto);
   }
   return salida;
 }
@@ -57,13 +61,15 @@ export function medioOptimizado(medio: string): string {
 }
 
 function normalizarProducto(entrada: ProductoCrudo): Producto {
-  const imagenes = aplanarMedios(entrada.imagen).map(medioOptimizado);
-  const galeria = aplanarMedios(entrada.galeria)
+  const imagenes = aplanarTextos(entrada.imagen).map(medioOptimizado);
+  const galeria = aplanarTextos(entrada.galeria)
     .map(medioOptimizado)
     .filter((medio) => medio !== imagenes[0]);
+  const categorias = [...new Set(aplanarTextos(entrada.categorias ?? entrada.categoria))];
 
   return {
     ...entrada,
+    categorias,
     imagen: imagenes[0] ?? '',
     galeria: [...new Set(galeria)],
   } as Producto;
@@ -77,7 +83,7 @@ export const productos: Producto[] = (productosJson.productos as unknown as Prod
   normalizarProducto,
 );
 
-/** Categorias unicas en el orden en que aparecen en productos.json. */
+/** Categorías administradas, en el orden en que aparecen en categorias.json. */
 export const categorias: string[] = categoriasJson.map((categoria) => categoria.nombre);
 
 export const descripcionesCategorias: Record<string, string> = Object.fromEntries(
@@ -123,8 +129,14 @@ export function fotosProducto(producto: Producto): string[] {
   return mediosProducto(producto).filter((medio) => !esVideo(medio));
 }
 
+/** Primera categoría del producto, para etiquetas compactas. */
+export function categoriaPrincipal(producto: Producto): string {
+  return producto.categorias[0] ?? 'Sin categoría';
+}
+
+/** Productos que pertenecen a una categoría, sin importar cuántas tengan. */
 export function porCategoria(categoria: string): Producto[] {
-  return productos.filter((producto) => producto.categoria === categoria);
+  return productos.filter((producto) => producto.categorias.includes(categoria));
 }
 
 export function contarCategoria(categoria: string): number {

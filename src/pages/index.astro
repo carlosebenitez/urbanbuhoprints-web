@@ -4,6 +4,7 @@ import ProductCard from '../components/ProductCard.astro';
 import ProductMedia from '../components/ProductMedia.astro';
 import {
   categorias,
+  categoriaPrincipal,
   contarCategoria,
   descripcionCategoria,
   formatearPrecio,
@@ -287,7 +288,7 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
                 <span class="look-ver" aria-hidden="true">Ver pieza</span>
               </div>
               <div class="look-meta">
-                <span>{numero} <i>//</i> {producto.categoria}</span>
+                <span>{numero} <i>//</i> {categoriaPrincipal(producto)}</span>
                 <span class="look-precio">{formatearPrecio(producto.precioCop)}</span>
               </div>
               <h3>
@@ -478,14 +479,15 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
 
 <script>
   const tabs = Array.from(document.querySelectorAll('[data-filtro]'));
-  const tarjetas = Array.from(document.querySelectorAll<HTMLElement>('[data-categoria]'));
+  const tarjetas = Array.from(document.querySelectorAll<HTMLElement>('[data-categorias]'));
   const vacio = document.getElementById('sin-resultados');
 
   function aplicar(filtro: string | null, slug: string) {
     let visibles = 0;
 
     tarjetas.forEach((tarjeta) => {
-      const coincide = filtro === 'todos' || tarjeta.getAttribute('data-categoria') === filtro;
+      const categorias = (tarjeta.getAttribute('data-categorias') ?? '').split('|');
+      const coincide = filtro === 'todos' || categorias.includes(filtro ?? '');
       tarjeta.hidden = !coincide;
       if (coincide) visibles += 1;
     });
