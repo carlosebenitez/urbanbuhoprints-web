@@ -29,7 +29,40 @@ export default {
       authorize.searchParams.set('scope', 'public_repo');
       authorize.searchParams.set('state', state);
 
-      return Response.redirect(authorize, 302);
+      const html = `<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Autorizando…</title>
+  </head>
+  <body>
+    <p>Conectando con GitHub…</p>
+    <script>
+      const githubUrl = ${JSON.stringify(authorize.toString())};
+      const workerOrigin = ${JSON.stringify(url.origin)};
+
+      window.addEventListener('message', (event) => {
+        if (
+          event.origin === workerOrigin &&
+          event.data === 'authorizing:github'
+        ) {
+          window.location.replace(githubUrl);
+        }
+      });
+
+      window.opener?.postMessage(
+        'authorizing:github',
+        workerOrigin
+      );
+    </script>
+  </body>
+</html>`;
+
+      return new Response(html, {
+        headers: {
+          'Content-Type': 'text/html; charset=UTF-8',
+        },
+      });
     }
 
     if (url.pathname === '/callback' && request.method === 'GET') {
