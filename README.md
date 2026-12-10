@@ -179,8 +179,8 @@ problema desde el origen.
 
 #### Tamaños y recorte 4:5
 
-El sitio sirve las imágenes con la plantilla de Cloudinary `recorte_4_5_cb1cf8`
-(`t_recorte_4_5_cb1cf8,f_auto,q_auto`), que entrega todo en **4:5** y elimina las bandas. Los videos
+El sitio sirve las imágenes con la plantilla de Cloudinary `recorte_4_5_cb1cf8_644668`
+(`t_recorte_4_5_cb1cf8_644668,f_auto,q_auto`), que entrega todo en **4:5** y elimina las bandas. Los videos
 se sirven con `c_fill,ar_4:5,w_1080,f_auto,q_auto`. Si se cambia la plantilla en Cloudinary, hay que
 actualizar `PLANTILLA_IMAGEN` en `src/lib/catalogo.ts`.
 

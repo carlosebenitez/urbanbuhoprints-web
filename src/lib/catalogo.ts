@@ -40,7 +40,7 @@ function aplanarMedios(valor: unknown, salida: string[] = []): string[] {
  * - Imágenes: plantilla creada en Cloudinary (`recorte_4_5_cb1cf8`).
  * - Videos: `c_fill` a 4:5 (la plantilla con nombre es solo para imágenes).
  */
-const PLANTILLA_IMAGEN = 't_recorte_4_5_cb1cf8,f_auto,q_auto';
+const PLANTILLA_IMAGEN = 't_recorte_4_5_cb1cf8_644668,f_auto,q_auto';
 const PLANTILLA_VIDEO = 'c_fill,ar_4:5,w_1080,f_auto,q_auto';
 const CLOUDINARY_URL =
   /^(https?:\/\/res\.cloudinary\.com\/[^/]+\/(image|video)\/upload\/)(?:[^/]+\/)?(v\d+\/.+)$/i;
