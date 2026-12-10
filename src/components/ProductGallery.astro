@@ -33,7 +33,7 @@ const slides = Array.from({ length: cantidad }, (_, i) => i);
               indice={indice}
               dummyNumber={String(slide + 1).padStart(2, '0')}
             />
-          ) : esVideo(medios[slide]) ? (
+          ) : esVideo(medios[slide]!) ? (
             <video
               controls
               playsinline
@@ -80,12 +80,12 @@ const slides = Array.from({ length: cantidad }, (_, i) => i);
           data-thumb={slide}
            aria-label={esDummy
              ? `${String(slide + 1).padStart(2, '0')} — Ver foto ${slide + 1} de ${cantidad}`
-             : `Ver ${esVideo(medios[slide]) ? 'video' : 'foto'} ${slide + 1} de ${cantidad}`}
+             : `Ver ${esVideo(medios[slide]!) ? 'video' : 'foto'} ${slide + 1} de ${cantidad}`}
           aria-pressed={slide === 0 ? 'true' : 'false'}
         >
           {esDummy ? (
             <span class="thumb-dummy" aria-hidden="true">{String(slide + 1).padStart(2, '0')}</span>
-          ) : esVideo(medios[slide]) ? (
+          ) : esVideo(medios[slide]!) ? (
             <span class="thumb-video" aria-hidden="true">▶</span>
           ) : (
             <img src={medios[slide]} alt="" width="160" height="200" loading="lazy" decoding="async" />

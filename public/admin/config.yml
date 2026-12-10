@@ -1,0 +1,73 @@
+backend:
+  name: github
+  repo: carlosebenitez/urbanbuhoprints-web
+  branch: main
+  base_url: https://urban-buho-admin-auth.carlosebenitez.workers.dev
+  auth_endpoint: /auth
+
+media_library:
+  name: cloudinary
+  config:
+    cloud_name: dgfmwanp
+    api_key: 617533281286148
+    multiple: true
+    default_transformations:
+      - - fetch_format: auto
+          quality: auto
+          width: 1600
+          crop: limit
+
+collections:
+  - name: productos
+    label: Productos
+    description: Productos, precios y multimedia del catálogo.
+    files:
+      - file: src/data/productos.json
+        label: Catálogo de productos
+        name: productos
+        fields:
+          - label: Productos
+            name: productos
+            widget: list
+            summary: '{{nombre}} // {{categoria}}'
+            fields:
+              - { label: Slug, name: slug, widget: string }
+              - { label: Nombre, name: nombre, widget: string }
+              - { label: Categoría, name: categoria, widget: string }
+              - { label: Material, name: material, widget: string }
+              - { label: Precio COP, name: precioCop, widget: number, value_type: int, min: 0 }
+              - label: Imagen principal
+                name: imagen
+                widget: image
+                media_library:
+                  config:
+                    default_transformations:
+                      - - fetch_format: auto
+                          quality: auto
+                          width: 1600
+                          crop: limit
+              - label: Galería multimedia
+                name: galeria
+                widget: list
+                required: false
+                field:
+                  label: Archivo multimedia
+                  name: media
+                  widget: file
+              - { label: Descripción, name: descripcion, widget: text }
+
+  - name: categorias
+    label: Categorías
+    description: Nombres y descripciones visibles en el catálogo.
+    files:
+      - file: src/data/categorias.json
+        label: Descripciones de categorías
+        name: categorias
+        fields:
+          - label: Categorías
+            name: categorias
+            widget: list
+            summary: '{{nombre}}'
+            fields:
+              - { label: Nombre, name: nombre, widget: string }
+              - { label: Descripción, name: descripcion, widget: text }

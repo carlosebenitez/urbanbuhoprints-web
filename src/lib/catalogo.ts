@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import categoriasJson from '../data/categorias.json';
 import productosJson from '../data/productos.json';
 
 export interface Producto {
@@ -18,26 +19,14 @@ export const WHATSAPP = '573162421063';
 export const SITIO = 'https://urbanbuhoprints.com';
 export const MARCA = 'Urban Buho Prints';
 
-export const productos = productosJson satisfies Producto[];
+export const productos = productosJson.productos satisfies Producto[];
 
 /** Categorias unicas en el orden en que aparecen en productos.json. */
-export const categorias: string[] = [...new Set(productos.map((producto) => producto.categoria))];
+export const categorias: string[] = categoriasJson.map((categoria) => categoria.nombre);
 
-export const descripcionesCategorias: Record<string, string> = {
-  'Bolsos PETG': 'Volúmenes rígidos y funcionales para llevar tu estilo todos los días.',
-  Charms: 'Detalles pequeños para personalizar bolsos, llaves y objetos cotidianos.',
-  Figuras: 'Piezas articuladas y objetos de colección para exhibir, regalar o guardar.',
-  Calcas: 'Relieve, color y carácter para darle identidad a tu moto.',
-  Mecatrónica: 'Partes y prototipos hechos a medida para proyectos técnicos y makers.',
-  'Aesthetic Fidgets': `Detalles pequeños que cambian toda la vibra de tu espacio. 🖤🌿
-Así se ven nuestros Aesthetic Fidgets impresos en 3D: diseños limpios, funcionales y listos para acompañarte en el trabajo, el estudio o el camino.
-
-Movimiento real: articulaciones y resortes entretenidos.
-
-Estilo único: piezas pensadas para destacar sin saturar.
-
-¿Dónde pondrías el primero: en tu escritorio, en el carro o en la moto?`,
-};
+export const descripcionesCategorias: Record<string, string> = Object.fromEntries(
+  categoriasJson.map((categoria) => [categoria.nombre, categoria.descripcion]),
+);
 
 export function descripcionCategoria(categoria: string): string {
   return descripcionesCategorias[categoria] ?? 'Piezas diseñadas y fabricadas bajo pedido en nuestro taller.';

@@ -5,7 +5,7 @@ interface Props {
   producto: Producto;
   priority?: boolean;
   /** Posicion 1-based dentro del catalogo; se usa como numero de lamina. */
-  indice?: number;
+  indice?: number | undefined;
   /** Numero de sustitucion para las laminas dummy del carrusel. */
   dummyNumber?: string;
 }

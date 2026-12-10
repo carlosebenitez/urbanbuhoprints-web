@@ -8,8 +8,37 @@ desplegado automáticamente en GitHub Pages con dominio propio.
 - **Repositorio:** https://github.com/carlosebenitez/urbanbuhoprints-web
 - **Rama de deploy:** `main`
 - **Salida del build:** `dist/` (no se commitea)
+- **Administración:** `https://urbanbuhoprints.com/admin/`
 
 ---
+
+## Administración de catálogo
+
+El panel privado vive en `/admin/` y usa:
+
+- **Decap CMS** para editar productos y categorías.
+- **GitHub** para guardar los cambios en `main`.
+- **Cloudinary** (`dgfmwanp`) para imágenes y videos multimedia.
+- **Cloudflare Worker** para el inicio de sesión OAuth:
+  `https://urban-buho-admin-auth.carlosebenitez.workers.dev`.
+
+El Worker se publica desde `cloudflare/urban-buho-admin-auth.js`. Sus variables secretas deben
+configurarse en Cloudflare, nunca en este repositorio:
+
+```text
+GITHUB_CLIENT_ID
+GITHUB_CLIENT_SECRET
+ALLOWED_ORIGIN=https://urbanbuhoprints.com
+```
+
+La aplicación OAuth de GitHub debe usar como callback:
+
+```text
+https://urban-buho-admin-auth.carlosebenitez.workers.dev/callback
+```
+
+El archivo `src/data/productos.json` usa una raíz `productos` para que Decap CMS pueda editar la
+lista desde el panel. Las categorías editables viven en `src/data/categorias.json`.
 
 ## 1. Requisitos
 

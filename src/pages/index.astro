@@ -278,7 +278,7 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
       </div>
 
       <div class="look-grid">
-        {look.map((producto, indice) => {
+        {look.map((producto) => {
           const numero = String(productos.findIndex((item) => item.slug === producto.slug) + 1).padStart(2, '0');
           return (
             <a class="look" href={rutaProducto(producto.slug)}>
@@ -478,10 +478,10 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
 
 <script>
   const tabs = Array.from(document.querySelectorAll('[data-filtro]'));
-  const tarjetas = Array.from(document.querySelectorAll('[data-categoria]'));
+  const tarjetas = Array.from(document.querySelectorAll<HTMLElement>('[data-categoria]'));
   const vacio = document.getElementById('sin-resultados');
 
-  function aplicar(filtro, slug) {
+  function aplicar(filtro: string | null, slug: string) {
     let visibles = 0;
 
     tarjetas.forEach((tarjeta) => {
@@ -518,7 +518,7 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
 
   const param = new URLSearchParams(window.location.search).get('categoria');
   const inicial = tabs.find((tab) => tab.getAttribute('data-slug') === param);
-  if (inicial) {
+  if (inicial && param) {
     aplicar(inicial.getAttribute('data-filtro') || 'todos', param);
   }
 
