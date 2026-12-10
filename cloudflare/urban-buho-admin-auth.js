@@ -28,6 +28,7 @@ export default {
 
     if (url.pathname === '/callback' && request.method === 'GET') {
       const code = url.searchParams.get('code');
+      const callback = `${url.origin}/callback`;
       if (!code) return new Response('Falta el código de GitHub.', { status: 400 });
 
       const tokenResponse = await fetch(GITHUB_ACCESS_TOKEN, {
@@ -41,10 +42,18 @@ export default {
           client_id: clientId,
           client_secret: clientSecret,
           code,
+          redirect_uri: callback,
         }),
       });
       const token = await tokenResponse.json();
-      if (!token.access_token) return new Response('No fue posible autenticar con GitHub.', { status: 401 });
+      if (!token.access_token) {
+        return new Response(
+          `No fue posible autenticar con GitHub: ${
+            token.error_description || token.error || 'respuesta inválida'
+          }`,
+          { status: 401 },
+        );
+      }
 
       const message = `authorization:github:success:${JSON.stringify({
         token: token.access_token,
