@@ -10,16 +10,49 @@ export interface Producto {
   material: string;
   precioCop: number;
   imagen: string;
-  /** Fotos o videos adicionales; se muestran solo si el archivo existe en public/. */
+  /** Fotos o videos adicionales; pueden ser rutas locales en public/ o URLs de Cloudinary. */
   galeria?: string[];
   descripcion: string;
+}
+
+/** Forma cruda que puede dejar Decap CMS al guardar un producto. */
+type ProductoCrudo = Omit<Producto, 'imagen' | 'galeria'> & {
+  imagen?: unknown;
+  galeria?: unknown;
+};
+
+/**
+ * Decap + Cloudinary a veces guarda un solo archivo como array (`["url"]`) o incluso
+ * arrays anidados (`[["url"]]`). Se aplana todo a una lista de URLs/rutas limpias.
+ */
+function aplanarMedios(valor: unknown, salida: string[] = []): string[] {
+  if (Array.isArray(valor)) {
+    for (const item of valor) aplanarMedios(item, salida);
+  } else if (typeof valor === 'string') {
+    const medio = valor.trim();
+    if (medio) salida.push(medio);
+  }
+  return salida;
+}
+
+function normalizarProducto(entrada: ProductoCrudo): Producto {
+  const imagenes = aplanarMedios(entrada.imagen);
+  const galeria = aplanarMedios(entrada.galeria).filter((medio) => medio !== imagenes[0]);
+
+  return {
+    ...entrada,
+    imagen: imagenes[0] ?? '',
+    galeria: [...new Set(galeria)],
+  } as Producto;
 }
 
 export const WHATSAPP = '573162421063';
 export const SITIO = 'https://urbanbuhoprints.com';
 export const MARCA = 'Urban Buho Prints';
 
-export const productos = productosJson.productos satisfies Producto[];
+export const productos: Producto[] = (productosJson.productos as unknown as ProductoCrudo[]).map(
+  normalizarProducto,
+);
 
 /** Categorias unicas en el orden en que aparecen en productos.json. */
 export const categorias: string[] = categoriasJson.map((categoria) => categoria.nombre);
@@ -34,15 +67,27 @@ export function descripcionCategoria(categoria: string): string {
 
 const PUBLIC_DIR = join(process.cwd(), 'public');
 
-/** true si la foto existe en public/; si no, la UI usa un poster tipografico. */
+/** true para URLs absolutas (Cloudinary) o rutas que empiezan por //. */
+function esRemoto(medio: string): boolean {
+  return /^(https?:)?\/\//i.test(medio) || /^data:/i.test(medio);
+}
+
+/** true si el medio se puede usar: URL remota o archivo presente en public/. */
+export function medioDisponible(medio: string): boolean {
+  if (!medio) return false;
+  if (esRemoto(medio)) return true;
+  return existsSync(join(PUBLIC_DIR, medio.replace(/^\/+/, '')));
+}
+
+/** true si la foto existe en public/ o es una URL remota de Cloudinary. */
 export function tieneImagen(imagen: string): boolean {
-  return existsSync(join(PUBLIC_DIR, imagen));
+  return medioDisponible(imagen);
 }
 
 /** Medios disponibles en orden (imagen principal + galeria). */
 export function mediosProducto(producto: Producto): string[] {
   const candidatas = [producto.imagen, ...(producto.galeria ?? [])];
-  return [...new Set(candidatas)].filter((medio) => Boolean(medio) && tieneImagen(medio));
+  return [...new Set(candidatas.filter(Boolean))].filter(medioDisponible);
 }
 
 /** true para videos admitidos por la galería. */

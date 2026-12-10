@@ -165,6 +165,18 @@ Los productos se guardan en `src/data/productos.json` y las categorías en
 `src/data/categorias.json`. Las imágenes y videos se gestionan con Cloudinary; no se deben subir
 secretos ni archivos multimedia pesados al repositorio.
 
+> [!IMPORTANT]
+> **Subir foto o video en `/admin/` no edita el código del sitio.** Decap crea un commit con la URL
+> de Cloudinary y GitHub Actions reconstruye la página. Si el panel dice **Saved** pero la web sigue
+> igual, abre la pestaña **Actions** del repositorio: casi siempre el job **Build** falló y la página
+> que ves sigue siendo la última versión publicada correctamente.
+
+La configuración de Cloudinary debe mantener `multiple: false`. Con `multiple: true`, Decap guarda
+la imagen principal como `["url"]` y el build falla con
+`TypeError [ERR_INVALID_ARG_TYPE]: The "path" argument must be of type string`. El cargador
+`src/lib/catalogo.ts` normaliza arrays y arrays anidados, pero la configuración correcta evita el
+problema desde el origen.
+
 ### 0.2 Base de conocimiento: errores frecuentes
 
 > [!CAUTION]
@@ -186,6 +198,8 @@ secretos ni archivos multimedia pesados al repositorio.
 | `Respuesta no JSON de GitHub` | Endpoint, Client ID o solicitud OAuth incorrectos | Confirmar el Client ID, el secreto de la misma OAuth App y la callback exacta. |
 | Callback no cierra la ventana | `ALLOWED_ORIGIN` no coincide | Debe ser exactamente `https://urbanbuhoprints.com`, sin `/` final. |
 | El panel guarda pero el sitio no cambia | GitHub Actions todavía está compilando | Revisar la acción de deploy y esperar a que termine; después limpiar caché con `Ctrl + F5`. |
+| El panel dice **Saved** con foto/video nuevo pero la web no cambia y Actions muestra rojo | Build fallido por una forma de datos inesperada (por ejemplo `imagen: ["url"]` o `galeria` con arrays anidados) | Abrir el job fallido, corregir `src/data/productos.json` a `imagen: "url"` y `galeria: ["url"]`, y mantener `multiple: false` en `config.yml`. |
+| `The "path" argument must be of type string. Received an instance of Array` | Decap guardó la imagen principal como array | Es el error anterior: revisar `media_library.config.multiple` y normalizar el producto afectado. |
 | Cloudinary no aparece | Configuración incorrecta en `public/admin/config.yml` | Verificar `cloud_name: dgfmwanp`, `api_key` y que el preset/biblioteca estén habilitados en Cloudinary. |
 
 #### Reglas de diagnóstico

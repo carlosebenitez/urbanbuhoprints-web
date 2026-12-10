@@ -10,7 +10,8 @@ media_library:
   config:
     cloud_name: dgfmwanp
     api_key: 617533281286148
-    multiple: true
+    # Debe quedar en false: con true, Decap guarda la imagen como ["url"] y rompe el build.
+    multiple: false
     default_transformations:
       - - fetch_format: auto
           quality: auto
@@ -41,6 +42,7 @@ collections:
                 widget: image
                 media_library:
                   config:
+                    multiple: false
                     default_transformations:
                       - - fetch_format: auto
                           quality: auto
