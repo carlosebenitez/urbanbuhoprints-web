@@ -10,6 +10,13 @@ desplegado automáticamente en GitHub Pages con dominio propio.
 - **Salida del build:** `dist/` (no se commitea)
 - **Administración:** `https://urbanbuhoprints.com/admin/`
 
+> [!WARNING]
+> ### ⚠️ HAY DOS DESPLIEGUES INDEPENDIENTES
+> **`git push` a GitHub NO publica el Worker de Cloudflare.** El sitio Astro se despliega solo con
+> GitHub Actions, pero el Worker OAuth (`cloudflare/urban-buho-admin-auth.js`) solo cambia cuando
+> entras a Cloudflare → **Edit code** → **Deploy** en **Production**. Si el login vuelve al inicio,
+> lo primero que debes revisar es que el Worker activo sea la versión nueva.
+
 ---
 
 ## Administración de catálogo
@@ -86,12 +93,23 @@ El código fuente está en `cloudflare/urban-buho-admin-auth.js`. Si se edita de
 4. Confirma el despliegue si Cloudflare lo solicita.
 5. Comprueba que el selector de Cloudflare muestre una nueva versión **Production / Active / Latest**.
 
-> [!IMPORTANT]
-> **GitHub y Cloudflare se despliegan por separado.** Actualizar o hacer `push` del archivo
-> `cloudflare/urban-buho-admin-auth.js` en GitHub **NO actualiza automáticamente el Worker activo**.
-> Después de cada cambio hay que abrir Cloudflare, entrar en **Edit code** y pulsar
-> **Deploy / Save and deploy** en **Production**. Si `/auth` todavía responde con una
-> redirección `302` directa a GitHub, Cloudflare sigue ejecutando una versión antigua.
+> [!WARNING]
+> ### ⚠️ GITHUB NO DESPLIEGA EL WORKER
+> **Actualizar o hacer `push` de `cloudflare/urban-buho-admin-auth.js` en GitHub NO actualiza
+> automáticamente el Worker activo.** Son dos despliegues separados: GitHub guarda el código y
+> Cloudflare ejecuta lo que se publicó con **Deploy**.
+>
+> Para publicar un cambio del Worker:
+>
+> 1. Abre Cloudflare → **Workers & Pages → urban-buho-admin-auth → Edit code**.
+> 2. Reemplaza todo el contenido con la versión del repositorio.
+> 3. Pulsa **Deploy** / **Save and deploy** en el entorno **Production**.
+> 4. Confirma que la versión quede **Active / Latest**.
+>
+> **Prueba rápida:** si `https://urban-buho-admin-auth.carlosebenitez.workers.dev/auth` responde con
+> una redirección `302` directa a GitHub, Cloudflare sigue ejecutando una versión antigua y el login
+> de Decap fallará.
+
 
 La versión activa debe contener el handshake de Decap:
 
@@ -149,6 +167,11 @@ secretos ni archivos multimedia pesados al repositorio.
 
 ### 0.2 Base de conocimiento: errores frecuentes
 
+> [!CAUTION]
+> **El error más común del panel es este:** el código nuevo está en GitHub pero Cloudflare sigue
+> ejecutando un Worker antiguo. Antes de tocar OAuth, Decap o GitHub, confirma que el Worker en
+> **Production** sea la última versión desplegada con **Deploy**.
+
 | Mensaje o síntoma | Causa probable | Solución |
 | --- | --- | --- |
 | Pantalla blanca en `/admin/` | CDN incorrecto o fallo de carga de Decap | Revisar `public/admin/index.html`, usar el CDN publicado de Decap y hacer recarga fuerte (`Ctrl + F5`). |
@@ -169,6 +192,8 @@ secretos ni archivos multimedia pesados al repositorio.
 
 - No compartir nunca `GITHUB_CLIENT_SECRET`.
 - No probar repetidamente el mismo callback: los códigos expiran y son de un solo uso.
+- **Regla de oro: `git push` no publica el Worker.** Después de cada cambio en
+  `cloudflare/urban-buho-admin-auth.js` hay que hacer **Deploy** en Cloudflare **Production**.
 - Antes de cambiar código, comprobar si el Worker está en **Production / Latest**.
 - Para verificar el despliegue real, abrir `/auth`: la respuesta activa debe mostrar `Conectando con
   GitHub...`; una respuesta `302` directa indica código antiguo.
