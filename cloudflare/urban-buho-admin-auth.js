@@ -43,25 +43,34 @@ export default {
         );
       }
 
-      const tokenResponse = await fetch(
-        GITHUB_ACCESS_TOKEN,
-        {
-          method: 'POST',
-          headers: {
-            Accept: 'application/json',
-            'Content-Type': 'application/json',
-            'User-Agent': 'urban-buho-admin-auth',
-          },
-          body: JSON.stringify({
-            client_id: clientId,
-            client_secret: clientSecret,
-            code,
-            redirect_uri: callback,
-          }),
-        },
-      );
+      let token;
 
-      const token = await tokenResponse.json();
+      try {
+        const tokenResponse = await fetch(
+          GITHUB_ACCESS_TOKEN,
+          {
+            method: 'POST',
+            headers: {
+              Accept: 'application/json',
+              'Content-Type': 'application/json',
+              'User-Agent': 'urban-buho-admin-auth',
+            },
+            body: JSON.stringify({
+              client_id: clientId,
+              client_secret: clientSecret,
+              code,
+              redirect_uri: callback,
+            }),
+          },
+        );
+
+        token = await tokenResponse.json();
+      } catch (error) {
+        return new Response(
+          `Error al comunicarse con GitHub: ${error instanceof Error ? error.message : 'respuesta inválida'}`,
+          { status: 502 },
+        );
+      }
 
       if (!token.access_token) {
         return new Response(
