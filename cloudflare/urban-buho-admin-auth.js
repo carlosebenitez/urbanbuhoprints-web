@@ -46,9 +46,26 @@ export default {
       const token = await tokenResponse.json();
       if (!token.access_token) return new Response('No fue posible autenticar con GitHub.', { status: 401 });
 
-      const cms = new URL(`${origin}/admin/`);
-      cms.hash = `authorization:github:success:${btoa(JSON.stringify({ token: token.access_token }))}`;
-      return Response.redirect(cms, 302);
+      const message = `authorization:github:success:${JSON.stringify({
+        token: token.access_token,
+        provider: 'github',
+      })}`;
+
+      const html = `<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8"><title>Authorization complete</title></head>
+  <body>
+    <p>Authorization complete. This window will close.</p>
+    <script>
+      window.opener.postMessage(${JSON.stringify(message)}, ${JSON.stringify(origin)});
+      window.close();
+    </script>
+  </body>
+</html>`;
+
+      return new Response(html, {
+        headers: { 'Content-Type': 'text/html; charset=UTF-8' },
+      });
     }
 
     return new Response('Not found', { status: 404 });
