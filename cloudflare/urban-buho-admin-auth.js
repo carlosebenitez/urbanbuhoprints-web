@@ -44,6 +44,7 @@ export default {
       }
 
       let token;
+      let tokenStatus = 0;
 
       try {
         const tokenResponse = await fetch(
@@ -64,7 +65,16 @@ export default {
           },
         );
 
-        token = await tokenResponse.json();
+        tokenStatus = tokenResponse.status;
+        const tokenText = await tokenResponse.text();
+        try {
+          token = JSON.parse(tokenText);
+        } catch {
+          return new Response(
+            `Respuesta no JSON de GitHub (HTTP ${tokenResponse.status}): ${tokenText.slice(0, 500)}`,
+            { status: 502 },
+          );
+        }
       } catch (error) {
         return new Response(
           `Error al comunicarse con GitHub: ${error instanceof Error ? error.message : 'respuesta inválida'}`,
@@ -74,11 +84,9 @@ export default {
 
       if (!token.access_token) {
         return new Response(
-          `No fue posible autenticar con GitHub: ${
-            token.error_description ||
-            token.error ||
-            'respuesta inválida'
-          }`,
+          `No fue posible autenticar con GitHub (HTTP ${
+            tokenStatus
+          }): ${JSON.stringify(token).slice(0, 500)}`,
           { status: 401 },
         );
       }
