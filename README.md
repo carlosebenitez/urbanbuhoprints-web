@@ -194,13 +194,16 @@ y arrays anidados, pero la configuración correcta evita selecciones múltiples 
 
 El sitio sirve las imágenes con la plantilla de Cloudinary `recorte_4_5_cb1cf8_644668`
 (`t_recorte_4_5_cb1cf8_644668,f_auto,q_auto`), que entrega todo en **4:5** y elimina las bandas. Los videos
-se sirven con `c_fill,ar_4:5,w_1080,f_auto,q_auto`. Si se cambia la plantilla en Cloudinary, hay que
-actualizar `PLANTILLA_IMAGEN` en `src/lib/catalogo.ts`.
+usan `c_fill,ar_4:5,w_1080,du_20`, salida **1080 × 1350 px**, **máximo 20 segundos** con `du_20`
+(recorte automático), logo **Urban Buho Prints** y `f_auto,q_auto`. El logo remoto `public/logo.png`
+se sirve en `https://urbanbuhoprints.com/logo.png`; su URL en base64 se pasa con `l_fetch`, y la capa
+usa `w_120`, `fl_layer_apply`, `g_north_east`, `x_24`, `y_24`. Si se cambia la plantilla, actualizar
+`PLANTILLA_IMAGEN` / `PLANTILLA_VIDEO` en `src/lib/catalogo.ts`.
 
 | Medio | Proporción | Tamaño recomendado |
 | --- | --- | --- |
 | Fotos | 4:5 | 1600 × 2000 px (mínimo 1000 × 1250) |
-| Videos | 4:5 | 1080 × 1350 px, MP4 H.264, 5–15 s, ≤ 30 MB |
+| Videos | 4:5 | 1080 × 1350 px, MP4 H.264, máx. 20 s en salida; Cloudinary recorta automáticamente, ≤ 30 MB |
 
 Las tarjetas del catálogo y del lookbook conservan la lámina editorial sobre la foto: franjas,
 número de pieza, categoría, material y precio. Ese tratamiento vive en

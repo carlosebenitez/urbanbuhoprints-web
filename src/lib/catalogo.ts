@@ -57,10 +57,19 @@ function aplanarTextos(valor: unknown, salida: string[] = []): string[] {
 /**
  * Transformación de Cloudinary para recortar a 4:5 sin bandas.
  * - Imágenes: plantilla creada en Cloudinary (`recorte_4_5_cb1cf8`).
- * - Videos: `c_fill` a 4:5 (la plantilla con nombre es solo para imágenes).
+ * - Videos: 4:5, 1080 px, máximo 20 s y logo Urban Buho Prints.
  */
 const PLANTILLA_IMAGEN = 't_recorte_4_5_cb1cf8_644668,f_auto,q_auto';
-const PLANTILLA_VIDEO = 'c_fill,ar_4:5,w_1080,f_auto,q_auto';
+
+/** Base64 URL de `https://urbanbuhoprints.com/logo.png` para la capa remota `l_fetch`. */
+const LOGO_URBAN_BUHO_FETCH = 'aHR0cHM6Ly91cmJhbmJ1aG9wcmludHMuY29tL2xvZ28ucG5n';
+
+const PLANTILLA_VIDEO = [
+  'c_fill,ar_4:5,w_1080,du_20',
+  `l_fetch:${LOGO_URBAN_BUHO_FETCH}/w_120`,
+  'fl_layer_apply,g_north_east,x_24,y_24',
+  'f_auto,q_auto',
+].join('/');
 const CLOUDINARY_URL =
   /^(https?:\/\/res\.cloudinary\.com\/[^/]+\/(image|video)\/upload\/)(?:[^/]+\/)?(v\d+\/.+)$/i;
 
