@@ -197,8 +197,9 @@ El sitio sirve las imágenes con la plantilla de Cloudinary `recorte_4_5_cb1cf8_
 usan `c_fill,ar_4:5,w_1080,du_20`, salida **1080 × 1350 px**, **máximo 20 segundos** con `du_20`
 (recorte automático), logo **Urban Buho Prints** y `f_auto,q_auto`. El logo remoto `public/logo.png`
 se sirve en `https://urbanbuhoprints.com/logo.png`; su URL en base64 se pasa con `l_fetch`, y la capa
-usa `w_120`, `fl_layer_apply`, `g_north_east`, `x_24`, `y_24`. Si se cambia la plantilla, actualizar
-`PLANTILLA_IMAGEN` / `PLANTILLA_VIDEO` en `src/lib/catalogo.ts`.
+usa `w_204` (logo **1.7×** respecto al `w_120` anterior), `fl_layer_apply`, `g_north_east`, `x_24`,
+`y_24`. Si se cambia la plantilla, actualizar `PLANTILLA_IMAGEN` / `PLANTILLA_VIDEO` en
+`src/lib/catalogo.ts`.
 
 | Medio | Proporción | Tamaño recomendado |
 | --- | --- | --- |

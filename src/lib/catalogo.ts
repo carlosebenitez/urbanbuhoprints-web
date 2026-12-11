@@ -66,7 +66,7 @@ const LOGO_URBAN_BUHO_FETCH = 'aHR0cHM6Ly91cmJhbmJ1aG9wcmludHMuY29tL2xvZ28ucG5n'
 
 const PLANTILLA_VIDEO = [
   'c_fill,ar_4:5,w_1080,du_20',
-  `l_fetch:${LOGO_URBAN_BUHO_FETCH}/w_120`,
+  `l_fetch:${LOGO_URBAN_BUHO_FETCH}/w_204`,
   'fl_layer_apply,g_north_east,x_24,y_24',
   'f_auto,q_auto',
 ].join('/');

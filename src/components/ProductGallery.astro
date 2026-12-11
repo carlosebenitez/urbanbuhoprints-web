@@ -107,16 +107,25 @@ const slides = Array.from({ length: cantidad }, (_, i) => i);
     let current = 0;
     let pointerStart = 0;
 
-    if (!track || count < 2) return;
+    if (!track || count < 1) return;
+
+    const pauseVideos = () => {
+      galeria.querySelectorAll<HTMLVideoElement>('video').forEach((video) => video.pause());
+    };
+
+    const playCurrentVideo = () => {
+      const slide = galeria.querySelector<HTMLElement>(`[data-slide="${current}"]`);
+      const video = slide?.querySelector<HTMLVideoElement>('video');
+      if (video) void video.play();
+    };
 
     const show = (index: number) => {
       current = (index + count) % count;
       track.style.transform = `translateX(-${current * 100}%)`;
       if (counter) counter.textContent = `${current + 1} / ${count}`;
       thumbs.forEach((thumb, i) => thumb.setAttribute('aria-pressed', String(i === current)));
-      galeria.querySelectorAll<HTMLVideoElement>('video').forEach((video) => {
-        if (!video.closest(`[data-slide="${current}"]`)) video.pause();
-      });
+      pauseVideos();
+      playCurrentVideo();
     };
 
     previous?.addEventListener('click', () => show(current - 1));
@@ -140,6 +149,8 @@ const slides = Array.from({ length: cantidad }, (_, i) => i);
       if (Math.abs(distance) < 40) return;
       show(current + (distance < 0 ? 1 : -1));
     });
+
+    show(0);
   });
 </script>
 
