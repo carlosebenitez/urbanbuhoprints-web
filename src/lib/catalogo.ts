@@ -9,6 +9,8 @@ export interface Producto {
   /** Posición en el catálogo; menor aparece primero. */
   orden?: number;
   material: string;
+  /** Condición o plazo de producción mostrado en la ficha. */
+  produccion: string;
   precioCop: number;
   imagen: string;
   /** Fotos o videos adicionales; pueden ser rutas locales en public/ o URLs de Cloudinary. */

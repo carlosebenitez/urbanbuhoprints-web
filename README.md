@@ -569,6 +569,7 @@ Roadmap de esta arquitectura:
   "categorias": ["Bolsos PETG", "Charms"],
   "orden": 1,
   "material": "PETG",
+  "produccion": "Bajo pedido · 3 a 7 días",
   "precioCop": 145000,
   "imagen": "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1796940974/buhobagOne.jpg",
   "galeria": ["https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1796941159/BuhoOne.webp"],
@@ -583,6 +584,7 @@ Roadmap de esta arquitectura:
 | `categorias` | string[] | una o varias categorías administradas. Cada una crea su botón de filtro y su bloque en `/productos/`. |
 | `orden` | number *(opcional)* | posición en el catálogo; menor aparece primero. Sin valor, va al final ordenado por nombre. |
 | `material` | string | texto libre (`PETG`, `PLA`, `PLA / PETG`...). |
+| `produccion` | string | texto editable por producto en **Producción**; valor inicial `Bajo pedido · 3 a 7 días`. |
 | `precioCop` | number | entero sin puntos ni símbolos; se formatea a COP en pantalla. |
 | `imagen` | string | URL de Cloudinary o ruta absoluta en `public/`, por ejemplo `/productos/bolso-01.webp`. |
 | `galeria` | string[] *(opcional)* | fotos o videos adicionales de la ficha, en orden. Solo se muestran los medios disponibles. |
@@ -600,7 +602,8 @@ Roadmap de esta arquitectura:
   La ficha muestra un carrusel con flechas, contador, miniaturas, teclado y swipe táctil.
 - También puedes agregar videos `.mp4`, `.webm` u `.ogg` en la misma galería:
   `"galeria": ["/productos/charm-buho-detalle.mp4"]`. El slider muestra controles de
-  reproducción, una miniatura identificada como video y pausa los videos que quedan fuera de vista.
+  reproducción, autoplay, una miniatura identificada como video; permanece reproduciendo hasta pausa
+  explícita o cambio a otra multimedia, sin pausar por scroll.
 - Con una sola foto real se muestra una imagen fija, sin controles de carrusel. Las rutas locales
   que no existan en `public/` se ignoran automáticamente; las URLs remotas se muestran.
 - La comprobación de archivos se hace con `process.cwd() + '/public'` en `src/lib/catalogo.ts`.
@@ -789,8 +792,8 @@ En el proveedor de `urbanbuhoprints.com`:
 
 1. En `/admin/`, abre **Productos** y pulsa **+ Producto**. El archivo se crea como
    `src/data/productos/<slug>.json` a partir del nombre.
-2. Completa categorías, orden, material, precio y descripción; sube la imagen principal y la galería
-   desde Cloudinary. Guarda con **Publish**.
+2. Completa categorías, orden, material, producción, precio y descripción; sube la imagen principal
+   y la galería desde Cloudinary. Guarda con **Publish**.
 3. Alternativa manual: crea el archivo JSON con la misma forma. `imagen` debe contener una URL
    de Cloudinary o una ruta `/productos/<archivo>`; si es local, copia el medio a `public/productos/`.
 4. Prueba en local:

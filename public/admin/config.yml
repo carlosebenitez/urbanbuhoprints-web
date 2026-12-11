@@ -61,6 +61,11 @@ collections:
         default: 99
         hint: Menor número aparece primero en la web.
       - { label: Material, name: material, widget: string }
+      - label: Producción
+        name: produccion
+        widget: string
+        default: Bajo pedido · 3 a 7 días
+        hint: Condición o plazo de producción mostrado en la ficha.
       - { label: Precio COP, name: precioCop, widget: number, value_type: int, min: 0 }
       - label: Imagen principal
         name: imagen
