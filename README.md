@@ -47,7 +47,7 @@ https://urban-buho-admin-auth.carlosebenitez.workers.dev/callback
 El catálogo vive en `src/data/productos/`, con **un archivo JSON por producto**: el nombre del
 archivo es el slug de la URL. Decap CMS lo administra como colección de carpeta, así que la lista
 del panel se puede buscar y filtrar por categoría, y al abrir una ficha solo se edita ese producto.
-Las categorías editables viven en `src/data/categorias.json`.
+Las categorías editables viven en `src/data/categorias/`.
 
 ### 0.1 Configuración completa del panel administrativo
 
@@ -164,7 +164,7 @@ No abras manualmente `/callback` ni reutilices un código OAuth: cada código es
 7. Espera a que GitHub Actions publique el sitio.
 
 Cada producto se guarda en su propio archivo dentro de `src/data/productos/` y las categorías en
-`src/data/categorias.json`. Las imágenes y videos se gestionan con Cloudinary; no se deben subir
+`src/data/categorias/`. Las imágenes y videos se gestionan con Cloudinary; no se deben subir
 secretos ni archivos multimedia pesados al repositorio.
 
 En **Productos**, la vista de la colección funciona como un administrador de fichas:
@@ -208,20 +208,18 @@ número de pieza, categoría, material y precio. Ese tratamiento vive en
 
 #### Categorías administrables y múltiples
 
-Las categorías se editan en la colección **Categorías** del panel (archivo
-`src/data/categorias.json`, con nombre y descripción). En cada producto, el campo **Categorías** es
-una selección múltiple que toma los nombres de esa lista: no permite escribir texto libre y una
-misma pieza puede pertenecer a varias categorías.
+Las categorías se editan en la colección **Categorías** del panel. Cada categoría es un archivo
+independiente en `src/data/categorias/<slug>.json` con `nombre`, `orden` y `descripcion`. El nombre
+del archivo es solo el slug del archivo; los productos se relacionan por el valor `nombre`. El panel
+permite crear categorías, buscar por nombre, ordenar y editar una ficha sin tocar las demás.
+**Orden** define su posición en el catálogo (menor primero).
 
-> [!IMPORTANT]
-> El archivo `categorias.json` debe tener raíz de objeto: `{ "categorias": [...] }`. Si queda como
-> array plano (`[...]`), Decap muestra la colección vacía y el selector de categorías del producto no
-> encuentra opciones. `src/lib/catalogo.ts` tolera ambos formatos para no romper el build, pero el
-> panel necesita el objeto.
-
-Los productos guardan `categorias: ["Bolsos PETG", "Charms"]`. Si renombras una categoría, actualiza
-también los productos que la usaban. `src/lib/catalogo.ts` sigue aceptando el formato antiguo
-`categoria: "..."` para no romper datos previos.
+En cada producto, el campo **Categorías** es una selección múltiple que toma los nombres disponibles:
+no permite escribir texto libre y una misma pieza puede pertenecer a varias categorías. Los productos
+guardan `categorias: ["Bolsos PETG", "Charms"]`. Si renombras una categoría, actualiza también los
+productos que la usaban. `src/lib/catalogo.ts` sigue aceptando el formato antiguo `categoria: "..."`
+para no romper datos previos. Una categoría nueva siempre puede elegirse; para añadir su chip de
+filtro en **Productos**, inclúyela también en `view_filters`.
 
 ### 0.2 Base de conocimiento: errores frecuentes
 
@@ -369,7 +367,7 @@ README.md                         este archivo
 
 src/
   data/productos/*.json           una ficha por producto (FUENTE DE VERDAD)
-  data/categorias.json            nombres y descripciones de las categorías editables
+  data/categorias/*.json          una ficha por categoría editable
   lib/catalogo.ts                 tipos, precios COP, WhatsApp, rutas
   layouts/BaseLayout.astro        head, SEO, Open Graph, header y footer
   components/ProductCard.astro    tarjeta reutilizable de producto
@@ -621,8 +619,7 @@ Roadmap de esta arquitectura:
 
 ### Categorías
 
-La lista se administra en **Categorías → Descripciones de categorías**
-(`src/data/categorias.json`). En cada producto, `categorias` guarda los nombres elegidos con el
+La lista se administra en **Categorías** (`src/data/categorias/`). En cada producto, `categorias` guarda los nombres elegidos con el
 selector múltiple del panel: no se escribe texto libre y un producto puede estar en varias
 categorías a la vez. Si falta una categoría, créala primero en la colección **Categorías** y luego
 márcala en los productos.

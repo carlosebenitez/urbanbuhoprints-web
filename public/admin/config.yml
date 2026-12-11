@@ -48,10 +48,9 @@ collections:
         name: categorias
         widget: relation
         collection: categorias
-        file: categorias
-        value_field: categorias.*.nombre
-        display_fields: [categorias.*.nombre]
-        search_fields: [categorias.*.nombre]
+        value_field: nombre
+        display_fields: [nombre]
+        search_fields: [nombre]
         multiple: true
         hint: Selecciona una o varias. La lista se administra en la colección Categorías.
       - label: Orden en el catálogo
@@ -86,17 +85,26 @@ collections:
 
   - name: categorias
     label: Categorías
-    description: Nombres y descripciones visibles en el catálogo.
-    files:
-      - file: src/data/categorias.json
-        label: Descripciones de categorías
-        name: categorias
-        fields:
-          - label: Categorías
-            name: categorias
-            widget: list
-            label_singular: Categoría
-            summary: '{{nombre}}'
-            fields:
-              - { label: Nombre, name: nombre, widget: string }
-              - { label: Descripción, name: descripcion, widget: text }
+    label_singular: Categoría
+    description: Una ficha por categoría. Busca por nombre y ordena el catálogo.
+    folder: src/data/categorias
+    create: true
+    extension: json
+    format: json
+    identifier_field: nombre
+    summary: '{{nombre}}'
+    sortable_fields:
+      - field: orden
+        label: Orden
+        default_sort: asc
+      - nombre
+    fields:
+      - { label: Nombre, name: nombre, widget: string }
+      - label: Orden
+        name: orden
+        widget: number
+        value_type: int
+        min: 1
+        default: 99
+        hint: Menor número aparece primero.
+      - { label: Descripción, name: descripcion, widget: text }

@@ -1,6 +1,5 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import categoriasJson from '../data/categorias.json';
 
 export interface Producto {
   slug: string;
@@ -105,18 +104,25 @@ export const productos: Producto[] = productosCrudos
 interface Categoria {
   nombre: string;
   descripcion: string;
+  /** Posición en el catálogo; menor aparece primero. */
+  orden?: number;
 }
 
 /**
- * Decap CMS necesita que la raíz sea `{ "categorias": [...] }`. Se tolera el formato
- * antiguo de array plano para no romper builds con datos previos.
+ * Cada categoría vive en su propio archivo (`src/data/categorias/<slug>.json`).
+ * El nombre del archivo no es la clave de relación: los productos guardan `nombre`.
  */
-const datosCategorias: unknown = categoriasJson;
-const listaCategorias: Categoria[] = Array.isArray(datosCategorias)
-  ? (datosCategorias as Categoria[])
-  : ((datosCategorias as { categorias?: Categoria[] }).categorias ?? []);
+const modulosCategorias = import.meta.glob<Categoria>('../data/categorias/*.json', {
+  eager: true,
+  import: 'default',
+});
 
-/** Categorías administradas, en el orden en que aparecen en categorias.json. */
+const listaCategorias: Categoria[] = Object.values(modulosCategorias).sort(
+  (a, b) => (a.orden ?? Number.MAX_SAFE_INTEGER) - (b.orden ?? Number.MAX_SAFE_INTEGER) ||
+    a.nombre.localeCompare(b.nombre, 'es'),
+);
+
+/** Categorías administradas, ordenadas por `orden` y luego por nombre. */
 export const categorias: string[] = listaCategorias.map((categoria) => categoria.nombre);
 
 export const descripcionesCategorias: Record<string, string> = Object.fromEntries(
