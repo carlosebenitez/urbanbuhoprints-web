@@ -604,11 +604,13 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
   .hero-media {
     display: flex;
     justify-content: flex-end;
+    min-width: 0;
   }
 
   .hero-carousel {
     position: relative;
     width: min(100%, 480px);
+    max-width: 100%;
     aspect-ratio: 1;
     overflow: hidden;
     border: 1px solid var(--line);
@@ -1768,7 +1770,11 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
   @media (max-width: 920px) {
     .hero-grid,
     .workshop-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-media {
+      justify-content: center;
     }
 
     .hero-poster {
@@ -1845,8 +1851,14 @@ const marquee = ['Bolsos PETG', 'Charms', 'Pines', 'Figuras', 'Moto // Resina', 
       gap: 1rem;
     }
 
-  .moto-foot .btn {
+    .moto-foot .btn {
       width: 100%;
+    }
+  }
+
+  @media (max-width: 340px) {
+    .hero h1 {
+      font-size: 2.9rem;
     }
   }
 </style>
