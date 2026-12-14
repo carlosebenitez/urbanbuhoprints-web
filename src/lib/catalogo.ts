@@ -20,6 +20,9 @@ export interface Producto {
 
 /** Forma cruda que puede dejar Decap CMS al guardar un producto. */
 type ProductoCrudo = Omit<Producto, 'imagen' | 'galeria' | 'categorias'> & {
+  /** Clave actual: es sinónimo de imagen para Decap y permite la miniatura en las tarjetas. */
+  photo?: unknown;
+  /** Compatibilidad con fichas antiguas guardadas como `imagen`. */
   imagen?: unknown;
   galeria?: unknown;
   categorias?: unknown;
@@ -87,7 +90,7 @@ export function medioOptimizado(medio: string): string {
 }
 
 function normalizarProducto(entrada: ProductoCrudo): Producto {
-  const imagenes = aplanarTextos(entrada.imagen).map(medioOptimizado);
+  const imagenes = aplanarTextos(entrada.photo ?? entrada.imagen).map(medioOptimizado);
   const galeria = aplanarTextos(entrada.galeria)
     .map(medioOptimizado)
     .filter((medio) => medio !== imagenes[0]);

@@ -68,8 +68,9 @@ collections:
         hint: Condición o plazo de producción mostrado en la ficha.
       - { label: Precio COP, name: precioCop, widget: number, value_type: int, min: 0 }
       - label: Imagen principal
-        name: imagen
+        name: photo
         widget: image
+        hint: Esta foto también aparece como miniatura en las tarjetas del panel.
         media_library:
           config:
             multiple: false

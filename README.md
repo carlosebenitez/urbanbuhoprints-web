@@ -175,6 +175,8 @@ En **Productos**, la vista de la colección funciona como un administrador de fi
 - **Ordenar** por orden del catálogo, nombre o precio.
 - **Paginar** el listado con **10**, **20** o **Todos**; el tamaño se recuerda en el navegador y
   debajo se muestran el rango visible, los números de página y las flechas anterior/siguiente.
+- **Vista de tarjetas**: el botón de cuadrícula muestra cada producto con su **foto principal**
+  (`photo`). La vista de lista sigue siendo la más compacta.
 - Abrir una ficha: el editor de la derecha muestra **solo ese producto**.
 
 La paginación del listado es una mejora del panel (`public/admin/pagination.js`, cargada desde
@@ -252,7 +254,7 @@ filtro en **Productos**, inclúyela también en `view_filters`.
 | `Respuesta no JSON de GitHub` | Endpoint, Client ID o solicitud OAuth incorrectos | Confirmar el Client ID, el secreto de la misma OAuth App y la callback exacta. |
 | Callback no cierra la ventana | `ALLOWED_ORIGIN` no coincide | Debe ser exactamente `https://urbanbuhoprints.com`, sin `/` final. |
 | El panel guarda pero el sitio no cambia | GitHub Actions todavía está compilando | Revisar la acción de deploy y esperar a que termine; después limpiar caché con `Ctrl + F5`. |
-| El panel confirma el guardado con foto/video nuevo pero la web no cambia y Actions muestra rojo | Build fallido por una forma de datos inesperada (por ejemplo `imagen: ["url"]` o `galeria` con arrays anidados) | Abrir el job fallido, corregir el archivo del producto en `src/data/productos/` a `imagen: "url"` y `galeria: ["url"]`, y mantener `multiple: false` en `config.yml`. |
+| El panel confirma el guardado con foto/video nuevo pero la web no cambia y Actions muestra rojo | Build fallido por una forma de datos inesperada (por ejemplo `photo: ["url"]` o `galeria` con arrays anidados) | Abrir el job fallido, corregir el archivo del producto en `src/data/productos/` a `photo: "url"` y `galeria: ["url"]`, y mantener `multiple: false` en `config.yml`. |
 | `The "path" argument must be of type string. Received an instance of Array` | Decap guardó la imagen principal como array | Es el error anterior: revisar `media_library.config.multiple` y normalizar el producto afectado. |
 | Cloudinary no aparece | Configuración incorrecta en `public/admin/config.yml` | Verificar `cloud_name: dgfmwanp`, `api_key` y que el preset/biblioteca estén habilitados en Cloudinary. |
 
@@ -577,7 +579,7 @@ Roadmap de esta arquitectura:
   "material": "PETG",
   "produccion": "Bajo pedido · 3 a 7 días",
   "precioCop": 145000,
-  "imagen": "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1796940974/buhobagOne.jpg",
+  "photo": "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1796940974/buhobagOne.jpg",
   "galeria": ["https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1796941159/BuhoOne.webp"],
   "descripcion": "Estructura rígida impresa en PETG con acabado texturizado y herrajes reforzados."
 }
@@ -592,7 +594,7 @@ Roadmap de esta arquitectura:
 | `material` | string | texto libre (`PETG`, `PLA`, `PLA / PETG`...). |
 | `produccion` | string | texto editable por producto en **Producción**; valor inicial `Bajo pedido · 3 a 7 días`. |
 | `precioCop` | number | entero sin puntos ni símbolos; se formatea a COP en pantalla. |
-| `imagen` | string | URL de Cloudinary o ruta absoluta en `public/`, por ejemplo `/productos/bolso-01.webp`. |
+| `photo` | string | URL de Cloudinary o ruta absoluta en `public/`, por ejemplo `/productos/bolso-01.webp`. La clave se llama `photo` (no `imagen`) porque Decap solo usa como miniatura de tarjeta un campo con nombre reconocido: `image`, `photo`, `thumbnail`, `cover`, `picture`, etc. En el panel la etiqueta sigue siendo **Imagen principal**. |
 | `galeria` | string[] *(opcional)* | fotos o videos adicionales de la ficha, en orden. Solo se muestran los medios disponibles. |
 | `descripcion` | string | se usa en la tarjeta y en la ficha; también alimenta el JSON-LD. |
 
@@ -603,7 +605,7 @@ Roadmap de esta arquitectura:
 - Formatos recomendados: **WebP** o JPG, verticales (4:5), ~1000×1250 px, < 200 KB.
 - Si no hay fotos disponibles, la ficha muestra automáticamente **tres láminas tipográficas
   dummy** navegables (CSS puro, sin imágenes reales); el catálogo nunca queda con huecos rotos.
-- `imagen` cuenta como la primera foto. Para agregar una segunda o tercera agrega
+- `photo` cuenta como la primera foto. Para agregar una segunda o tercera agrega
   `"galeria": ["/productos/bolso-01-b.webp", "/productos/bolso-01-c.webp"]`.
   La ficha muestra un carrusel con flechas, contador, miniaturas, teclado y swipe táctil.
 - También puedes agregar videos `.mp4`, `.webm` u `.ogg` en la misma galería:
@@ -800,7 +802,7 @@ En el proveedor de `urbanbuhoprints.com`:
    `src/data/productos/<slug>.json` a partir del nombre.
 2. Completa categorías, orden, material, producción, precio y descripción; sube la imagen principal
    y la galería desde Cloudinary. Guarda con **Publish**.
-3. Alternativa manual: crea el archivo JSON con la misma forma. `imagen` debe contener una URL
+3. Alternativa manual: crea el archivo JSON con la misma forma. `photo` debe contener una URL
    de Cloudinary o una ruta `/productos/<archivo>`; si es local, copia el medio a `public/productos/`.
 4. Prueba en local:
 
@@ -831,7 +833,7 @@ En el proveedor de `urbanbuhoprints.com`:
 | `npm install` pasa pero `astro build` falla con error de versión de Node | Astro 7 exige Node ≥ 22.23.4 y el runner usa Node 20 | en el workflow poner `node-version: "24"` (o ≥ 22.23.4) |
 | Deploy falla en `Verify custom domain file` | falta `public/CNAME` en el build | restaurar `public/CNAME` con `urbanbuhoprints.com` |
 | El sitio abre en `carlosebenitez.github.io/...` en vez del dominio | Pages sin Custom domain o CNAME ausente del artefacto | revisar Settings → Pages y `public/CNAME` |
-| Imágenes rotas | `imagen` no contiene una URL remota ni una ruta local existente en `public/`; las imágenes `imagen: ["url"]` se normalizan | corregir la URL o la ruta y verificar que una ruta local exista con el mismo nombre |
+| Imágenes rotas | `photo` no contiene una URL remota ni una ruta local existente en `public/`; las imágenes `photo: ["url"]` antiguas se normalizan | corregir la URL o la ruta y verificar que una ruta local exista con el mismo nombre |
 | 404 al entrar directo a `/productos/<slug>/` | se publicó con otro `base` o desde una rama | confirmar `site` sin `base`, Source = GitHub Actions y rama `main` |
 | CSS no carga tras el deploy | rutas absolutas con `base` mal configurado | dejar `base` sin definir para dominio propio en la raíz |
 | El certificado HTTPS no aparece | DNS aún propagando | esperar y volver a **Enforce HTTPS** en Settings → Pages |

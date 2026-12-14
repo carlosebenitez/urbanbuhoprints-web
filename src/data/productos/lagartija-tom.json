@@ -7,9 +7,7 @@
   "material": "PLA",
   "produccion": "Bajo pedido · 3 a 7 días",
   "precioCop": 18000,
-  "imagen": [
-    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1796910006/WhatsApp_Image_2026-12-09_at_23.09.47_1.jpg"
-  ],
+  "photo": "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1796910006/WhatsApp_Image_2026-12-09_at_23.09.47_1.jpg",
   "galeria": [
     "https://res.cloudinary.com/dgfmwanp/video/upload/c_limit,f_auto,q_auto,w_1600/v1796928214/WhatsApp_Video_2026-12-09_at_23.10.54.mp4",
     "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1796910006/WhatsApp_Image_2026-12-09_at_23.09.47_1.jpg",
