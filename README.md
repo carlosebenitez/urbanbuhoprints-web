@@ -173,7 +173,13 @@ En **Productos**, la vista de la colección funciona como un administrador de fi
 - **Filtrar** con los botones de categoría (Bolsos PETG, Charms, Figuras, Calcas, Mecatrónica,
   Aesthetic Fidgets).
 - **Ordenar** por orden del catálogo, nombre o precio.
+- **Paginar** el listado con **10**, **20** o **Todos**; el tamaño se recuerda en el navegador y
+  debajo se muestran el rango visible, los números de página y las flechas anterior/siguiente.
 - Abrir una ficha: el editor de la derecha muestra **solo ese producto**.
+
+La paginación del listado es una mejora del panel (`public/admin/pagination.js`, cargada desde
+`public/admin/index.html`), porque Decap CMS no expone esta opción en `config.yml`. Solo actúa en
+`#/collections/productos` y se oculta en las demás colecciones.
 
 El campo **Orden en el catálogo** define la posición en la web (menor primero). El `slug` de la URL
 es el nombre del archivo: se genera al crear el producto y no cambia al renombrarlo. Si agregas una
