@@ -7,6 +7,10 @@
   "material": "PETG",
   "produccion": "Bajo pedido · 3 a 7 días",
   "precioCop": 165000,
-  "photo": "/productos/bolso-02.webp",
-  "descripcion": "Volumen orgánico de una sola pieza, bisagra impresa y espacio interior para smartphones de gran formato."
+  "photo": "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797270087/2d7a139719048e15.webp",
+  "galeria": [
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797270123/6f63b7ec4e149573.webp",
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797270144/56f1cdd0-8d21-11f0-b1c5-99bfbfc8dee2.webp"
+  ],
+  "descripcion": "Diseño escultural de una sola pieza fabricado en PETG duradero. Combina relieves clásicos con una bisagra impresa integrada, asa ergonómica y correas intercambiables de perlas y cadena. Ligero, resistente y con capacidad perfecta para smartphones grandes y tus esenciales diarios."
 }
