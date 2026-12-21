@@ -46,13 +46,15 @@ const datosEstructurados = {
   category: producto.categorias.join(', '),
   material: producto.material,
   brand: { '@type': 'Brand', name: 'Urban Buho Prints' },
-  offers: {
-    '@type': 'Offer',
-    price: producto.precioCop,
-    priceCurrency: 'COP',
-    availability: 'https://schema.org/InStock',
-    url,
-  },
+  ...(producto.precioCop > 0 && {
+    offers: {
+      '@type': 'Offer',
+      price: producto.precioCop,
+      priceCurrency: 'COP',
+      availability: 'https://schema.org/InStock',
+      url,
+    },
+  }),
 };
 ---
 

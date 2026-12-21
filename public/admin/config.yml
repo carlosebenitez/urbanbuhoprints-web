@@ -67,7 +67,12 @@ collections:
         widget: string
         default: Bajo pedido · 3 a 7 días
         hint: Condición o plazo de producción mostrado en la ficha.
-      - { label: Precio COP, name: precioCop, widget: number, value_type: int, min: 0 }
+      - label: Precio COP
+        name: precioCop
+        widget: number
+        value_type: int
+        min: 0
+        hint: Usa 0 para mostrar «Precio a convenir» en la web.
       - label: Imagen principal
         name: photo
         widget: image

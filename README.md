@@ -595,7 +595,7 @@ Roadmap de esta arquitectura:
 | `orden` | number *(opcional)* | posición en el catálogo; menor aparece primero. Sin valor, va al final ordenado por nombre. |
 | `material` | string | texto libre (`PETG`, `PLA`, `PLA / PETG`...). |
 | `produccion` | string | texto editable por producto en **Producción**; valor inicial `Bajo pedido · 3 a 7 días`. |
-| `precioCop` | number | entero sin puntos ni símbolos; se formatea a COP en pantalla. |
+| `precioCop` | number | entero sin puntos ni símbolos; se formatea a COP en pantalla. Con `0` se muestra «Precio a convenir». |
 | `photo` | string | URL de Cloudinary o ruta absoluta en `public/`, por ejemplo `/productos/bolso-01.webp`. La clave se llama `photo` (no `imagen`) porque Decap solo usa como miniatura de tarjeta un campo con nombre reconocido: `image`, `photo`, `thumbnail`, `cover`, `picture`, etc. En el panel la etiqueta sigue siendo **Imagen principal**. |
 | `galeria` | string[] *(opcional)* | fotos o videos adicionales de la ficha, en orden. Solo se muestran los medios disponibles. |
 | `descripcion` | string | se usa en la tarjeta y en la ficha; también alimenta el JSON-LD. |

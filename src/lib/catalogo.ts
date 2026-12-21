@@ -197,6 +197,7 @@ export function contarCategoria(categoria: string): number {
 }
 
 export function formatearPrecio(valor: number): string {
+  if (!Number.isFinite(valor) || valor <= 0) return 'Precio a convenir';
   return new Intl.NumberFormat('es-CO', {
     style: 'currency',
     currency: 'COP',
