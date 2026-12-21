@@ -1,5 +1,5 @@
 {
-  "nombre": "Charm Búho Urbano",
+  "nombre": "Charm Labial Drago",
   "categorias": [
     "Charms"
   ],
@@ -7,6 +7,11 @@
   "material": "PLA / PETG",
   "produccion": "Bajo pedido · 3 a 7 días",
   "precioCop": 18000,
-  "photo": "/productos/charm-buho.webp",
-  "descripcion": "Dije ligero para bolsos, llaves o cremalleras, con argolla metálica y acabado mate."
+  "photo": "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797895972/2025-07-21_3baa0f42167918.webp",
+  "galeria": [
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797895982/2025-07-22_a380df4f7ed188.webp",
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797895976/2025-07-21_80fbda608d6ac8.webp",
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797895972/2025-07-21_3baa0f42167918.webp"
+  ],
+  "descripcion": "Dije ligero para bolsos, llaves o cremalleras, con argolla metálica y acabado mixto, te perm,ite llevar tu labial o como contenedor a todas partes con tu bolso o llaves."
 }
