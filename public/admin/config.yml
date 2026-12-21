@@ -42,6 +42,7 @@ collections:
       - { label: Calcas, field: categorias, pattern: Calcas }
       - { label: Mecatrónica, field: categorias, pattern: Mecatrónica }
       - { label: Aesthetic Fidgets, field: categorias, pattern: 'Aesthetic Fidgets' }
+      - { label: Artesania Urbana, field: categorias, pattern: 'Artesania Urbana' }
     fields:
       - { label: Nombre, name: nombre, widget: string }
       - label: Categorías

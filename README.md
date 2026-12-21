@@ -171,7 +171,7 @@ En **Productos**, la vista de la colección funciona como un administrador de fi
 
 - **Buscar** por nombre, categoría, material o cualquier texto guardado en la ficha.
 - **Filtrar** con los botones de categoría (Bolsos PETG, Charms, Figuras, Calcas, Mecatrónica,
-  Aesthetic Fidgets).
+  Aesthetic Fidgets, Artesania Urbana).
 - **Ordenar** por orden del catálogo, nombre o precio.
 - **Paginar** el listado con **10**, **20** o **Todos**; el tamaño se recuerda en el navegador y
   debajo se muestran el rango visible, los números de página y las flechas anterior/siguiente.
@@ -230,8 +230,10 @@ En cada producto, el campo **Categorías** es una selección múltiple que toma 
 no permite escribir texto libre y una misma pieza puede pertenecer a varias categorías. Los productos
 guardan `categorias: ["Bolsos PETG", "Charms"]`. Si renombras una categoría, actualiza también los
 productos que la usaban. `src/lib/catalogo.ts` sigue aceptando el formato antiguo `categoria: "..."`
-para no romper datos previos. Una categoría nueva siempre puede elegirse; para añadir su chip de
-filtro en **Productos**, inclúyela también en `view_filters`.
+para no romper datos previos. Una categoría nueva se puede elegir en los productos después de
+recargar `/admin/` (`Ctrl + F5`), porque el panel carga las categorías al abrirse. Para añadir su
+chip de filtro en la lista de **Productos**, inclúyela también en `view_filters` de
+`public/admin/config.yml`.
 
 ### 0.2 Base de conocimiento: errores frecuentes
 
