@@ -1,0 +1,17 @@
+{
+  "nombre": "Organizador Urban Ele",
+  "categorias": [
+    "Artesania Urbana"
+  ],
+  "orden": 99,
+  "material": "PLA - Madera",
+  "produccion": "Bajo pedido · 3 a 7 días",
+  "precioCop": 60000,
+  "photo": "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797912665/Gemini_Generated_Image_b84fc67e9242fd44_1.jpg",
+  "galeria": [
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797912665/Gemini_Generated_Image_b84fc67e9242fd44_1.jpg",
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797912665/Gemini_Generated_Image_b84fc67e9242fd44.jpg",
+    "https://res.cloudinary.com/dgfmwanp/video/upload/c_limit,f_auto,q_auto,w_1600/v1797912665/WhatsApp_Video_2026-12-21_at_21.44.49.mp4"
+  ],
+  "descripcion": "Útil en el día a día, práctico para tener tus piezas a la vista y lo suficientemente sofisticado para elevar cualquier tocador o escritorio. Sus dedos sostienen anillos y cadenas sin enredos, mientras los pétalos de la base organizan aretes pequeños y piezas de uso diario sobre una rodaja de madera cálida (se vende por separado)."
+}
