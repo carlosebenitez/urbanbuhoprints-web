@@ -1,12 +1,17 @@
 {
-  "nombre": "Figura Articulada Búho",
+  "nombre": "Pink Panter Rose",
   "categorias": [
     "Figuras"
   ],
   "orden": 5,
   "material": "PLA",
-  "produccion": "Bajo pedido · 3 a 7 días",
-  "precioCop": 48000,
-  "photo": "/productos/figura-buho.webp",
-  "descripcion": "Pieza articulada impresa en ensamble, con movimiento fluido y acabado limpio sin soportes visibles."
+  "produccion": "Bajo pedido · 3 días",
+  "precioCop": 15000,
+  "photo": "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797897503/WhatsApp_Image_2026-12-20_at_21.38.56.jpg",
+  "galeria": [
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797897514/96dc918e-435e-4f73-a213-6c12e3c0d6a3.jpg",
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797897503/WhatsApp_Image_2026-12-20_at_21.38.56.jpg",
+    "https://res.cloudinary.com/dgfmwanp/video/upload/c_limit,f_auto,q_auto,w_1600/v1797897508/WhatsApp_Video_2026-12-18_at_23.56.46.mp4"
+  ],
+  "descripcion": "Divertida pieza impresa en ensamble, con movimiento fluido, ideal para tu moto o escritorio, es un buen detalle."
 }
