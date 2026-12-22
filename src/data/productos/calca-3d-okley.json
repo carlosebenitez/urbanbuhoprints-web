@@ -4,9 +4,14 @@
     "Calcas"
   ],
   "orden": 8,
-  "material": "Resina",
-  "produccion": "Bajo pedido · 3 a 7 días",
-  "precioCop": 35000,
-  "photo": "/productos/calca-okley.webp",
-  "descripcion": "Calca 3D en resina para personalizar tu motocicleta Okley. Precio provisional, sujeto a diseño y medida."
+  "material": "Impresion + Resina",
+  "produccion": "Bajo pedido · 3 días",
+  "precioCop": 0,
+  "photo": "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797909732/Gemini_Generated_Image_0a99d226abfb6483_2.jpg",
+  "galeria": [
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797909732/Gemini_Generated_Image_0a99d226abfb6483.jpg",
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797909732/Gemini_Generated_Image_0a99d226abfb6483_1.jpg",
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797909732/Gemini_Generated_Image_0a99d226abfb6483_3.jpg"
+  ],
+  "descripcion": "Calca 3D Okley en resina para personalizar tu motocicleta. Precio a convenir segun volumen, sujeto a diseño y medida, (4.5 cms)"
 }
