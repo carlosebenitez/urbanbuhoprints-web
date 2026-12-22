@@ -5,6 +5,12 @@ backend:
   base_url: https://urban-buho-admin-auth.carlosebenitez.workers.dev
   auth_endpoint: /auth
 
+# Los archivos nuevos usan el mismo slug ASCII que la URL pública.
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: '-'
+
 media_library:
   name: cloudinary
   config:
@@ -22,7 +28,7 @@ collections:
   - name: productos
     label: Productos
     label_singular: Producto
-    description: Una ficha por producto. Para una pieza nueva usa «Nuevo producto»; no dupliques nombres ni cambies el archivo. La URL pública se genera con el nombre. Busca por nombre o filtra por categoría.
+    description: Una ficha por producto. Para una pieza nueva usa «Nuevo producto»; no repitas nombres. La URL pública y el archivo se generan con el nombre y se mantienen sincronizados. Busca por nombre o filtra por categoría.
     folder: src/data/productos
     create: true
     extension: json
@@ -47,7 +53,7 @@ collections:
       - label: Nombre
         name: nombre
         widget: string
-        hint: La URL pública se genera con este nombre. No repitas nombres de productos. Si lo cambias, la URL anterior redirige a la nueva.
+        hint: La URL pública, la ruta del archivo y la dirección de esta ficha en el panel se generan con este nombre y se mantienen sincronizadas. No repitas nombres de productos. Si lo cambias, la URL anterior redirige a la nueva.
       - label: Categorías
         name: categorias
         widget: relation

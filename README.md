@@ -44,8 +44,9 @@ La aplicación OAuth de GitHub debe usar como callback:
 https://urban-buho-admin-auth.carlosebenitez.workers.dev/callback
 ```
 
-El catálogo vive en `src/data/productos/`, con **un archivo JSON por producto**: el nombre del
-archivo es el slug de la URL. Decap CMS lo administra como colección de carpeta, así que la lista
+El catálogo vive en `src/data/productos/`, con **un archivo JSON por producto**. El nombre del
+archivo y la URL pública se derivan del campo `nombre`, y el workflow de publicación los mantiene
+sincronizados automáticamente. Decap CMS lo administra como colección de carpeta, así que la lista
 del panel se puede buscar y filtrar por categoría, y al abrir una ficha solo se edita ese producto.
 Las categorías editables viven en `src/data/categorias/`.
 
@@ -193,23 +194,37 @@ La URL pública de cada producto se genera a partir del campo **Nombre** (`/prod
 en minúsculas, sin tildes ni signos y con guiones). Por eso, si corriges o cambias el nombre de una
 ficha existente, la web publica la nueva URL y las tarjetas apuntan automáticamente a ella.
 
-- El nombre del archivo JSON es solo el identificador interno estable de la ficha en Decap CMS.
-  **No renombres archivos de producto** si ya existen en el panel: cambia únicamente el campo
-  **Nombre**. Así una pestaña antigua del panel no puede recrear una ficha duplicada.
-- Si el archivo conserva un nombre anterior (como `figura-articulada-buho.json` para Pink Panter
-  Rose), su URL antigua redirige automáticamente a la URL canónica actual.
-- Si algún día renombras un archivo manualmente, declara el alias en
-  `src/data/redirecciones-productos.json` (`"url-anterior": "archivo-producto-sin-extension"`).
+Decap CMS usa el nombre del archivo JSON como identificador de la ficha en el panel
+(`/admin/#/collections/productos/entries/<slug>`). Por eso el archivo también debe llamarse igual
+que el slug público:
+
+- Antes del build, el workflow ejecuta `scripts/sincronizar-productos.mjs`. Si el campo **Nombre**
+  no coincide con el nombre del archivo, lo renombra a `src/data/productos/<slug>.json` y hace
+  commit del cambio. Así la dirección de la ficha en el panel y la URL pública siempre coinciden.
+- Cada nombre anterior queda como alias en `src/data/redirecciones-productos.json`
+  (`"url-anterior": "slug-actual"`). Las URLs antiguas redirigen a la URL canónica y no aparecen en
+  el sitemap.
+- Si una pestaña antigua del panel vuelve a crear el archivo con un nombre anterior, el
+  sincronizador lo reconoce porque ese nombre ya es un alias: conserva la versión modificada más
+  recientemente en el archivo canónico, elimina el duplicado y publica todo en el mismo despliegue.
+  Aun así, después de cambiar el nombre de un producto conviene recargar `/admin/` con **Ctrl + F5**.
+- Si dos productos **distintos** usan el mismo nombre, el sincronizador no adivina: detiene el
+  proceso con un mensaje claro. En ese caso deja una sola ficha para ese producto.
 - Las redirecciones son páginas estáticas con `meta refresh` y `canonical` que Astro genera desde
-  `astro.config.mjs`; no aparecen en el sitemap.
+  `astro.config.mjs`.
 - Para crear una pieza nueva usa siempre **+ Producto** (o **Nuevo producto**) en el panel. No
   reemplaces ni dupliques una ficha existente con el mismo nombre.
+- La configuración global `slug` de Decap usa `encoding: ascii`, `clean_accents: true` y
+  `sanitize_replacement: '-'` para que los archivos nuevos se creen con el mismo formato canónico.
 
-El build incluye dos controles automáticos:
+El flujo de publicación incluye tres controles automáticos:
 
-1. `scripts/validar-catalogo.mjs` (antes del build y en `npm run check`): valida el JSON, los campos
+1. `scripts/sincronizar-productos.mjs` (primer paso del workflow): renombra archivos cuyo nombre no
+   coincide con el slug del producto, actualiza alias y consolida una pestaña antigua que haya
+   recreado un alias.
+2. `scripts/validar-catalogo.mjs` (antes del build y en `npm run check`): valida el JSON, los campos
    obligatorios, que las categorías existan y que no haya nombres, URLs ni redirecciones duplicadas.
-2. `scripts/verificar-build.mjs` (después del build): comprueba que todas las páginas canónicas
+3. `scripts/verificar-build.mjs` (después del build): comprueba que todas las páginas canónicas
    existan, que cada redirección apunte a su destino y que no queden enlaces internos rotos.
 
 > [!IMPORTANT]
@@ -404,13 +419,14 @@ tsconfig.json                     TypeScript en modo strictest
 README.md                         este archivo
 
 scripts/
+  sincronizar-productos.mjs       sincroniza nombre de archivo y slug público; consolida alias
   validar-catalogo.mjs            control previo al build (datos, slugs, redirecciones)
   verificar-build.mjs             control posterior al build (páginas y enlaces)
 
 src/
   data/productos/*.json           una ficha por producto (FUENTE DE VERDAD)
   data/categorias/*.json          una ficha por categoría editable
-  data/redirecciones-productos.json  alias de URLs anteriores -> archivo de producto
+  data/redirecciones-productos.json  alias de URLs anteriores -> slug canónico actual
   lib/catalogo.ts                 tipos, precios COP, WhatsApp, rutas
   lib/slug-producto.mjs           regla única para derivar la URL del nombre
   layouts/BaseLayout.astro        head, SEO, Open Graph, header y footer
@@ -564,8 +580,9 @@ móvil a 1, sin desplazamiento.
 ## 5. Catálogo: `src/data/productos/`
 
 Cada producto es un archivo independiente: `src/data/productos/<slug>.json`. El nombre del archivo
-define la URL `/productos/<slug>/`. Toda la tienda se administra desde el panel; no hay que tocar
-componentes para agregar piezas.
+se sincroniza con el campo `nombre` y define tanto la URL `/productos/<slug>/` como la dirección de
+la ficha en el panel. Toda la tienda se administra desde el panel; no hay que tocar componentes para
+agregar piezas.
 
 ### 5.1 Arquitectura comercial
 
@@ -619,7 +636,7 @@ Roadmap de esta arquitectura:
 
 | Campo | Tipo | Reglas |
 | --- | --- | --- |
-| `slug` | nombre del archivo | define la URL `/productos/<slug>/`. Único, sin espacios ni tildes. Se genera al crear el producto; no se edita en el panel. |
+| `slug` | nombre del archivo | define la URL `/productos/<slug>/` y la ruta de la ficha en `/admin/`. Se deriva de `nombre` (minúsculas, sin tildes, con guiones) y el workflow lo mantiene sincronizado; no se edita en el panel. |
 | `nombre` | string | título visible y usado en el mensaje de WhatsApp. |
 | `categorias` | string[] | una o varias categorías administradas. Cada una crea su botón de filtro y su bloque en `/productos/`. |
 | `orden` | number *(opcional)* | posición en el catálogo; menor aparece primero. Sin valor, va al final ordenado por nombre. |
@@ -712,7 +729,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -726,6 +743,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       # Astro 7 exige Node >= 22.23.4. Node 24 es la LTS actual.
       - name: Setup Node.js
@@ -733,6 +752,34 @@ jobs:
         with:
           node-version: "24"
           cache: "npm"
+
+      # Mantiene el nombre de archivo igual al slug público y consolida una
+      # pestaña antigua del panel si vuelve a crear un archivo ya renombrado.
+      - name: Normalize product filenames
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            node scripts/sincronizar-productos.mjs
+            if git diff --quiet -- src/data/productos src/data/redirecciones-productos.json \
+              && [ -z "$(git ls-files --others --exclude-standard src/data/productos)" ]; then
+              echo "Product files already normalized."
+              exit 0
+            fi
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A src/data/productos src/data/redirecciones-productos.json
+            git commit -m "Normaliza nombres de archivo de productos"
+            if git push origin HEAD:main; then
+              echo "Normalization commit pushed."
+              exit 0
+            fi
+            echo "Push rejected; rebasing and retrying..."
+            git fetch origin main
+            git rebase origin/main
+          done
+          echo "Could not push normalized product files." >&2
+          exit 1
 
       - name: Install dependencies
         run: npm ci
@@ -763,7 +810,8 @@ jobs:
 Qué hace cada parte:
 
 - **Triggers:** cada push a `main` y ejecución manual desde **Actions → Run workflow**.
-- **Permisos:** `pages: write` e `id-token: write` son obligatorios para el deploy oficial de Pages.
+- **Permisos:** `contents: write` permite al workflow hacer el commit de normalización de nombres de archivo; `pages: write` e `id-token: write` son obligatorios para el deploy oficial de Pages.
+- **`Normalize product filenames`:** ejecuta `scripts/sincronizar-productos.mjs`. Si hay archivos por renombrar o un alias recreado por una pestaña antigua, hace commit y push a `main`. Si otro push llegó antes, se coloca sobre el último `main` y repite la normalización. El build usa ya los archivos normalizados. El push con `GITHUB_TOKEN` no dispara otro workflow.
 - **Concurrency:** agrupa los deploys en `pages` y no cancela uno en curso, para no dejar el sitio a medias.
 - **`Setup Node.js` con `node-version: "24"`:** Astro 7 exige Node ≥ 22.23.4. Con Node 20 el
   `npm install` pasa pero `astro build` falla. `cache: "npm"` usa `package-lock.json`.
@@ -831,8 +879,9 @@ En el proveedor de `urbanbuhoprints.com`:
 ## 10. Flujo diario (agregar un producto)
 
 1. En `/admin/`, abre **Productos** y pulsa **+ Producto**. El archivo se crea como
-   `src/data/productos/<slug>.json` a partir del nombre y la URL pública también se deriva del
-   nombre. No edites una ficha existente para intentar crear un producto nuevo.
+   `src/data/productos/<slug>.json` a partir del nombre; si editas una ficha existente, el workflow
+   renombra el archivo automáticamente cuando cambia el campo **Nombre**. No edites una ficha
+   existente para intentar crear un producto nuevo ni repitas nombres de productos.
 2. Completa categorías, orden, material, producción, precio y descripción; sube la imagen principal
    y la galería desde Cloudinary. Guarda con **Publish**.
 3. Alternativa manual: crea el archivo JSON con la misma forma. `photo` debe contener una URL
@@ -868,8 +917,8 @@ En el proveedor de `urbanbuhoprints.com`:
 | El sitio abre en `carlosebenitez.github.io/...` en vez del dominio | Pages sin Custom domain o CNAME ausente del artefacto | revisar Settings → Pages y `public/CNAME` |
 | Imágenes rotas | `photo` no contiene una URL remota ni una ruta local existente en `public/`; las imágenes `photo: ["url"]` antiguas se normalizan | corregir la URL o la ruta y verificar que una ruta local exista con el mismo nombre |
 | 404 al entrar directo a `/productos/<slug>/` | se publicó con otro `base` o desde una rama | confirmar `site` sin `base`, Source = GitHub Actions y rama `main` |
-| Cambié el nombre de un producto y la URL antigua no tiene contenido | la URL se deriva del nombre; una URL histórica sin alias manual | verificar el nombre en la ficha y añadir el alias en `src/data/redirecciones-productos.json` si el archivo fue renombrado; el build valida las redirecciones |
-| Los cambios de un producto no aparecen en la web y Actions falla por URL duplicada | una pestaña antigua de `/admin/` recreó el archivo anterior con el mismo nombre | cerrar y recargar `/admin/` con **Ctrl + F5**, dejar una sola ficha por producto y no renombrar archivos existentes |
+| Cambié el nombre de un producto y la URL antigua no tiene contenido | la URL se deriva del nombre; falta el alias de la URL histórica | ejecutar `node scripts/sincronizar-productos.mjs` y confirmar que el nombre anterior esté en `src/data/redirecciones-productos.json` apuntando al slug actual |
+| Los cambios de un producto no aparecen en la web y Actions falla por URL duplicada | dos productos distintos tienen el mismo nombre, o una pestaña antigua recreó un alias que necesita revisión | revisar el mensaje del paso `Normalize product filenames`; cerrar y recargar `/admin/` con **Ctrl + F5** y dejar una sola ficha por producto. Si el archivo recreado es un nombre anterior ya registrado como alias, el workflow lo consolida automáticamente |
 | CSS no carga tras el deploy | rutas absolutas con `base` mal configurado | dejar `base` sin definir para dominio propio en la raíz |
 | El certificado HTTPS no aparece | DNS aún propagando | esperar y volver a **Enforce HTTPS** en Settings → Pages |
 | El workflow no se dispara | push a otra rama o Pages sin activar | push a `main` o **Run workflow** manual |
