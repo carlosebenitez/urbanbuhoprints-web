@@ -4,9 +4,14 @@
     "Calcas"
   ],
   "orden": 7,
-  "material": "Resina",
+  "material": "Impresion + Resina",
   "produccion": "Bajo pedido · 3 a 7 días",
-  "precioCop": 35000,
-  "photo": "/productos/calca-yamaha.webp",
-  "descripcion": "Calca 3D en resina para personalizar tu motocicleta Yamaha. Precio provisional, sujeto a diseño y medida."
+  "precioCop": 0,
+  "photo": "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797910405/Gemini_Generated_Image_85a7706ff2c014df.jpg",
+  "galeria": [
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797910405/Gemini_Generated_Image_7b76b027b28c7a53_1.jpg",
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797910405/Gemini_Generated_Image_7b76b027b28c7a53.jpg",
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797910405/Gemini_Generated_Image_85a7706ff2c014df.jpg"
+  ],
+  "descripcion": "Calca 3D en resina para personalizar tu motocicleta, Yamaha. Precio a convenir, sujeto a diseño y medida, tamaños: 3, 4.5 y 5 cms"
 }
