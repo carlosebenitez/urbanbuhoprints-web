@@ -1,12 +1,17 @@
 {
-  "nombre": "Miss Bubbies",
+  "nombre": "Wall-e",
   "categorias": [
     "Figuras"
   ],
   "orden": 14,
   "material": "PLA",
   "produccion": "Bajo pedido · 3 a 7 días",
-  "precioCop": 30000,
-  "photo": "/productos/miss-bubbies.webp",
-  "descripcion": "Objeto fidget impreso en 3D para sumar movimiento y estilo a tu espacio. Precio provisional."
+  "precioCop": 55000,
+  "photo": "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797907638/WhatsApp_Image_2026-12-21_at_21.46.33_1.jpg",
+  "galeria": [
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797907638/WhatsApp_Image_2026-12-21_at_21.46.33.jpg",
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797907638/WhatsApp_Image_2026-12-21_at_21.46.33_2.jpg",
+    "https://res.cloudinary.com/dgfmwanp/video/upload/c_limit,f_auto,q_auto,w_1600/v1797907638/WhatsApp_Video_2026-12-21_at_21.44.52.mp4"
+  ],
+  "descripcion": "Hermoso Wall-e impreso en 3D totalmente articulado (Brazos, ojos, piecitos) para sumar movimiento y estilo a tu espacio."
 }
