@@ -6,7 +6,13 @@
   "orden": 10,
   "material": "PLA / PETG",
   "produccion": "Bajo pedido · 3 a 7 días",
-  "precioCop": 65000,
-  "photo": "/productos/chasis-rc.webp",
+  "precioCop": 145000,
+  "photo": "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797908057/2025-12-12_8c00d0878d2da.webp",
+  "galeria": [
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797908057/2025-12-12_6cd0681fff8c7.webp",
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797908057/2025-12-12_b57530764c99d8.webp",
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797908057/2025-12-12_8c00d0878d2da.webp",
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797908057/2025-12-12_5aa094fdc0a49.webp"
+  ],
   "descripcion": "Pieza de producción 3D para proyectos de vehículos RC. Precio provisional, sujeto a medidas y especificaciones."
 }
