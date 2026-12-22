@@ -1,0 +1,17 @@
+{
+  "nombre": "Miss Tatiana Buho",
+  "categorias": [
+    "Figuras"
+  ],
+  "orden": 99,
+  "material": "PLA - PETG",
+  "produccion": "Bajo pedido",
+  "precioCop": 17000,
+  "photo": "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797964698/Gemini_Generated_Image_5b469d7502a266ff.jpg",
+  "galeria": [
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797964695/Gemini_Generated_Image_5b469d7502a266ff_1.jpg",
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797964692/Gemini_Generated_Image_9ab2a36aea9525bf.jpg",
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797964698/Gemini_Generated_Image_5b469d7502a266ff.jpg"
+  ],
+  "descripcion": "Figura para el escritorio o tu vehiculo, pecho movil por resorte resistente."
+}
