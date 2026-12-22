@@ -183,10 +183,32 @@ La paginación del listado es una mejora del panel (`public/admin/pagination.js`
 `public/admin/index.html`), porque Decap CMS no expone esta opción en `config.yml`. Solo actúa en
 `#/collections/productos` y se oculta en las demás colecciones.
 
-El campo **Orden en el catálogo** define la posición en la web (menor primero). El `slug` de la URL
-es el nombre del archivo: se genera al crear el producto y no cambia al renombrarlo. Si agregas una
+El campo **Orden en el catálogo** define la posición en la web (menor primero). Si agregas una
 categoría nueva y quieres su botón de filtro en el panel, añade una línea en `view_filters` de
 `public/admin/config.yml`; la búsqueda ya encuentra las fichas aunque la categoría no tenga botón.
+
+#### URL pública, redirecciones y controles
+
+La URL pública de cada producto se genera a partir del campo **Nombre** (`/productos/<slug>/`,
+en minúsculas, sin tildes ni signos y con guiones). Por eso, si corriges o cambias el nombre de una
+ficha existente, la web publica la nueva URL y las tarjetas apuntan automáticamente a ella.
+
+- Si el archivo JSON conserva un nombre anterior, su URL antigua redirige a la URL canónica actual.
+- Los alias de archivos que ya fueron renombrados se declaran en
+  `src/data/redirecciones-productos.json` (`"url-anterior": "archivo-producto-sin-extension"`), como
+  `"figura-articulada-buho": "pink-panter-rose"`.
+- Las redirecciones son páginas estáticas con `meta refresh` y `canonical` que Astro genera desde
+  `astro.config.mjs`; no aparecen en el sitemap.
+- Para crear una pieza nueva usa siempre **+ Producto** (o **Nuevo producto**) en el panel. No
+  reemplaces una ficha existente; si lo haces, el nombre cambia, la URL se actualiza y la anterior
+  redirige a la nueva.
+
+El build incluye dos controles automáticos:
+
+1. `scripts/validar-catalogo.mjs` (antes del build y en `npm run check`): valida el JSON, los campos
+   obligatorios, que las categorías existan y que no haya nombres, URLs ni redirecciones duplicadas.
+2. `scripts/verificar-build.mjs` (después del build): comprueba que todas las páginas canónicas
+   existan, que cada redirección apunte a su destino y que no queden enlaces internos rotos.
 
 > [!IMPORTANT]
 > **Subir foto o video en `/admin/` no edita el código del sitio.** Decap crea un commit con la URL
@@ -356,9 +378,9 @@ npm run dev
 | Comando | Qué hace |
 | --- | --- |
 | `npm run dev` | servidor de desarrollo en `localhost:4321` |
-| `npm run build` | genera el sitio estático en `dist/` |
+| `npm run build` | valida el catálogo, genera `dist/` y verifica enlaces/redirecciones |
 | `npm run preview` | sirve `dist/` tal como quedará publicado |
-| `npm run check` | chequeo de tipos/errores de Astro |
+| `npm run check` | validación del catálogo + chequeo de tipos/errores de Astro |
 | `npm run astro -- <cmd>` | CLI de Astro (`astro add`, `astro info`, etc.) |
 
 Antes de cada push conviene:
@@ -374,15 +396,21 @@ npm run preview
 ## 3. Estructura del proyecto
 
 ```text
-astro.config.mjs                  configuración de Astro (site, sitemap)
+astro.config.mjs                  configuración de Astro (site, sitemap, redirecciones)
 package.json                      dependencias y scripts
 tsconfig.json                     TypeScript en modo strictest
 README.md                         este archivo
 
+scripts/
+  validar-catalogo.mjs            control previo al build (datos, slugs, redirecciones)
+  verificar-build.mjs             control posterior al build (páginas y enlaces)
+
 src/
   data/productos/*.json           una ficha por producto (FUENTE DE VERDAD)
   data/categorias/*.json          una ficha por categoría editable
+  data/redirecciones-productos.json  alias de URLs anteriores -> archivo de producto
   lib/catalogo.ts                 tipos, precios COP, WhatsApp, rutas
+  lib/slug-producto.mjs           regla única para derivar la URL del nombre
   layouts/BaseLayout.astro        head, SEO, Open Graph, header y footer
   components/ProductCard.astro    tarjeta reutilizable de producto
   pages/
@@ -801,7 +829,8 @@ En el proveedor de `urbanbuhoprints.com`:
 ## 10. Flujo diario (agregar un producto)
 
 1. En `/admin/`, abre **Productos** y pulsa **+ Producto**. El archivo se crea como
-   `src/data/productos/<slug>.json` a partir del nombre.
+   `src/data/productos/<slug>.json` a partir del nombre y la URL pública también se deriva del
+   nombre. No edites una ficha existente para intentar crear un producto nuevo.
 2. Completa categorías, orden, material, producción, precio y descripción; sube la imagen principal
    y la galería desde Cloudinary. Guarda con **Publish**.
 3. Alternativa manual: crea el archivo JSON con la misma forma. `photo` debe contener una URL
@@ -837,6 +866,7 @@ En el proveedor de `urbanbuhoprints.com`:
 | El sitio abre en `carlosebenitez.github.io/...` en vez del dominio | Pages sin Custom domain o CNAME ausente del artefacto | revisar Settings → Pages y `public/CNAME` |
 | Imágenes rotas | `photo` no contiene una URL remota ni una ruta local existente en `public/`; las imágenes `photo: ["url"]` antiguas se normalizan | corregir la URL o la ruta y verificar que una ruta local exista con el mismo nombre |
 | 404 al entrar directo a `/productos/<slug>/` | se publicó con otro `base` o desde una rama | confirmar `site` sin `base`, Source = GitHub Actions y rama `main` |
+| Cambié el nombre de un producto y la URL antigua no tiene contenido | la URL se deriva del nombre; una URL histórica sin alias manual | verificar el nombre en la ficha y añadir el alias en `src/data/redirecciones-productos.json` si el archivo fue renombrado; el build valida las redirecciones |
 | CSS no carga tras el deploy | rutas absolutas con `base` mal configurado | dejar `base` sin definir para dominio propio en la raíz |
 | El certificado HTTPS no aparece | DNS aún propagando | esperar y volver a **Enforce HTTPS** en Settings → Pages |
 | El workflow no se dispara | push a otra rama o Pages sin activar | push a `main` o **Run workflow** manual |

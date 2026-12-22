@@ -1,8 +1,12 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { slugProducto } from './slug-producto.mjs';
 
 export interface Producto {
+  /** URL pública canónica, derivada del nombre del producto. */
   slug: string;
+  /** Nombre del archivo JSON; sirve como alias histórico si difiere del slug público. */
+  slugArchivo: string;
   nombre: string;
   /** Un producto puede pertenecer a una o varias categorías administradas. */
   categorias: string[];
@@ -19,7 +23,8 @@ export interface Producto {
 }
 
 /** Forma cruda que puede dejar Decap CMS al guardar un producto. */
-type ProductoCrudo = Omit<Producto, 'imagen' | 'galeria' | 'categorias'> & {
+type ProductoCrudo = Omit<Producto, 'slug' | 'slugArchivo' | 'imagen' | 'galeria' | 'categorias'> & {
+  slugArchivo: string;
   /** Clave actual: es sinónimo de imagen para Decap y permite la miniatura en las tarjetas. */
   photo?: unknown;
   /** Compatibilidad con fichas antiguas guardadas como `imagen`. */
@@ -42,7 +47,7 @@ const modulosProductos = import.meta.glob<Record<string, unknown>>('../data/prod
 
 const productosCrudos: ProductoCrudo[] = Object.entries(modulosProductos).map(([ruta, datos]) => ({
   ...datos,
-  slug: ruta.split('/').pop()?.replace(/\.json$/i, '') ?? '',
+  slugArchivo: ruta.split('/').pop()?.replace(/\.json$/i, '') ?? '',
 })) as ProductoCrudo[];
 
 /**
@@ -98,6 +103,7 @@ function normalizarProducto(entrada: ProductoCrudo): Producto {
 
   return {
     ...entrada,
+    slug: slugProducto(entrada.nombre) || entrada.slugArchivo,
     categorias,
     imagen: imagenes[0] ?? '',
     galeria: [...new Set(galeria)],
@@ -108,12 +114,25 @@ export const WHATSAPP = '573162421063';
 export const SITIO = 'https://urbanbuhoprints.com';
 export const MARCA = 'Urban Buho Prints';
 
-export const productos: Producto[] = productosCrudos
-  .map(normalizarProducto)
-  .sort(
-    (a, b) => (a.orden ?? Number.MAX_SAFE_INTEGER) - (b.orden ?? Number.MAX_SAFE_INTEGER) ||
-      a.nombre.localeCompare(b.nombre, 'es'),
-  );
+const productosNormalizados = productosCrudos.map(normalizarProducto);
+
+// La URL pública se deriva del nombre. Si dos fichas producen la misma URL, el
+// build debe detenerse antes de publicar enlaces ambiguos.
+const slugsVistos = new Map<string, Producto>();
+for (const producto of productosNormalizados) {
+  const existente = slugsVistos.get(producto.slug);
+  if (existente && existente.slugArchivo !== producto.slugArchivo) {
+    throw new Error(
+      `Slug duplicado "${producto.slug}" entre "${existente.slugArchivo}.json" y "${producto.slugArchivo}.json". Cambia el nombre de uno de los productos.`,
+    );
+  }
+  slugsVistos.set(producto.slug, producto);
+}
+
+export const productos: Producto[] = productosNormalizados.sort(
+  (a, b) => (a.orden ?? Number.MAX_SAFE_INTEGER) - (b.orden ?? Number.MAX_SAFE_INTEGER) ||
+    a.nombre.localeCompare(b.nombre, 'es'),
+);
 
 interface Categoria {
   nombre: string;

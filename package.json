@@ -10,8 +10,10 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
+    "prebuild": "node scripts/validar-catalogo.mjs",
+    "postbuild": "node scripts/verificar-build.mjs",
     "preview": "astro preview",
-    "check": "astro check",
+    "check": "node scripts/validar-catalogo.mjs && astro check",
     "astro": "astro"
   },
   "dependencies": {

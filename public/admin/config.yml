@@ -22,7 +22,7 @@ collections:
   - name: productos
     label: Productos
     label_singular: Producto
-    description: Una ficha por producto. Busca por nombre o filtra por categoría.
+    description: Una ficha por producto. Para una pieza nueva usa «Nuevo producto»; la URL pública se genera con el nombre. Busca por nombre o filtra por categoría.
     folder: src/data/productos
     create: true
     extension: json
@@ -44,7 +44,10 @@ collections:
       - { label: Aesthetic Fidgets, field: categorias, pattern: 'Aesthetic Fidgets' }
       - { label: Artesania Urbana, field: categorias, pattern: 'Artesania Urbana' }
     fields:
-      - { label: Nombre, name: nombre, widget: string }
+      - label: Nombre
+        name: nombre
+        widget: string
+        hint: La URL pública se genera con este nombre. Si lo cambias, la URL anterior redirige a la nueva.
       - label: Categorías
         name: categorias
         widget: relation
