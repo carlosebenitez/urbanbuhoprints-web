@@ -1,12 +1,15 @@
 {
-  "nombre": "Figura Multi-pieza Dragón",
+  "nombre": "Paloma Urban - Buho Sister",
   "categorias": [
     "Figuras"
   ],
   "orden": 6,
   "material": "PLA / PETG",
-  "produccion": "Bajo pedido · 3 a 7 días",
-  "precioCop": 95000,
-  "photo": "/productos/figura-dragon.webp",
-  "descripcion": "Modelo de varios ensambles con encajes a presión, pensado para exhibición y colección."
+  "produccion": "Bajo pedido · 3 días",
+  "precioCop": 18000,
+  "photo": "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797902136/Gemini_Generated_Image_534c8daafbf6b139.jpg",
+  "galeria": [
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797902136/Gemini_Generated_Image_534c8daafbf6b139.jpg"
+  ],
+  "descripcion": "Modelo de varios ensambles con encajes a presión, pensado para la diversion y antiestres."
 }
