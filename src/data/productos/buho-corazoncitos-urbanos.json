@@ -5,8 +5,14 @@
   ],
   "orden": 4,
   "material": "PLA",
-  "produccion": "Bajo pedido · 3 a 7 días",
-  "precioCop": 22000,
-  "photo": "/productos/pin-buho.webp",
-  "descripcion": "Pin de solapa con relieve de alto detalle y base reforzada para uso diario."
+  "produccion": "Bajo pedido · 3 días",
+  "precioCop": 9000,
+  "photo": "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797906961/Gemini_Generated_Image_a824294bfa6e9ddf.jpg",
+  "galeria": [
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797906961/e1931b7a0dd97298.webp",
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797906961/9a394398b0116e4e.webp",
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797906960/667aef5bb7b9648c.webp",
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797906961/381866b51dfedcb1.webp"
+  ],
+  "descripcion": "Chrams para demostrar como te sientes tu con la otra persona, pack de 9 a precio de 6 ($54.000)"
 }
