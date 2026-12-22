@@ -193,15 +193,17 @@ La URL pública de cada producto se genera a partir del campo **Nombre** (`/prod
 en minúsculas, sin tildes ni signos y con guiones). Por eso, si corriges o cambias el nombre de una
 ficha existente, la web publica la nueva URL y las tarjetas apuntan automáticamente a ella.
 
-- Si el archivo JSON conserva un nombre anterior, su URL antigua redirige a la URL canónica actual.
-- Los alias de archivos que ya fueron renombrados se declaran en
-  `src/data/redirecciones-productos.json` (`"url-anterior": "archivo-producto-sin-extension"`), como
-  `"figura-articulada-buho": "pink-panter-rose"`.
+- El nombre del archivo JSON es solo el identificador interno estable de la ficha en Decap CMS.
+  **No renombres archivos de producto** si ya existen en el panel: cambia únicamente el campo
+  **Nombre**. Así una pestaña antigua del panel no puede recrear una ficha duplicada.
+- Si el archivo conserva un nombre anterior (como `figura-articulada-buho.json` para Pink Panter
+  Rose), su URL antigua redirige automáticamente a la URL canónica actual.
+- Si algún día renombras un archivo manualmente, declara el alias en
+  `src/data/redirecciones-productos.json` (`"url-anterior": "archivo-producto-sin-extension"`).
 - Las redirecciones son páginas estáticas con `meta refresh` y `canonical` que Astro genera desde
   `astro.config.mjs`; no aparecen en el sitemap.
 - Para crear una pieza nueva usa siempre **+ Producto** (o **Nuevo producto**) en el panel. No
-  reemplaces una ficha existente; si lo haces, el nombre cambia, la URL se actualiza y la anterior
-  redirige a la nueva.
+  reemplaces ni dupliques una ficha existente con el mismo nombre.
 
 El build incluye dos controles automáticos:
 
@@ -867,6 +869,7 @@ En el proveedor de `urbanbuhoprints.com`:
 | Imágenes rotas | `photo` no contiene una URL remota ni una ruta local existente en `public/`; las imágenes `photo: ["url"]` antiguas se normalizan | corregir la URL o la ruta y verificar que una ruta local exista con el mismo nombre |
 | 404 al entrar directo a `/productos/<slug>/` | se publicó con otro `base` o desde una rama | confirmar `site` sin `base`, Source = GitHub Actions y rama `main` |
 | Cambié el nombre de un producto y la URL antigua no tiene contenido | la URL se deriva del nombre; una URL histórica sin alias manual | verificar el nombre en la ficha y añadir el alias en `src/data/redirecciones-productos.json` si el archivo fue renombrado; el build valida las redirecciones |
+| Los cambios de un producto no aparecen en la web y Actions falla por URL duplicada | una pestaña antigua de `/admin/` recreó el archivo anterior con el mismo nombre | cerrar y recargar `/admin/` con **Ctrl + F5**, dejar una sola ficha por producto y no renombrar archivos existentes |
 | CSS no carga tras el deploy | rutas absolutas con `base` mal configurado | dejar `base` sin definir para dominio propio en la raíz |
 | El certificado HTTPS no aparece | DNS aún propagando | esperar y volver a **Enforce HTTPS** en Settings → Pages |
 | El workflow no se dispara | push a otra rama o Pages sin activar | push a `main` o **Run workflow** manual |
