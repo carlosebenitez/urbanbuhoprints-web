@@ -1,0 +1,17 @@
+{
+  "nombre": "Llantas Airless TPU 95A",
+  "categorias": [
+    "Mecatrónica"
+  ],
+  "orden": 99,
+  "material": "TPU, PETG (rin)",
+  "produccion": "Bajo pedido · 7 días",
+  "precioCop": 0,
+  "photo": "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797912115/Gemini_Generated_Image_bc7f463f7b43381d.jpg",
+  "galeria": [
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797912115/Gemini_Generated_Image_bc7f463f7b43381d.jpg",
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1797912115/Gemini_Generated_Image_bc7f463f7b43381d_1.jpg",
+    "https://res.cloudinary.com/dgfmwanp/video/upload/c_limit,f_auto,q_auto,w_1600/v1797912115/WhatsApp_Video_2026-12-21_at_22.42.28.mp4"
+  ],
+  "descripcion": "Diseñadas para eliminar pinchazos y reducir peso en prototipos móviles. Su estructura alveolar absorbe impactos, mantiene la rigidez lateral y permite cambiar el neumático o el centro sin reemplazar todo el conjunto. Ideales para pruebas en campo, talleres maker y desarrollos a medida para tu proyecto."
+}
