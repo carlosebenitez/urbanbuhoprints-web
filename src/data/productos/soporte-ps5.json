@@ -1,0 +1,16 @@
+{
+  "nombre": "Soporte PS5",
+  "categorias": [
+    "Figuras"
+  ],
+  "orden": 99,
+  "material": "PLA",
+  "produccion": "Bajo pedido · 3 a 4 días",
+  "precioCop": 115000,
+  "photo": "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1798002183/1798002116570.jpg",
+  "galeria": [
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1798002183/1798002108802.jpg",
+    "https://res.cloudinary.com/dgfmwanp/image/upload/c_limit,f_auto,q_auto,w_1600/v1798002183/1798002116570.jpg"
+  ],
+  "descripcion": "Soporte de lujo versión GTA VI, para mando de PS5, le da un toque moderno y versátil a tu espacio."
+}
